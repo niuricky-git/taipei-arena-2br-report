@@ -605,22 +605,26 @@
 
           <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-[var(--foreground)]">⏰ 每日 09:00 自動排程（Asia/Taipei）</span>
+              <span class="font-semibold text-[var(--foreground)]">⏰ 每日 09:00 自動排程（Asia/Taipei · 僅 Top 10 重大更新寄信）</span>
               <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--warning)] font-semibold">待離線授權</span>
             </div>
             <p class="text-[var(--muted-foreground)] leading-relaxed">
-              因目前帳號尚未開通背景排程離線權限（<code>no valid offline grant</code>），每日 09:00 自動推播尚未啟動。請先於帳號權限重新授權或使用 <code>/schedule</code> 啟用，授權後告知即可立即掛接本 Google Sheets 追蹤表。
+              規則已確認：每日 09:00 自動掃描、靜默更新 Google Sheets 與本網頁，僅於「前十名新進榜／降價≥3%或50萬／下架／新低實登」時寄送 Gmail 通知。目前因帳號尚未開通背景排程離線權限（<code>no valid offline grant</code>），請使用 <code>/schedule</code> 或重新授權後即可即時啟動。
             </p>
           </div>
 
           <div class="space-y-2 text-xs">
             <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
-              <span class="font-semibold text-[var(--success)] shrink-0">✅ 即時檢索成功</span>
-              <span class="text-[var(--muted-foreground)] text-right">信義房屋（含 3DVR/格局圖/實登）、住商不動產（含社區實登）、Google Maps 真實站點實測</span>
+              <span class="font-semibold text-[var(--success)] shrink-0">✅ 內政部官方一手實登</span>
+              <span class="text-[var(--muted-foreground)] text-right">內政部實價登錄 Open Data（<code>plvr.land.moi.gov.tw</code>，每月 1/11/21 日免驗證碼直接下載雙北完整門牌 CSV）</span>
             </div>
             <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
-              <span class="font-semibold text-[var(--warning)] shrink-0">🛡️ 防爬蟲受限</span>
-              <span class="text-[var(--muted-foreground)] text-right">591（含 21389906）、永慶、樂居、5168、台灣房屋、樂屋網、好房網回傳 HTTP 403/503，未繞過</span>
+              <span class="font-semibold text-[var(--success)] shrink-0">✅ 6 大房仲網實測可用</span>
+              <span class="text-[var(--muted-foreground)] text-right">信義房屋、住商不動產、中信房屋（含格局圖/實登）、大家房屋（含格局圖）、東森房屋（含格局圖）、太平洋房屋 ＋ Google Maps 實測</span>
+            </div>
+            <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+              <span class="font-semibold text-[var(--warning)] shrink-0">🛡️ 防爬蟲受限（合法替代）</span>
+              <span class="text-[var(--muted-foreground)] text-right">591、永慶、樂居、5168、台灣房屋、樂屋網、好房網回傳 403/503（以及 <code>lvr.land.moi.gov.tw</code> 網頁查詢有驗證碼），均不繞過；可於 591/永慶開啟官方 Email 訂閱並由 Gmail 自動解析併榜</span>
             </div>
           </div>
 
