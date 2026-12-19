@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台北捷運萬大線｜全線 22 站互動路線圖、動線與通車導覽</title>
+  <meta name="description" content="台北捷運萬大—中和—樹林線（LG01–LG21）全線 22 站互動路線圖、跨河與高架地下動線、LG08A 機廠支線營運說明、一二期工程進度與台北小巨蛋通勤圈估算。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="台北捷運萬大線｜全線 22 站互動路線圖與通車總覽" />
+  <meta property="og:description" content="雙北 8 大行政區、22 座車站可點擊路線動線圖、2027/2031 通車時程、轉乘樞紐與高畫質總覽圖下載。" />
+  <meta property="og:url" content="https://niuricky-git.github.io/taipei-arena-2br-report/wanda-line/" />
+  <meta property="og:image" content="https://niuricky-git.github.io/taipei-arena-2br-report/wanda-line/wanda_line_map.png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wanda-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@tailwindcss/browser@4';document.head.appendChild(s);"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f5f8f4;
+      --card: #ffffff;
+      --border: #d5e2d0;
+      --card-border: #dce7d8;
+      --foreground: #142215;
+      --muted-foreground: #526354;
+      --primary: #47991c;
+      --primary-foreground: #ffffff;
+    }
+    html.dark {
+      color-scheme: dark;
+      --background: #0f1511;
+      --card: #17201a;
+      --border: #2a3a2f;
+      --card-border: #2a3a2f;
+      --foreground: #edf4ee;
+      --muted-foreground: #9ab09e;
+      --primary: #65be2e;
+      --primary-foreground: #0d160c;
+    }
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .station-node { cursor: pointer; transition: transform 0.16s ease, opacity 0.2s ease; transform-box: fill-box; transform-origin: center; }
+    .station-node:hover { transform: scale(1.18); }
+    .station-node.dimmed { opacity: 0.24; }
+    .station-label { cursor: pointer; transition: opacity 0.2s ease; }
+    .station-label.dimmed { opacity: 0.25; }
+    .pulse-ring { animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .lightbox-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(10, 16, 12, 0.86);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; backdrop-filter: blur(4px);
+    }
+    .lightbox-backdrop.open { display: flex; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5 min-w-0">
+
+    <!-- Top Action Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <a href="../" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors font-semibold">
+        ← 返回小巨蛋兩房看屋視覺報表
+      </a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="wanda_line_map.png" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-white transition-opacity hover:opacity-90"
+           style="background:#47991c;">
+          開啟高畫質總覽圖 (PNG)
+        </a>
+        <a href="wanda_line_map.png" download="台北捷運萬大線全線總覽圖.png"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors font-semibold">
+          下載圖片
+        </a>
+        <button id="themeToggle" onclick="toggleTheme()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors font-semibold cursor-pointer">
+          切換深／淺色
+        </button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+          <div class="shrink-0 px-3.5 py-2 rounded-xl font-extrabold text-lg sm:text-xl tracking-wide text-white shadow-sm"
+               style="background: linear-gradient(135deg, #5BA829, #397814);">
+            LG 萬大線
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--foreground)] leading-snug">
+              台北捷運 萬大—中和—樹林線 互動視覺導覽
+            </h1>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+              雙北 8 大行政區・全線 22 站（11 地下＋11 高架）・交會紅／綠／黃／藍／橘 5 條既有幹線
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 shrink-0">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-center">
+            <div class="text-sm sm:text-base font-extrabold tabular-nums" style="color:#4FA421;">2027 底</div>
+            <div class="text-xs text-[var(--muted-foreground)]">一期完工</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-center">
+            <div class="text-sm sm:text-base font-extrabold tabular-nums" style="color:#D97706;">2031</div>
+            <div class="text-xs text-[var(--muted-foreground)]">二期完工</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-center">
+            <div class="text-sm sm:text-base font-extrabold tabular-nums text-[var(--foreground)]">22.8 km</div>
+            <div class="text-xs text-[var(--muted-foreground)]">全線總長</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Route Map + Station Inspector -->
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <!-- Map Panel -->
+      <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 min-w-0 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 mb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-base font-extrabold text-[var(--foreground)]">全線路線動線圖（點擊任一站點查看詳情）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">實線為一期地下段、虛線為二期地下段、橘金雙線為二期高架段；手機可左右滑動檢視</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="mapFilters">
+            <button data-filter="all" class="map-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors border border-[var(--border)] cursor-pointer">全線 22站</button>
+            <button data-filter="p1" class="map-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors border border-[var(--border)] cursor-pointer">一期 2027</button>
+            <button data-filter="p2" class="map-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors border border-[var(--border)] cursor-pointer">二期 2031</button>
+            <button data-filter="transfer" class="map-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors border border-[var(--border)] cursor-pointer">轉乘樞紐</button>
+            <button data-filter="arena" class="map-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors border border-[var(--border)] cursor-pointer">小巨蛋30分圈</button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--background)] p-2">
+          <svg id="routeSvg" viewBox="0 0 1368 696" class="min-w-[660px] w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="riverFill" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+                <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.30"/>
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.22"/>
+              </linearGradient>
+            </defs>
+
+            <!-- District Zones -->
+            <rect x="698" y="20" width="650" height="224" rx="18" fill="rgba(104, 193, 48, 0.08)" stroke="rgba(104, 193, 48, 0.35)" stroke-width="1.5"/>
+            <text x="718" y="45" font-size="13" font-weight="800" fill="#4D9B20">台北市｜中正區・萬華區（一期地下段）</text>
+
+            <rect x="650" y="280" width="698" height="248" rx="18" fill="rgba(104, 193, 48, 0.06)" stroke="rgba(104, 193, 48, 0.30)" stroke-width="1.5"/>
+            <text x="1158" y="305" font-size="13" font-weight="800" fill="#4D9B20">新北市｜永和區・中和區</text>
+
+            <rect x="196" y="546" width="612" height="134" rx="18" fill="rgba(217, 119, 6, 0.07)" stroke="rgba(217, 119, 6, 0.32)" stroke-width="1.5"/>
+            <text x="790" y="667" text-anchor="end" font-size="12.5" font-weight="800" fill="#D97706">新北市｜土城區（二期：地下轉高架段）</text>
+
+            <rect x="16" y="20" width="376" height="496" rx="18" fill="rgba(217, 119, 6, 0.06)" stroke="rgba(217, 119, 6, 0.30)" stroke-width="1.5"/>
+            <text x="34" y="45" font-size="13" font-weight="800" fill="#D97706">新北市｜板橋交界・樹林・新莊（二期高架）</text>
+
+            <!-- Rivers -->
+            <path d="M 650 264 Q 900 246 1120 262 T 1352 252" fill="none" stroke="url(#riverFill)" stroke-width="26" stroke-linecap="round"/>
+            <rect x="1142" y="248" width="184" height="24" rx="12" fill="var(--card)" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="1234" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#0284C7">新店溪（華中橋旁潛盾）</text>
+
+            <path d="M 18 534 Q 145 518 252 536 T 390 522" fill="none" stroke="url(#riverFill)" stroke-width="24" stroke-linecap="round"/>
+            <rect x="218" y="516" width="164" height="24" rx="12" fill="var(--card)" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="300" y="532" text-anchor="middle" font-size="12" font-weight="700" fill="#0284C7">大漢溪（跨城林橋高架）</text>
+
+            <!-- Legend Card -->
+            <rect x="408" y="54" width="274" height="206" rx="16" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="426" y="82" font-size="14.5" font-weight="800" fill="var(--foreground)">圖例與路線動線說明</text>
+            <line x1="426" y1="92" x2="664" y2="92" stroke="var(--border)" stroke-width="1.2"/>
+
+            <line x1="426" y1="115" x2="470" y2="115" stroke="#53A823" stroke-width="7" stroke-linecap="round"/>
+            <text x="480" y="120" font-size="12.5" font-weight="700" fill="var(--foreground)">第一期（地下）2027底完工</text>
+
+            <line x1="426" y1="143" x2="470" y2="143" stroke="#53A823" stroke-width="7" stroke-dasharray="10 6" stroke-linecap="round"/>
+            <text x="480" y="148" font-size="12.5" font-weight="700" fill="var(--foreground)">第二期（地下 LG09-10）</text>
+
+            <line x1="426" y1="171" x2="470" y2="171" stroke="#D97706" stroke-width="7" stroke-linecap="round"/>
+            <line x1="426" y1="171" x2="470" y2="171" stroke="#FEF3C7" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="480" y="176" font-size="12.5" font-weight="700" fill="var(--foreground)">第二期（高架 LG11-21）2031</text>
+
+            <circle cx="448" cy="200" r="8.5" fill="var(--card)" stroke="var(--foreground)" stroke-width="3.5"/>
+            <text x="480" y="205" font-size="12.5" font-weight="700" fill="var(--foreground)">雙鐵／三鐵轉乘樞紐站</text>
+
+            <rect x="424" y="222" width="242" height="24" rx="7" fill="rgba(245, 158, 11, 0.16)"/>
+            <text x="545" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">※ 二期站名尚未核定，為民間常用暫稱</text>
+
+            <!-- Existing Transfer Lines -->
+            <line x1="1134" y1="42" x2="1134" y2="220" stroke="#E3002C" stroke-width="5.5" stroke-linecap="round" opacity="0.88"/>
+            <rect x="1080" y="32" width="108" height="22" rx="11" fill="#E3002C"/>
+            <text x="1134" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">紅線 R08 淡水</text>
+
+            <line x1="1082" y1="168" x2="1248" y2="74" stroke="#008659" stroke-width="6" stroke-linecap="round" opacity="0.92"/>
+            <circle cx="1248" cy="74" r="7" fill="#FFFFFF" stroke="#008659" stroke-width="3.5"/>
+            <rect x="1192" y="88" width="146" height="44" rx="10" fill="#008659"/>
+            <text x="1265" y="107" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">G17 台北小巨蛋</text>
+            <text x="1265" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#D1FAE5">綠線7站 約14分</text>
+
+            <line x1="928" y1="330" x2="1032" y2="486" stroke="#EAB308" stroke-width="6" stroke-linecap="round" opacity="0.92"/>
+            <rect x="850" y="308" width="100" height="22" rx="11" fill="#CA8A04"/>
+            <text x="900" y="323" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">環狀線 往板橋</text>
+            <rect x="984" y="486" width="118" height="22" rx="11" fill="#CA8A04"/>
+            <text x="1043" y="501" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">環狀線 往景安</text>
+
+            <line x1="364" y1="672" x2="472" y2="566" stroke="#0070BD" stroke-width="6" stroke-linecap="round" opacity="0.92"/>
+            <rect x="448" y="551" width="112" height="22" rx="11" fill="#0070BD"/>
+            <text x="504" y="566" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">板南線 BL03</text>
+
+            <line x1="34" y1="120" x2="292" y2="74" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" opacity="0.92"/>
+            <rect x="234" y="56" width="146" height="22" rx="11" fill="#EA580C"/>
+            <text x="307" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">中和新蘆線 O21</text>
+            <text x="26" y="138" font-size="12" font-weight="700" fill="#D97706">← 未來桃園棕線</text>
+
+            <!-- Main Wanda Line Tracks -->
+            <path d="M 1134 128 L 1018 128 L 912 148 L 832 198 C 814 245, 1085 275, 1085 335 L 980 405 L 860 445 L 742 478"
+                  fill="none" stroke="#3F7D18" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 1134 128 L 1018 128 L 912 148 L 832 198 C 814 245, 1085 275, 1085 335 L 980 405 L 860 445 L 742 478"
+                  fill="none" stroke="#68C130" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- LG08 -> LG08A Spur -->
+            <path d="M 742 478 Q 690 432 645 385" fill="none" stroke="#3F7D18" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 742 478 Q 690 432 645 385" fill="none" stroke="#85D64F" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Phase 2 Underground -->
+            <path d="M 742 478 L 650 564 L 542 614 L 478 618"
+                  fill="none" stroke="#4D9B20" stroke-width="8" stroke-dasharray="12 6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Phase 2 Elevated -->
+            <path d="M 478 618 L 418 618 L 325 618 L 240 595 C 188 578, 132 548, 132 480 L 132 102"
+                  fill="none" stroke="#D97706" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 478 618 L 418 618 L 325 618 L 240 595 C 188 578, 132 548, 132 480 L 132 102"
+                  fill="none" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect x="440" y="632" width="96" height="22" rx="6" fill="var(--card)" stroke="#F59E0B" stroke-width="1.3"/>
+            <text x="488" y="647" text-anchor="middle" font-size="12" font-weight="800" fill="#D97706">◀ 高架｜地下 ▶</text>
+
+            <circle id="activePulse" cx="1134" cy="128" r="16" fill="none" stroke="#53A823" stroke-width="3.5" class="pulse-ring"/>
+            <g id="stationsLayer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Station Inspector Side Panel -->
+      <aside class="xl:col-span-4 space-y-4 min-w-0">
+        <div id="inspectorCard" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm"></div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-[var(--foreground)]">動線必看：LG08A 支線怎麼跑？</h3>
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(104,193,48,0.16);color:#4D9B20;">分期營運</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            過 <b class="text-[var(--foreground)]">LG08 中和高中</b> 後路線分岔：
+          </p>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 leading-relaxed list-disc pl-4">
+            <li><b class="text-[var(--foreground)]">一期通車時（2027底～2028上）</b>：列車由中正紀念堂一路開往 <b class="text-[var(--foreground)]">LG08A 莒光站</b>（金城機廠下方），暫為終點站。</li>
+            <li><b class="text-[var(--foreground)]">二期通車後（2031）</b>：主線直行土城→樹林→迴龍，<b class="text-[var(--foreground)]">LG08A 莒光</b> 則改採支線或區間交錯班次運作。</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Phase Progress & Timeline Section -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full inline-block" style="background:#4FA421;"></span>
+            <h2 class="text-base font-extrabold text-[var(--foreground)]">第一期：萬大中和線（9 站）</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:rgba(104,193,48,0.16);color:#4D9B20;">2027 底完工 / 2028 上通車</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:88.2%;background:linear-gradient(90deg,#5BB026,#3B7C14);"></div>
+          </div>
+          <span class="text-sm font-extrabold tabular-nums" style="color:#4D9B20;">88.2%</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-[var(--muted-foreground)]">型式與長度</div>
+            <div class="font-bold text-[var(--foreground)] mt-0.5">全地下 9.5 km</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-[var(--muted-foreground)]">車輛進度</div>
+            <div class="font-bold text-[var(--foreground)] mt-0.5">19 列車全數抵台</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-[var(--muted-foreground)]">最新里程碑</div>
+            <div class="font-bold text-[var(--foreground)] mt-0.5">12/10 主線自駕測試</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full inline-block" style="background:#D97706;"></span>
+            <h2 class="text-base font-extrabold text-[var(--foreground)]">第二期：土城樹林線（13 站）</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:rgba(245,158,11,0.16);color:#D97706;">預計 2031 年完工通車</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:50.4%;background:linear-gradient(90deg,#F59E0B,#D97706);"></div>
+          </div>
+          <span class="text-sm font-extrabold tabular-nums" style="color:#D97706;">50.4%</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-[var(--muted-foreground)]">型式與長度</div>
+            <div class="font-bold text-[var(--foreground)] mt-0.5">2地下＋11高架 13.3 km</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-[var(--muted-foreground)]">施工狀態</div>
+            <div class="font-bold text-[var(--foreground)] mt-0.5">CQ880B 動工全線啟動</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5">
+            <div class="text-[var(--muted-foreground)]">區域突破</div>
+            <div class="font-bold text-[var(--foreground)] mt-0.5">樹林首條捷運＋串藍橘線</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Taipei Arena Commute Lens -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-[var(--foreground)]">延伸看屋視角：萬大線一期 → 台北小巨蛋（G17）通勤估算</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            透過 <b class="text-[var(--foreground)]">LG01 中正紀念堂</b> 站內轉乘綠線直達小巨蛋（7 站約 14 分，以下含站內轉乘與候車約 4–5 分鐘）
+          </p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background:rgba(0,134,89,0.15);color:#008659;">綠線同站轉乘</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="arenaCommuteGrid"></div>
+    </section>
+
+    <!-- High-Res Poster Preview Section (Click to Zoom / Download) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-[var(--foreground)]">一張圖看懂萬大線（2880px 高畫質總覽圖）</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">點擊下方圖片可放大全螢幕檢視，或直接另存／分享給親友</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button onclick="openLightbox()" class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] font-bold cursor-pointer">
+            全螢幕放大
+          </button>
+          <a href="wanda_line_map.png" download="台北捷運萬大線全線總覽圖.png"
+             class="px-3 py-1.5 rounded-lg font-bold text-white" style="background:#47991c;">
+            下載 PNG 原圖
+          </a>
+        </div>
+      </div>
+      <div class="rounded-xl overflow-hidden border border-[var(--border)] cursor-zoom-in" onclick="openLightbox()">
+        <img src="wanda_line_map.png" alt="台北捷運萬大線全線路線、動線與通車總覽圖" class="w-full h-auto block" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- Searchable & Filterable Station Directory -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-[var(--foreground)]">全線 22 站區域與位置總覽</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">依行政區或期別快速篩選；點擊任一車站卡片可於上方路線圖定位</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="stationSearch" type="text" placeholder="搜尋站名、路段、行政區..."
+                 class="w-full sm:w-56 px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="districtPills"></div>
+      <div id="stationCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row justify-between gap-1 px-1 pb-4">
+      <span>資料來源：臺北市政府捷運工程局、新北市政府捷運工程局（截至 2026 年 12 月最新官方進度）</span>
+      <span>※ 二期站名尚未正式核定，括號內為地方常用暫稱；預估通勤時間依現行北捷站距推算供參考</span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox-backdrop" onclick="closeLightbox(event)">
+    <div class="relative max-w-[96vw] max-h-[94vh] flex flex-col items-end gap-2">
+      <button onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-white/95 text-slate-900 text-xs font-extrabold shadow cursor-pointer">
+        關閉 ✕
+      </button>
+      <img src="wanda_line_map.png" alt="台北捷運萬大線全線總覽圖" class="max-w-full max-h-[86vh] rounded-xl shadow-2xl object-contain bg-white" />
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      var isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("wanda-theme", isDark ? "dark" : "light"); } catch (e) {}
+    }
+
+    function openLightbox() {
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target.id === "lightbox") {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    const STATIONS = [
+      {
+        code: "LG01", name: "中正紀念堂", official: true, phase: 1, type: "地下",
+        district: "台北市中正區", group: "台北市",
+        location: "羅斯福路西側之南海路下方",
+        transfers: ["紅線 R08 淡水信義線", "綠線 G10 松山新店線"],
+        arenaMin: "約 14 分（綠線直達 7 站）", inArena30: true,
+        highlight: "全線起點、三線交會樞紐；站內直接轉綠線無需再換車即可直達台北小巨蛋。",
+        x: 1134, y: 128, labelMode: "card-right", cardX: 1156, cardY: 152, cardW: 136, sub: "中正區・轉紅/綠線", stroke: "#1E293B"
+      },
+      {
+        code: "LG02", name: "植物園", official: true, phase: 1, type: "地下",
+        district: "台北市中正區", group: "台北市",
+        location: "和平西路東側之南海路下方（國語實小旁）",
+        transfers: [],
+        arenaMin: "約 19–20 分", inArena30: true,
+        highlight: "博愛特區文教核心，緊鄰台北植物園、建國中學與國語實小共構基地。",
+        x: 1018, y: 128, labelMode: "top", lx: 1018, ly: 95, sub: "中正區・南海路"
+      },
+      {
+        code: "LG03", name: "廈安", official: true, phase: 1, type: "地下",
+        district: "台北市中正區（萬華交界）", group: "台北市",
+        location: "中華路東側之西藏路下方",
+        transfers: [],
+        arenaMin: "約 20–22 分", inArena30: true,
+        highlight: "位於南機場夜市與青年公園北側，享中正區門牌但房價較核心區親民，周邊具都更題材。",
+        x: 912, y: 148, labelMode: "top", lx: 896, ly: 112, sub: "中正/萬華・南機場"
+      },
+      {
+        code: "LG04", name: "加蚋（ㄌㄚˋ）", official: true, phase: 1, type: "地下",
+        district: "台北市萬華區", group: "台北市",
+        location: "長泰街與東園街間之萬大路下方",
+        transfers: [],
+        arenaMin: "約 22–24 分", inArena30: true,
+        highlight: "南萬華第一座捷運站（東園國小／萬大聯開捷九），補足南萬華長期無捷運缺口且免跨橋。",
+        x: 832, y: 198, labelMode: "left", lx: 816, ly: 194, sub: "萬華區・萬大路"
+      },
+      {
+        code: "LG05", name: "永和永平國小", official: true, phase: 1, type: "地下",
+        district: "新北市永和區", group: "中永和",
+        location: "永平國小前之保生路下方",
+        transfers: [],
+        arenaMin: "約 25–27 分", inArena30: true,
+        highlight: "潛盾穿越新店溪後新北第一站，緊鄰仁愛公園、比漾廣場與永平學區，生活機能成熟。",
+        x: 1085, y: 335, labelMode: "right", lx: 1102, ly: 332, sub: "永和區・保生路"
+      },
+      {
+        code: "LG06", name: "中和", official: true, phase: 1, type: "地下",
+        district: "新北市中和區", group: "中永和",
+        location: "景平路西側之連城路下方",
+        transfers: ["環狀線 Y12 中和站"],
+        arenaMin: "約 27–30 分", inArena30: true,
+        highlight: "萬大線＋環狀線雙捷運樞紐，周邊有威力廣場、家樂福與美式賣場，是萬大線最具話題熱區。",
+        x: 980, y: 405, labelMode: "card-right", cardX: 1002, cardY: 384, cardW: 138, sub: "中和區・轉環狀Y12", stroke: "#EAB308"
+      },
+      {
+        code: "LG07", name: "連城錦和", official: true, phase: 1, type: "地下",
+        district: "新北市中和區", group: "中永和",
+        location: "錦和路東側之連城路下方（副站名：遠東世紀廣場）",
+        transfers: [],
+        arenaMin: "約 30–32 分", inArena30: false,
+        highlight: "直達遠東世紀廣場科技園區就業人潮，鄰近雙和醫院與錦和運動公園，大幅紓解連城路塞車。",
+        x: 860, y: 445, labelMode: "bottom", lx: 876, ly: 473, sub: "中和區・遠東園區"
+      },
+      {
+        code: "LG08", name: "中和高中", official: true, phase: 1, type: "地下",
+        district: "新北市中和區", group: "中永和",
+        location: "員山路西側之連城路下方",
+        transfers: [],
+        arenaMin: "約 32–34 分", inArena30: false,
+        highlight: "員山成熟住宅區核心，同時是一期（轉支線往莒光）與二期（直行往土城樹林）的關鍵分岔站。",
+        x: 742, y: 478, labelMode: "bottom-right", lx: 752, ly: 505, sub: "中和區・一二期分岔"
+      },
+      {
+        code: "LG08A", name: "莒光", official: true, phase: 1, type: "地下（機廠支線）",
+        district: "新北市中和區（土城交界）", group: "中永和",
+        location: "莒光路南側金城機廠用地內",
+        transfers: ["未來預留泰板輕軌"],
+        arenaMin: "約 34–36 分", inArena30: false,
+        highlight: "第一期暫時終點站，坐擁 11.76 公頃超大型捷運聯開基地，完工後將新闢 20 米道路串聯金城路與莒光路。",
+        x: 645, y: 385, labelMode: "spur-box"
+      },
+      {
+        code: "LG09", name: "廷寮（暫稱）", official: false, phase: 2, type: "地下",
+        district: "新北市土城區", group: "土城",
+        location: "金城路三段與延和路口附近",
+        transfers: [],
+        arenaMin: "約 35–38 分（2031後）", inArena30: false,
+        highlight: "二期土城地下段首站，服務清水與延和住宅圈，免再仰賴公車轉乘進中和與北市。",
+        x: 650, y: 564, labelMode: "right-down", lx: 668, ly: 578, sub: "土城・金城路三段"
+      },
+      {
+        code: "LG10", name: "清水（暫稱）", official: false, phase: 2, type: "地下",
+        district: "新北市土城區", group: "土城",
+        location: "中正國中附近金城路二段下方",
+        transfers: [],
+        arenaMin: "約 37–40 分（2031後）", inArena30: false,
+        highlight: "鄰近土城醫院與金城商圈，列車過本站明德路口附近即爬升出土轉為高架段。",
+        x: 542, y: 614, labelMode: "right-down", lx: 560, ly: 638, sub: "土城・中正國中"
+      },
+      {
+        code: "LG11", name: "土城（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市土城區", group: "土城",
+        location: "金城路一段金城公園內（近和平路口）",
+        transfers: ["板南線 BL03 土城站"],
+        arenaMin: "可轉板南線進北市", inArena30: false,
+        highlight: "二期最核心雙捷轉乘樞紐，高架站銜接地下板南線土城站，打通土城往樹林與中永和的橫向軸線。",
+        x: 418, y: 618, labelMode: "pill-top-left"
+      },
+      {
+        code: "LG12", name: "埤塘（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市土城區", group: "土城",
+        location: "金城路一段與忠義路口附近",
+        transfers: [],
+        arenaMin: "約 41–44 分（2031後）", inArena30: false,
+        highlight: "緊鄰土城工業區、運校重劃區及埤塘景觀帶，補齊金城路西段軌道服務。",
+        x: 325, y: 618, labelMode: "bottom", lx: 325, ly: 647, sub: "土城・忠義路口"
+      },
+      {
+        code: "LG13", name: "城林橋（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市土城區", group: "土城",
+        location: "中華路二段與城林路口附近",
+        transfers: [],
+        arenaMin: "約 43–46 分（2031後）", inArena30: false,
+        highlight: "土城最後一站，北行隨即沿城林橋跨越大漢溪進入板橋溪洲與樹林地區。",
+        x: 240, y: 595, labelMode: "bottom", lx: 234, ly: 625, sub: "土城・中華路"
+      },
+      {
+        code: "LG14", name: "溪洲（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市板橋區／樹林區交界", group: "樹林新莊",
+        location: "溪城路與中華路口附近",
+        transfers: [],
+        arenaMin: "約 45–48 分（2031後）", inArena30: false,
+        highlight: "跨大漢溪後第一站，服務板橋溪崑與樹林交界人口密集區，鄰近未來新北大巨蛋議題生活圈。",
+        x: 132, y: 480, labelMode: "col", sub: "板橋/樹林交界・溪城路"
+      },
+      {
+        code: "LG15", name: "彭福（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市樹林區", group: "樹林新莊",
+        location: "八德街與中華路口附近",
+        transfers: [],
+        arenaMin: "約 47–50 分（2031後）", inArena30: false,
+        highlight: "樹林南段住宅核心，終結樹林區長年僅能靠台鐵與公車聯外的歷史。",
+        x: 132, y: 426, labelMode: "col", sub: "樹林區・八德街/中華路"
+      },
+      {
+        code: "LG16", name: "備內（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市樹林區", group: "樹林新莊",
+        location: "八德街與大安路口附近",
+        transfers: [],
+        arenaMin: "約 49–52 分（2031後）", inArena30: false,
+        highlight: "鄰近樹林國民運動中心與樹林藝文中心，轉入大安路北上主軸。",
+        x: 132, y: 372, labelMode: "col", sub: "樹林區・八德街/大安路"
+      },
+      {
+        code: "LG17", name: "樹林（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市樹林區", group: "樹林新莊",
+        location: "樹人家商附近大安路上",
+        transfers: [],
+        arenaMin: "約 51–54 分（2031後）", inArena30: false,
+        highlight: "最接近樹林市區核心與樹人家商，距離台鐵樹林火車站步行約 10–15 分鐘。",
+        x: 132, y: 318, labelMode: "col", sub: "樹林區・樹人家商/市區"
+      },
+      {
+        code: "LG18", name: "潭底（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市樹林區", group: "樹林新莊",
+        location: "中正路與大安路口附近",
+        transfers: [],
+        arenaMin: "約 53–56 分（2031後）", inArena30: false,
+        highlight: "樹林段唯一路外島式月台高架特色站，銜接大安路轉入中正路直行段。",
+        x: 132, y: 264, labelMode: "col", sub: "樹林區・中正路/大安路"
+      },
+      {
+        code: "LG19", name: "監理所（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市樹林區", group: "樹林新莊",
+        location: "中正路與三多路／光武街口附近",
+        transfers: [],
+        arenaMin: "約 55–58 分（2031後）", inArena30: false,
+        highlight: "鄰近台北區監理所與保安工業帶，強化樹林北側通勤轉乘效率。",
+        x: 132, y: 210, labelMode: "col", sub: "樹林區・中正/三多路"
+      },
+      {
+        code: "LG20", name: "三多（暫稱）", official: false, phase: 2, type: "高架",
+        district: "新北市樹林區", group: "樹林新莊",
+        location: "中正路與三俊街口附近",
+        transfers: [],
+        arenaMin: "可經迴龍轉橘線進北市", inArena30: false,
+        highlight: "樹林區最北端車站，緊鄰三多里住宅與迴龍外圍生活圈。",
+        x: 132, y: 156, labelMode: "col", sub: "樹林區・中正/三俊街"
+      },
+      {
+        code: "LG21", name: "迴龍", official: true, phase: 2, type: "高架",
+        district: "新北市新莊區（樹林／龜山交界）", group: "樹林新莊",
+        location: "中正路 929 巷口附近（捷運迴龍站旁）",
+        transfers: ["中和新蘆線 O21 迴龍站", "未來桃園捷運棕線"],
+        arenaMin: "經橘線轉松江南京約 38 分", inArena30: false,
+        highlight: "全線終點站，三鐵交會潛力樞紐（萬大線＋中和新蘆線＋未來桃園棕線），大幅縮短樹林往新莊／桃園動線。",
+        x: 132, y: 102, labelMode: "col-transfer", sub: "新莊區・轉橘線O21"
+      }
+    ];
+
+    let selectedCode = "LG06";
+    let activeMapFilter = "all";
+    let activeDistrictGroup = "全部";
+    let searchTerm = "";
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    function createEl(tag, attrs, text) {
+      const el = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function matchesMapFilter(st) {
+      if (activeMapFilter === "all") return true;
+      if (activeMapFilter === "p1") return st.phase === 1;
+      if (activeMapFilter === "p2") return st.phase === 2;
+      if (activeMapFilter === "transfer") return st.transfers.length > 0 && st.code !== "LG08A";
+      if (activeMapFilter === "arena") return st.inArena30;
+      return true;
+    }
+
+    function renderSvgStations() {
+      const layer = document.getElementById("stationsLayer");
+      layer.innerHTML = "";
+
+      STATIONS.forEach(st => {
+        const visible = matchesMapFilter(st);
+        const isSel = st.code === selectedCode;
+        const isTransfer = st.transfers.length > 0 && st.code !== "LG08A";
+        const g = createEl("g", { class: `station-label ${visible ? "" : "dimmed"}` });
+        g.addEventListener("click", () => selectStation(st.code));
+
+        if (st.labelMode === "spur-box") {
+          g.appendChild(createEl("rect", {
+            x: 415, y: 348, width: 212, height: 54, rx: 12,
+            fill: "var(--card)", stroke: isSel ? "#3F7D18" : "#68C130", "stroke-width": isSel ? "2.6" : "1.8"
+          }));
+          g.appendChild(createEl("text", { x: 521, y: 370, "text-anchor": "middle", "font-size": "14", "font-weight": "800", fill: "var(--foreground)" }, "LG08A 莒光站（機廠支線）"));
+          g.appendChild(createEl("text", { x: 521, y: 390, "text-anchor": "middle", "font-size": "12", "font-weight": "600", fill: "#4D9B20" }, "★ 一期終點・中和／土城交界"));
+        } else if (st.labelMode === "card-right") {
+          g.appendChild(createEl("rect", {
+            x: st.cardX, y: st.cardY, width: st.cardW, height: 44, rx: 8,
+            fill: "var(--card)", stroke: isSel ? "#53A823" : st.stroke, "stroke-width": isSel ? "2.4" : "1.5"
+          }));
+          g.appendChild(createEl("text", { x: st.cardX + 10, y: st.cardY + 18, "font-size": "13.5", "font-weight": "800", fill: "var(--foreground)" }, `${st.code} ${st.name}`));
+          g.appendChild(createEl("text", { x: st.cardX + 10, y: st.cardY + 35, "font-size": "12", "font-weight": "600", fill: "var(--muted-foreground)" }, st.sub));
+        } else if (st.labelMode === "pill-top-left") {
+          g.appendChild(createEl("rect", {
+            x: 298, y: 566, width: 112, height: 26, rx: 7,
+            fill: "var(--card)", stroke: isSel ? "#53A823" : "#0070BD", "stroke-width": isSel ? "2.4" : "1.5"
+          }));
+          g.appendChild(createEl("text", { x: 354, y: 583, "text-anchor": "middle", "font-size": "13", "font-weight": "800", fill: "#0284C7" }, "LG11 土城(暫)"));
+        } else if (st.labelMode === "col" || st.labelMode === "col-transfer") {
+          const isT = st.labelMode === "col-transfer";
+          g.appendChild(createEl("rect", {
+            x: 38, y: st.y - 11, width: 76, height: 22, rx: 6,
+            fill: isT ? "rgba(234, 88, 12, 0.18)" : "rgba(245, 158, 11, 0.16)",
+            stroke: isSel ? "#D97706" : (isT ? "#EA580C" : "none"), "stroke-width": isSel ? "1.8" : "1"
+          }));
+          g.appendChild(createEl("text", { x: 76, y: st.y + 4, "text-anchor": "middle", "font-size": "12", "font-weight": "800", fill: isT ? "#EA580C" : "#D97706" }, st.code));
+          const shortName = st.name.replace("（暫稱）", "(暫)");
+          g.appendChild(createEl("text", { x: 150, y: st.y + 4, "font-size": "13.5", "font-weight": "800", fill: isT ? "#EA580C" : "var(--foreground)" }, isT ? `${shortName}站` : shortName));
+          const offsetX = shortName.length >= 6 ? 236 : (isT ? 206 : 218);
+          g.appendChild(createEl("text", { x: offsetX, y: st.y + 4, "font-size": "12", fill: "var(--muted-foreground)" }, st.sub));
+        } else {
+          const anchor = st.labelMode === "top" || st.labelMode === "bottom" ? "middle" : (st.labelMode === "left" ? "end" : "start");
+          const shortName = st.name.replace("（暫稱）", "(暫)").replace("（ㄌㄚˋ）", "(ㄌㄚˋ)");
+          g.appendChild(createEl("text", { x: st.lx, y: st.ly, "text-anchor": anchor, "font-size": "13.5", "font-weight": "800", fill: "var(--foreground)" }, `${st.code} ${shortName}`));
+          g.appendChild(createEl("text", { x: st.lx, y: st.ly + 16, "text-anchor": anchor, "font-size": "12", fill: "var(--muted-foreground)" }, st.sub));
+        }
+
+        const dotG = createEl("g", { class: `station-node ${visible ? "" : "dimmed"}` });
+        if (isTransfer) {
+          dotG.appendChild(createEl("circle", { cx: st.x, cy: st.y, r: 11, fill: "var(--card)", stroke: "var(--foreground)", "stroke-width": 4 }));
+          const innerColor = st.code === "LG21" ? "#EA580C" : (st.code === "LG11" ? "#D97706" : "#53A823");
+          dotG.appendChild(createEl("circle", { cx: st.x, cy: st.y, r: 5, fill: innerColor }));
+        } else if (st.code === "LG08A") {
+          dotG.appendChild(createEl("circle", { cx: st.x, cy: st.y, r: 9.5, fill: "#68C130", stroke: "#1E5209", "stroke-width": 3 }));
+        } else {
+          const strokeColor = st.phase === 1 ? "#3F7D18" : (st.type === "地下" ? "#4D9B20" : "#D97706");
+          dotG.appendChild(createEl("circle", { cx: st.x, cy: st.y, r: isSel ? 10 : 8.5, fill: isSel ? strokeColor : "var(--card)", stroke: strokeColor, "stroke-width": 3.5 }));
+          if (isSel) {
+            dotG.appendChild(createEl("circle", { cx: st.x, cy: st.y, r: 3.5, fill: "#FFFFFF" }));
+          }
+        }
+        g.appendChild(dotG);
+        layer.appendChild(g);
+      });
+
+      const active = STATIONS.find(s => s.code === selectedCode) || STATIONS[0];
+      const pulse = document.getElementById("activePulse");
+      pulse.setAttribute("cx", active.x);
+      pulse.setAttribute("cy", active.y);
+      pulse.setAttribute("stroke", active.phase === 1 ? "#53A823" : "#D97706");
+    }
+
+    function renderInspector() {
+      const st = STATIONS.find(s => s.code === selectedCode) || STATIONS[0];
+      const box = document.getElementById("inspectorCard");
+      const phaseBadge = st.phase === 1
+        ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background:rgba(104,193,48,0.16);color:#4D9B20;">第一期・2027底完工</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background:rgba(245,158,11,0.16);color:#D97706;">第二期・2031完工</span>`;
+
+      const officialBadge = st.official
+        ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">正式站名</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:rgba(245,158,11,0.14);color:#D97706;">站名未核定</span>`;
+
+      const transferHtml = st.transfers.length
+        ? st.transfers.map(t => `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${t}</span>`).join(" ")
+        : `<span class="text-xs text-[var(--muted-foreground)]">無捷運轉乘（區域主幹線站）</span>`;
+
+      const idx = STATIONS.findIndex(s => s.code === selectedCode);
+      const prevSt = idx > 0 ? STATIONS[idx - 1] : null;
+      const nextSt = idx < STATIONS.length - 1 ? STATIONS[idx + 1] : null;
+
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-xs font-extrabold text-white" style="background:${st.phase === 1 ? '#4FA421' : '#D97706'};">${st.code}</span>
+              ${phaseBadge}
+              ${officialBadge}
+            </div>
+            <h3 class="text-xl font-extrabold text-[var(--foreground)] mt-2">${st.name}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${st.district}・${st.type}車站</p>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-[var(--muted-foreground)] font-semibold">設站位置</div>
+            <div class="text-sm font-bold text-[var(--foreground)] mt-1">${st.location}</div>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-[var(--muted-foreground)] font-semibold mb-1.5">轉乘路線</div>
+            <div class="flex flex-wrap gap-1.5">${transferHtml}</div>
+          </div>
+
+          <div class="rounded-xl p-3 border" style="background:rgba(0,134,89,0.08);border-color:rgba(0,134,89,0.28);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold" style="color:#008659;">往台北小巨蛋（G17）預估</span>
+              ${st.inArena30 ? '<span class="px-2 py-0.5 rounded-full text-xs font-bold text-white" style="background:#008659;">30分圈內</span>' : ''}
+            </div>
+            <div class="text-sm font-extrabold text-[var(--foreground)] mt-1">${st.arenaMin}</div>
+          </div>
+
+          <div>
+            <div class="text-[var(--muted-foreground)] font-semibold mb-1">站點特色與區域亮點</div>
+            <p class="text-xs text-[var(--foreground)] leading-relaxed">${st.highlight}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+          <button ${prevSt ? `onclick="selectStation('${prevSt.code}')"` : "disabled"}
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] disabled:opacity-35 hover:border-[var(--primary)] transition-colors cursor-pointer">
+            ← ${prevSt ? prevSt.code : "起點"}
+          </button>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">${idx + 1} / ${STATIONS.length}</span>
+          <button ${nextSt ? `onclick="selectStation('${nextSt.code}')"` : "disabled"}
+                  class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] disabled:opacity-35 hover:border-[var(--primary)] transition-colors cursor-pointer">
+            ${nextSt ? nextSt.code : "終點"} →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderArenaGrid() {
+      const picks = [
+        { code: "LG01", name: "中正紀念堂", time: "約 14 分", note: "綠線直達 7 站" },
+        { code: "LG02", name: "植物園", time: "約 19–20 分", note: "中正區・南海路" },
+        { code: "LG03", name: "廈安", time: "約 20–22 分", note: "中正/萬華交界" },
+        { code: "LG04", name: "加蚋", time: "約 22–24 分", note: "南萬華・免跨河" },
+        { code: "LG05", name: "永平國小", time: "約 25–27 分", note: "永和過河第1站" },
+        { code: "LG06", name: "中和站", time: "約 27–30 分", note: "萬大＋環狀雙捷" }
+      ];
+      document.getElementById("arenaCommuteGrid").innerHTML = picks.map(p => `
+        <button onclick="selectStation('${p.code}', true)"
+                class="text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-extrabold" style="color:#4D9B20;">${p.code}</span>
+            <span class="text-xs text-[var(--muted-foreground)]">${p.name}</span>
+          </div>
+          <div class="text-sm font-extrabold mt-1" style="color:#008659;">${p.time}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${p.note}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderDistrictPills() {
+      const groups = ["全部", "台北市", "中永和", "土城", "樹林新莊", "一期(2027)", "二期(2031)"];
+      document.getElementById("districtPills").innerHTML = groups.map(g => {
+        const active = activeDistrictGroup === g;
+        return `<button onclick="setDistrictGroup('${g}')"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors border cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'}">
+          ${g}
+        </button>`;
+      }).join("");
+    }
+
+    function renderStationCards() {
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = STATIONS.filter(st => {
+        if (activeDistrictGroup === "一期(2027)" && st.phase !== 1) return false;
+        if (activeDistrictGroup === "二期(2031)" && st.phase !== 2) return false;
+        if (["台北市", "中永和", "土城", "樹林新莊"].includes(activeDistrictGroup) && st.group !== activeDistrictGroup) return false;
+        if (q) {
+          const hay = `${st.code} ${st.name} ${st.district} ${st.location} ${st.transfers.join(" ")} ${st.highlight}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("stationCardsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[var(--muted-foreground)]">查無符合條件的車站，請調整關鍵字或篩選條件。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(st => {
+        const isSel = st.code === selectedCode;
+        return `
+          <button onclick="selectStation('${st.code}', true)"
+                  class="text-left p-3.5 rounded-xl border transition-all bg-[var(--background)] cursor-pointer ${isSel ? 'ring-2 ring-[var(--primary)] border-[var(--primary)]' : 'border-[var(--border)] hover:border-[var(--primary)]'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-md text-xs font-extrabold text-white shrink-0" style="background:${st.phase === 1 ? '#4FA421' : '#D97706'};">${st.code}</span>
+                <span class="text-sm font-extrabold text-[var(--foreground)] truncate">${st.name}</span>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] shrink-0">${st.type.includes("地下") ? "地下" : "高架"}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1.5">${st.district}</div>
+            <div class="text-xs text-[var(--foreground)] mt-1 truncate">${st.location}</div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-semibold" style="background:${st.phase === 1 ? 'rgba(104,193,48,0.14);color:#4D9B20;' : 'rgba(245,158,11,0.14);color:#D97706;'}">${st.phase === 1 ? '2027底完工' : '2031完工'}</span>
+              ${st.transfers.length ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">轉乘站</span>` : ""}
+              ${st.inArena30 ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold" style="background:rgba(0,134,89,0.14);color:#008659;">小巨蛋30分內</span>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateMapFilterButtons() {
+      document.querySelectorAll(".map-filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === activeMapFilter;
+        btn.className = `map-filter-btn px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors border cursor-pointer ${
+          active
+            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+            : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
+        }`;
+      });
+    }
+
+    function selectStation(code, scrollTop) {
+      selectedCode = code;
+      renderSvgStations();
+      renderInspector();
+      renderStationCards();
+      if (scrollTop) {
+        document.getElementById("routeSvg").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function setDistrictGroup(g) {
+      activeDistrictGroup = g;
+      renderDistrictPills();
+      renderStationCards();
+    }
+
+    document.getElementById("mapFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".map-filter-btn");
+      if (!btn) return;
+      activeMapFilter = btn.dataset.filter;
+      updateMapFilterButtons();
+      renderSvgStations();
+    });
+
+    document.getElementById("stationSearch").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderStationCards();
+    });
+
+    updateMapFilterButtons();
+    renderSvgStations();
+    renderInspector();
+    renderArenaGrid();
+    renderDistrictPills();
+    renderStationCards();
+  </script>
+</body>
+</html>
