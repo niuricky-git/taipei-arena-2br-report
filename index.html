@@ -116,7 +116,7 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
-            <span class="font-mono font-semibold text-[var(--primary)]">2026-12-19 V2.2（實測清榜・已移除 3 案下架）</span>
+            <span class="font-mono font-semibold text-[var(--primary)]">2026-12-19 V2.3（新增「⭐ 自選比較」獨立儀表板）</span>
             <span>·</span>
             <span>小巨蛋捷運 ≤ 30 分 (+1–2 站)</span>
             <span>·</span>
@@ -168,6 +168,16 @@
             <span>Google Sheets 追蹤表</span>
           </a>
 
+          <a
+            href="https://docs.google.com/spreadsheets/d/1B-kswvQBfVQXAnv2rkTnTKIuHRgP7pyrREN2pM7Nlfw/edit#gid=1867186875"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="直接前往「自選加碼比較」分頁貼上建案名或房仲連結"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--warning)] text-[var(--warning)] bg-[var(--background)] hover:bg-[var(--secondary)] transition"
+          >
+            <span>⭐ 貼自選建案 ↗</span>
+          </a>
+
           <button
             id="btnShare"
             type="button"
@@ -207,8 +217,8 @@
         </div>
       </div>
 
-      <!-- 4 At-a-Glance Visual KPI Counters -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+      <!-- 5 At-a-Glance Visual KPI Counters -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 pt-1">
         <button type="button" onclick="switchTab('picks'); setPickFilter('pass')" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer">
           <div class="flex items-center justify-between">
             <span class="text-xs text-[var(--muted-foreground)]">雙關過關（格局加權）</span>
@@ -216,7 +226,18 @@
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
             <span class="text-2xl font-bold font-mono tabular-nums text-[var(--success)]">11</span>
-            <span class="text-xs text-[var(--muted-foreground)]">景安贊・捷運一品・揚昇河畔等在售</span>
+            <span class="text-xs text-[var(--muted-foreground)]">景安贊・捷運一品等</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="switchTab('custom')" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--warning)]/60 hover:border-[var(--warning)] transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--warning)]">⭐ 我的自選比較</span>
+            <svg class="w-4 h-4 text-[var(--warning)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="kpiCustomCount" class="text-2xl font-bold font-mono tabular-nums text-[var(--warning)]">0</span>
+            <span id="kpiCustomSub" class="text-xs text-[var(--muted-foreground)]">獨立PK儀表板・Sheet同步</span>
           </div>
         </button>
 
@@ -227,7 +248,7 @@
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
             <span class="text-2xl font-bold font-mono tabular-nums text-[var(--warning)]">2</span>
-            <span class="text-xs text-[var(--muted-foreground)]">江翠 Park・逍遙遊 37分・步行12–13分</span>
+            <span class="text-xs text-[var(--muted-foreground)]">江翠 Park・逍遙遊 37分</span>
           </div>
         </button>
 
@@ -238,18 +259,18 @@
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
             <span class="text-2xl font-bold font-mono tabular-nums text-[var(--primary)]">3</span>
-            <span class="text-xs text-[var(--muted-foreground)]">星光環・力欣百漾・閱禾琚 4圖對照</span>
+            <span class="text-xs text-[var(--muted-foreground)]">星光環・力欣・閱禾琚</span>
           </div>
         </button>
 
         <button type="button" onclick="switchTab('market')" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer">
           <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">114–115年實登明細庫</span>
+            <span class="text-xs text-[var(--muted-foreground)]">114–115年實登庫</span>
             <svg class="w-4 h-4 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
             <span class="text-2xl font-bold font-mono tabular-nums text-[var(--primary)]">32</span>
-            <span class="text-xs text-[var(--muted-foreground)]">筆含內政部115/12/11一手官方CSV</span>
+            <span class="text-xs text-[var(--muted-foreground)]">筆含內政部12/11 CSV</span>
           </div>
         </button>
       </div>
@@ -259,6 +280,9 @@
     <nav class="tab-scroll flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" aria-label="報表分頁">
       <button type="button" data-tab="picks" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
         🏆 格局加權總榜（格局・採光）
+      </button>
+      <button type="button" data-tab="custom" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+        ⭐ 自選比較儀表板（<span id="customTabCount">0</span>案・獨立PK）
       </button>
       <button type="button" data-tab="mezzanine" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
         🪜 夾層四圖詳解（3案立體看懂）
@@ -310,6 +334,62 @@
       <!-- Cards Grid -->
       <div id="picksGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
     </main>
+
+    <!-- TAB 1.2: DEDICATED CUSTOM PICKS & SIDE-BY-SIDE PK COMPARISON DASHBOARD -->
+    <section id="panel-custom" class="tab-panel hidden space-y-4 animate-enter">
+      <!-- Top Intake & Sync Control Strip -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">⭐ 我的自選加碼專區（獨立於 16 案總榜）</h2>
+              <span id="customStatusPill" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--warning)]">已同步 0 案</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              只要在 Google Sheets「<strong class="text-[var(--foreground)]">自選加碼比較</strong>」黃色輸入區貼上「建案名稱」或「房仲連結」，回對話說「同步自選清單」，就會自動查核、100 分評分、實測 Google Maps 通勤，並獨立顯示在這裡與下方 PK 矩陣。
+            </p>
+          </div>
+          <a
+            href="https://docs.google.com/spreadsheets/d/1B-kswvQBfVQXAnv2rkTnTKIuHRgP7pyrREN2pM7Nlfw/edit#gid=1867186875"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition"
+          >
+            <span>📝 開啟 Sheet「自選加碼比較」貼建案 ↗</span>
+          </a>
+        </div>
+
+        <!-- Custom Picks Cards (or Clean 3-Step Onboarding Strip when empty) -->
+        <div id="customPicksGrid"></div>
+      </div>
+
+      <!-- Independent 4-Way Side-by-Side PK Comparison Matrix -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">⚔️ 獨立 PK 比較儀表板（最多 4 間並排橫向對決）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">點選下方任 1–4 間物件（自選加碼 ＋ 總榜標竿自由混搭），自動高亮各項冠軍（最高總分、最高格局、最低開價、最大主建、最快通勤）</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button type="button" onclick="applyComparePreset('default')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition cursor-pointer">
+              預設標竿 PK
+            </button>
+            <button type="button" onclick="applyComparePreset('customVsTop')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
+              自選 vs #1 景安贊
+            </button>
+            <button type="button" onclick="applyComparePreset('clear')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+              清空重選
+            </button>
+          </div>
+        </div>
+
+        <!-- Picker Chips -->
+        <div id="comparePicker" class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-2.5"></div>
+
+        <!-- Comparison Matrix Table -->
+        <div id="compareTableWrap" class="overflow-x-auto"></div>
+      </div>
+    </section>
 
     <!-- TAB 1.5: DEDICATED 4-VIEW MEZZANINE VISUAL BOARD -->
     <section id="panel-mezzanine" class="tab-panel hidden space-y-4 animate-enter">
@@ -1556,6 +1636,18 @@
         ]
       }
     ];
+
+    // =========================================================================
+    // CUSTOM PICKS — Synced 1:1 from Google Sheets「自選加碼比較」(gid=1867186875)
+    // =========================================================================
+    // Schema per item:
+    // { id, code: 'C01', name, district, address, ask, askFull?, askNote,
+    //   realLow, realHigh, realLabel, score, fpScore, statusLabel, badgeTone,
+    //   layout, pingTotal, pingMain, pingExtra, age, floor, mgmt, mgmtFee,
+    //   mrt, walkMin, walkDist, mrtMin, transfer,
+    //   lighting: { summary, orient, chips: [{icon, text, tone}] },
+    //   userNote, source, url, checklist: [], txs: [], syncedAt }
+    const CUSTOM_PICKS = [];
 
     const COMMUTE_ALL = [
       { name: '閱禾琚', district: '中山', mrt: '松江南京站', walk: 4, walkDist: '290m', mrtTime: 4, transfer: '綠線直達2站', status: 'pass', note: '全場最快（登記1房夾層）' },
@@ -4297,15 +4389,25 @@
                     ${p.hasMezzanine ? `<span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--primary)]">🪜 ${p.mezzTag}</span>` : ''}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onclick="speakProperty('${p.id}')"
-                  class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition cursor-pointer"
-                  title="語音播報這間重點"
-                >
-                  <svg class="w-3.5 h-3.5 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                  <span>聽重點</span>
-                </button>
+                <div class="shrink-0 flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onclick="toggleCompare('${p.id}')"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${isCompared(p.id) ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"
+                    title="加入／移出獨立 PK 比較儀表板（最多4間）"
+                  >
+                    <span>${isCompared(p.id) ? '✓ PK中' : '⚔️ PK'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="speakProperty('${p.id}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition cursor-pointer"
+                    title="語音播報這間重點"
+                  >
+                    <svg class="w-3.5 h-3.5 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <span>聽重點</span>
+                  </button>
+                </div>
               </div>
 
               <!-- Price Gauge -->
@@ -4878,9 +4980,354 @@
       }
     });
 
+    // =========================================================================
+    // RENDER TAB 1.2: CUSTOM PICKS & INDEPENDENT 4-WAY PK COMPARISON DASHBOARD
+    // =========================================================================
+    function getAllComparableItems() {
+      return [
+        ...CUSTOM_PICKS.map((c) => ({ ...c, _isCustom: true })),
+        ...PROPERTIES.map((p) => ({ ...p, _isCustom: false }))
+      ];
+    }
+
+    function getDefaultCompareIds() {
+      const customIds = CUSTOM_PICKS.slice(0, 2).map((c) => c.id);
+      const benchmarks = ['jinganzan', 'jieyunyipin', 'baohe'];
+      const merged = [...customIds];
+      for (const b of benchmarks) {
+        if (merged.length >= 3) break;
+        if (!merged.includes(b)) merged.push(b);
+      }
+      return merged;
+    }
+
+    let compareIds = getDefaultCompareIds();
+
+    function isCompared(id) {
+      return compareIds.includes(id);
+    }
+
+    function toggleCompare(id) {
+      if (compareIds.includes(id)) {
+        compareIds = compareIds.filter((x) => x !== id);
+      } else {
+        if (compareIds.length >= 4) {
+          compareIds = [...compareIds.slice(1), id];
+        } else {
+          compareIds = [...compareIds, id];
+        }
+      }
+      renderCustomDashboard();
+      renderPicks();
+    }
+
+    function applyComparePreset(mode) {
+      if (mode === 'clear') {
+        compareIds = [];
+      } else if (mode === 'customVsTop') {
+        if (CUSTOM_PICKS.length > 0) {
+          compareIds = [...CUSTOM_PICKS.slice(0, 3).map((c) => c.id), 'jinganzan'].slice(0, 4);
+        } else {
+          compareIds = ['jinganzan', 'jieyunyipin', 'baohe'];
+        }
+      } else {
+        compareIds = getDefaultCompareIds();
+      }
+      renderCustomDashboard();
+      renderPicks();
+    }
+
+    function parseNum(str) {
+      if (typeof str === 'number') return str;
+      const m = String(str || '').match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : null;
+    }
+
+    function renderCustomDashboard() {
+      const count = CUSTOM_PICKS.length;
+      const tabCnt = document.getElementById('customTabCount');
+      const kpiCnt = document.getElementById('kpiCustomCount');
+      const kpiSub = document.getElementById('kpiCustomSub');
+      const pill = document.getElementById('customStatusPill');
+      if (tabCnt) tabCnt.textContent = String(count);
+      if (kpiCnt) kpiCnt.textContent = String(count);
+      if (kpiSub) kpiSub.textContent = count > 0 ? '已從 Sheet 同步・點看PK' : '獨立PK儀表板・Sheet同步';
+      if (pill) {
+        pill.textContent = count > 0 ? `已同步 ${count} 案` : '等待貼入第 1 案（下方 PK 矩陣已可直接試用）';
+      }
+
+      // 1. Custom Picks Cards OR Clean 3-Step Onboarding Guide
+      const grid = document.getElementById('customPicksGrid');
+      if (grid) {
+        if (count === 0) {
+          grid.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--warning)]/50 space-y-1.5">
+                <div class="font-bold text-[var(--warning)]">① 在 Google Sheets 貼上建案或網址</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">打開「<strong class="text-[var(--foreground)]">自選加碼比較</strong>」分頁，在黃色 <strong class="text-[var(--foreground)]">B 欄（建案名稱）</strong>或 <strong class="text-[var(--foreground)]">C 欄（房仲連結）</strong>貼上你想加碼看的物件（擇一即可，D 欄可寫想問重點）。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+                <div class="font-bold text-[var(--primary)]">② 回對話說一聲「同步自選清單」</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">AI 自動偵測標記 <code class="px-1 py-0.5 rounded bg-[var(--secondary)]">⏳ 待同步</code> 的新列，即時查核在售狀態、最新實登、Google Maps 步行／小巨蛋通勤與 100 分好格局評分。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+                <div class="font-bold text-[var(--success)]">③ 自動進駐此專區 ＋ 並排 PK 總榜</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">結果會回填至 Sheet 右半部，並獨立顯示在這裡（不干擾原本 16 案總榜），且自動排入下方 PK 儀表板第 1 欄與 <strong class="text-[var(--foreground)]">#1 景安贊／#2 捷運一品</strong> 直接橫向對決！</p>
+              </div>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              ${CUSTOM_PICKS.map((p) => {
+                const toneColor = p.badgeTone === 'success' ? 'text-[var(--success)]' : p.badgeTone === 'error' ? 'text-[var(--error)]' : 'text-[var(--warning)]';
+                const inPk = isCompared(p.id);
+                return `
+                  <article id="card-${p.id}" class="card-lift bg-[var(--background)] border border-[var(--warning)]/60 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-[var(--warning)] text-white">⭐ ${p.code || '自選'}</span>
+                          <h3 class="text-base font-bold text-[var(--foreground)]">${p.name}</h3>
+                          <span class="text-xs text-[var(--muted-foreground)]">${p.district || ''}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                          <span class="inline-block px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--primary)]">🏆 ${p.score}分｜格局 ${p.fpScore}/40</span>
+                          <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] ${toneColor}">${p.statusLabel || '自選加碼'}</span>
+                          ${p.syncedAt ? `<span class="text-xs font-mono text-[var(--muted-foreground)]">同步 ${p.syncedAt}</span>` : ''}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onclick="toggleCompare('${p.id}')"
+                        class="shrink-0 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${inPk ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]'}"
+                      >
+                        ${inPk ? '✓ 已在 PK 表' : '⚔️ 加入 PK'}
+                      </button>
+                    </div>
+                    ${p.userNote ? `<div class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--warning)]/40 text-xs text-[var(--foreground)]"><strong class="text-[var(--warning)]">📝 我的備註：</strong>${p.userNote}</div>` : ''}
+                    ${typeof p.ask === 'number' ? renderPriceGauge(p) : ''}
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--secondary)] text-xs">
+                      <div class="flex flex-wrap items-center gap-1.5 font-medium text-[var(--foreground)]">
+                        <span>🚶 ${p.walkMin ?? '—'}分 ${p.walkDist ? '(' + p.walkDist + ')' : ''}</span>
+                        <span class="text-[var(--muted-foreground)]">→</span>
+                        <span>🚇 ${p.mrt || '—'}</span>
+                        <span class="text-[var(--muted-foreground)]">→</span>
+                        <span class="text-[var(--primary)] font-bold">🏟️ 小巨蛋 ${p.mrtMin ?? '—'}分</span>
+                      </div>
+                      <span class="text-[var(--muted-foreground)]">${p.transfer || ''}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-xs text-[var(--muted-foreground)]">
+                      <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">📐 ${p.pingTotal || '—'}（${p.pingMain || '—'}）</span>
+                      <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">⏳ 屋齡 ${p.age || '—'}</span>
+                      <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">🏢 ${p.floor || '—'}</span>
+                      <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--card)]">👮 ${p.mgmt || '—'}</span>
+                    </div>
+                    ${p.lighting && p.lighting.summary ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">☀️ 格局採光＆評析：</strong>${p.lighting.summary}</p>` : ''}
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                      ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">查看原物件頁（${(p.source || '連結').split('（')[0]}）↗</a>` : ''}
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+      }
+
+      // 2. Render Picker Chips for Side-by-Side PK Matrix
+      const picker = document.getElementById('comparePicker');
+      const allItems = getAllComparableItems();
+      if (picker) {
+        const chipHtml = (item) => {
+          const active = isCompared(item.id);
+          const tag = item._isCustom ? `⭐ ${item.code || '自選'}` : (item.rank ? `#${item.rank}` : (item.tier === 'gem' ? '🌟' : '⚠️'));
+          return `
+            <button
+              type="button"
+              onclick="toggleCompare('${item.id}')"
+              class="px-2.5 py-1 rounded-lg text-xs transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"
+            >
+              ${active ? '✓ ' : ''}${tag} ${item.name}
+            </button>
+          `;
+        };
+        picker.innerHTML = `
+          ${CUSTOM_PICKS.length > 0 ? `
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--warning)]">⭐ 我的自選加碼（${CUSTOM_PICKS.length} 案）</div>
+              <div class="flex flex-wrap gap-1.5">${allItems.filter((x) => x._isCustom).map(chipHtml).join('')}</div>
+            </div>
+          ` : ''}
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[var(--foreground)]">🏆 總榜標竿（16 案，點選加入／取消並排 PK）</span>
+              <span class="font-mono text-[var(--muted-foreground)]">已選 ${compareIds.length} / 4 間</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${allItems.filter((x) => !x._isCustom).map(chipHtml).join('')}</div>
+          </div>
+        `;
+      }
+
+      // 3. Render Side-by-Side Comparison Matrix
+      const wrap = document.getElementById('compareTableWrap');
+      if (!wrap) return;
+      const selected = compareIds.map((id) => allItems.find((x) => x.id === id)).filter(Boolean);
+      if (selected.length === 0) {
+        wrap.innerHTML = `<div class="p-6 text-center rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)] text-xs text-[var(--muted-foreground)]">請點選上方 1–4 間物件，立即展開橫向 PK 比較表！</div>`;
+        return;
+      }
+
+      // Compute Best-in-Row winners
+      const validNums = (arr) => arr.filter((v) => typeof v === 'number' && !Number.isNaN(v));
+      const maxScore = Math.max(...validNums(selected.map((p) => p.score)));
+      const maxFp = Math.max(...validNums(selected.map((p) => p.fpScore)));
+      const minAsk = Math.min(...validNums(selected.map((p) => p.ask)));
+      const maxMainPing = Math.max(...validNums(selected.map((p) => parseNum(p.pingMain))));
+      const minAge = Math.min(...validNums(selected.map((p) => parseNum(p.age))));
+      const minCommute = Math.min(...validNums(selected.map((p) => (typeof p.walkMin === 'number' && typeof p.mrtMin === 'number') ? p.walkMin + p.mrtMin : NaN)));
+      const winCls = (cond) => cond && selected.length > 1 ? 'text-[var(--success)] font-bold' : 'text-[var(--foreground)]';
+
+      wrap.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+          <thead>
+            <tr class="border-b-2 border-[var(--border)]">
+              <th class="py-2.5 pr-3 w-28 font-semibold text-[var(--muted-foreground)] align-top">比較維度</th>
+              ${selected.map((p) => `
+                <th class="py-2.5 px-3 align-top border-l border-[var(--card-border)] ${p._isCustom ? 'bg-[var(--warning)]/10' : ''}">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div>
+                      <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-mono font-bold ${p._isCustom ? 'bg-[var(--warning)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+                        ${p._isCustom ? '⭐ ' + (p.code || '自選') : (p.rank ? '#' + p.rank : (p.tier === 'gem' ? '🌟 遺珠' : '⚠️ 備選'))}
+                      </span>
+                      <div class="text-sm font-bold text-[var(--foreground)] mt-1">${p.name}</div>
+                      <div class="font-normal text-[var(--muted-foreground)]">${p.district || ''}</div>
+                    </div>
+                    <button type="button" onclick="toggleCompare('${p.id}')" class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer" title="移出 PK">✕</button>
+                  </div>
+                </th>
+              `).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">🏆 綜合總分</td>
+              ${selected.map((p) => `
+                <td class="py-2.5 px-3 border-l border-[var(--card-border)] font-mono ${winCls(p.score === maxScore)}">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-base">${p.score ?? '—'}</span>
+                    <span class="text-[var(--muted-foreground)] font-normal">/ 100</span>
+                    ${p.score === maxScore && selected.length > 1 ? '<span class="px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] text-[10px]">最高</span>' : ''}
+                  </div>
+                  <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden mt-1.5"><div class="h-full bg-[var(--primary)]" style="width:${Math.min(100, p.score || 0)}%"></div></div>
+                </td>
+              `).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">📐 格局採光</td>
+              ${selected.map((p) => `
+                <td class="py-2.5 px-3 border-l border-[var(--card-border)]">
+                  <div class="font-mono ${winCls(p.fpScore === maxFp)}">${p.fpScore ?? '—'} / 40 ${p.fpScore === maxFp && selected.length > 1 ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] text-[10px]">格局王</span>' : ''}</div>
+                  <div class="text-[var(--muted-foreground)] mt-0.5 leading-snug">${(p.lighting && p.lighting.summary) || p.layout || '—'}</div>
+                </td>
+              `).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">💰 開價（屋價）</td>
+              ${selected.map((p) => `
+                <td class="py-2.5 px-3 border-l border-[var(--card-border)]">
+                  <div class="font-mono text-sm ${winCls(p.ask === minAsk)}">${typeof p.ask === 'number' ? p.ask.toLocaleString() + ' 萬' : (p.ask || '—')} ${p.ask === minAsk && selected.length > 1 ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] text-[10px]">最甜</span>' : ''}</div>
+                  <div class="text-[var(--muted-foreground)] mt-0.5">${p.askNote || (p.askFull ? '含車總價 ' + p.askFull.toLocaleString() + ' 萬' : '')}</div>
+                </td>
+              `).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">📊 社區實登</td>
+              ${selected.map((p) => {
+                const gap = (typeof p.ask === 'number' && typeof p.realLow === 'number') ? p.ask - p.realLow : null;
+                return `
+                  <td class="py-2.5 px-3 border-l border-[var(--card-border)]">
+                    <div class="font-medium text-[var(--foreground)]">${p.realLabel || '—'}</div>
+                    ${gap !== null ? `<div class="font-mono mt-0.5 ${gap <= 120 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${gap >= 0 ? '距實登低標 +' + gap + ' 萬' : '低於實登 ' + Math.abs(gap) + ' 萬!'}</div>` : ''}
+                  </td>
+                `;
+              }).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">📏 坪數／主建</td>
+              ${selected.map((p) => {
+                const mp = parseNum(p.pingMain);
+                return `
+                  <td class="py-2.5 px-3 border-l border-[var(--card-border)]">
+                    <div class="${winCls(mp === maxMainPing)}">${p.pingMain || '—'} ${mp === maxMainPing && selected.length > 1 ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] text-[10px]">最大室內</span>' : ''}</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">${p.pingTotal || ''}${p.pingExtra ? ' · ' + p.pingExtra : ''}</div>
+                  </td>
+                `;
+              }).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">⏳ 屋齡／樓層</td>
+              ${selected.map((p) => {
+                const ag = parseNum(p.age);
+                return `
+                  <td class="py-2.5 px-3 border-l border-[var(--card-border)]">
+                    <div class="${winCls(ag === minAge)}">${p.age || '—'} ${ag === minAge && selected.length > 1 ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] text-[10px]">最新</span>' : ''}</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">${p.floor || '—'}</div>
+                  </td>
+                `;
+              }).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">🚶 步行捷運</td>
+              ${selected.map((p) => {
+                const ok = typeof p.walkMin === 'number' && p.walkMin <= 10;
+                return `
+                  <td class="py-2.5 px-3 border-l border-[var(--card-border)]">
+                    <span class="font-mono font-semibold ${ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${p.walkMin ?? '—'} 分</span>
+                    <span class="text-[var(--muted-foreground)]">（${p.mrt || '—'}${p.walkDist ? ' · ' + p.walkDist : ''}）</span>
+                  </td>
+                `;
+              }).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">🚇 合計通勤</td>
+              ${selected.map((p) => {
+                const tot = (typeof p.walkMin === 'number' && typeof p.mrtMin === 'number') ? p.walkMin + p.mrtMin : null;
+                return `
+                  <td class="py-2.5 px-3 border-l border-[var(--card-border)]">
+                    <div class="font-mono ${winCls(tot === minCommute)}">${tot !== null ? '合計 ' + tot + ' 分' : '—'} ${tot === minCommute && selected.length > 1 ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] text-[10px]">最快</span>' : ''}</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">捷運 ${p.mrtMin ?? '—'} 分（${p.transfer || ''}）</div>
+                  </td>
+                `;
+              }).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">👮 物業管理</td>
+              ${selected.map((p) => `
+                <td class="py-2.5 px-3 border-l border-[var(--card-border)] text-[var(--muted-foreground)]">
+                  <div class="text-[var(--foreground)]">${p.mgmt || '—'}</div>
+                  <div class="mt-0.5">管理費：${p.mgmtFee || '依管委會'}</div>
+                </td>
+              `).join('')}
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold text-[var(--muted-foreground)]">🔍 必看＆連結</td>
+              ${selected.map((p) => `
+                <td class="py-2.5 px-3 border-l border-[var(--card-border)] space-y-2">
+                  <div class="text-[var(--muted-foreground)] leading-snug">${(p.checklist && p.checklist[0]) || p.userNote || '—'}</div>
+                  ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">看原頁 ↗</a>` : ''}
+                </td>
+              `).join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
     // Initial render
     switchTab('picks');
     renderPicks();
+    renderCustomDashboard();
     renderMezzanineBoard();
     renderCommuteList();
     renderTx();
