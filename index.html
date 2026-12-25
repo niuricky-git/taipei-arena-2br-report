@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小巨蛋 30 分生活圈｜好格局兩房加權視覺報表 (2026-12-19)</title>
-  <meta name="description" content="台北小巨蛋捷運放寬至30分鐘（+1-2站）、社區實登1700-1800萬、25年內電梯兩房好格局加權視覺看屋報表，含16案在售格局圖、3案夾層四圖詳解、Google Maps通勤實測與語音導覽。" />
+  <title>小巨蛋 30 分生活圈｜好格局兩房加權視覺報表 ＋ 萬大線開通預想 (2026-12-25)</title>
+  <meta name="description" content="台北小巨蛋捷運放寬至30分鐘（+1-2站）＋萬大線一期通車解鎖預想、社區實登1700-1800萬、25年內電梯兩房好格局加權視覺看屋報表，含23案傳統家配SVG格局圖、3案夾層四圖詳解、Google Maps通勤實測與語音導覽。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="雙北捷運兩房看屋視覺報表｜格局加權＋30分寬容版" />
-  <meta property="og:description" content="2026-12-19 已清除下架物件！含11案雙關過關排行＋2案格局天花板遺珠＋3案特殊備選傳統家配圖、3案夾層四圖與Google Maps實測。" />
+  <meta property="og:title" content="雙北捷運兩房看屋視覺報表｜格局加權＋萬大線通車解鎖版" />
+  <meta property="og:description" content="2026-12-25 V2.4 新增萬大線一期（LG04加蚋/LG05永平國小/LG06中和）7案通車預想＋傳統家配SVG格局圖，搭配11案現況雙關排行、2案遺珠、3案夾層四圖與Google Maps實測。" />
   <meta property="og:url" content="https://niuricky-git.github.io/taipei-arena-2br-report/" />
   <meta name="twitter:card" content="summary" />
   <script>
@@ -116,9 +116,9 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
-            <span class="font-mono font-semibold text-[var(--primary)]">2026-12-19 V2.3（新增「⭐ 自選比較」獨立儀表板）</span>
+            <span class="font-mono font-semibold text-[var(--primary)]">2026-12-25 V2.4（新增「🌿 萬大線通車解鎖」7 案實測）</span>
             <span>·</span>
-            <span>小巨蛋捷運 ≤ 30 分 (+1–2 站)</span>
+            <span>小巨蛋捷運 ≤ 30 分 (+1–2 站 ＋ 萬大線一期)</span>
             <span>·</span>
             <span>實登 1,700–1,800 萬兩房</span>
           </div>
@@ -157,6 +157,14 @@
           >
             1.1x
           </button>
+
+          <a
+            href="./wanda-line/"
+            title="開啟台北捷運萬大線全線 22 站互動路線圖與通車導覽"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--success)]/70 text-[var(--success)] bg-[var(--background)] hover:bg-[var(--secondary)] transition"
+          >
+            <span>🌿 萬大線 22 站路線圖 ↗</span>
+          </a>
 
           <a
             href="https://docs.google.com/spreadsheets/d/1B-kswvQBfVQXAnv2rkTnTKIuHRgP7pyrREN2pM7Nlfw/edit"
@@ -217,16 +225,27 @@
         </div>
       </div>
 
-      <!-- 5 At-a-Glance Visual KPI Counters -->
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 pt-1">
+      <!-- 6 At-a-Glance Visual KPI Counters -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 pt-1">
         <button type="button" onclick="switchTab('picks'); setPickFilter('pass')" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] transition cursor-pointer">
           <div class="flex items-center justify-between">
-            <span class="text-xs text-[var(--muted-foreground)]">雙關過關（格局加權）</span>
+            <span class="text-xs text-[var(--muted-foreground)]">現況雙關過關</span>
             <svg class="w-4 h-4 text-[var(--success)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
             <span class="text-2xl font-bold font-mono tabular-nums text-[var(--success)]">11</span>
-            <span class="text-xs text-[var(--muted-foreground)]">景安贊・捷運一品等</span>
+            <span class="text-xs text-[var(--muted-foreground)]">景安贊・捷運一品</span>
+          </div>
+        </button>
+
+        <button type="button" onclick="switchTab('wanda')" class="text-left p-3 rounded-xl bg-[var(--background)] border border-[var(--success)]/70 hover:border-[var(--success)] transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--success)]">🌿 萬大線通車解鎖</span>
+            <svg class="w-4 h-4 text-[var(--success)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </div>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span class="text-2xl font-bold font-mono tabular-nums text-[var(--success)]">7</span>
+            <span class="text-xs text-[var(--muted-foreground)]">4雙關＋3遺珠(2027底)</span>
           </div>
         </button>
 
@@ -237,7 +256,7 @@
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
             <span id="kpiCustomCount" class="text-2xl font-bold font-mono tabular-nums text-[var(--warning)]">0</span>
-            <span id="kpiCustomSub" class="text-xs text-[var(--muted-foreground)]">獨立PK儀表板・Sheet同步</span>
+            <span id="kpiCustomSub" class="text-xs text-[var(--muted-foreground)]">獨立PK・支援萬大PK</span>
           </div>
         </button>
 
@@ -248,7 +267,7 @@
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
             <span class="text-2xl font-bold font-mono tabular-nums text-[var(--warning)]">2</span>
-            <span class="text-xs text-[var(--muted-foreground)]">江翠 Park・逍遙遊 37分</span>
+            <span class="text-xs text-[var(--muted-foreground)]">江翠 Park・逍遙遊</span>
           </div>
         </button>
 
@@ -269,8 +288,8 @@
             <svg class="w-4 h-4 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
-            <span class="text-2xl font-bold font-mono tabular-nums text-[var(--primary)]">32</span>
-            <span class="text-xs text-[var(--muted-foreground)]">筆含內政部12/11 CSV</span>
+            <span class="text-2xl font-bold font-mono tabular-nums text-[var(--primary)]">43</span>
+            <span class="text-xs text-[var(--muted-foreground)]">筆含萬大線實登</span>
           </div>
         </button>
       </div>
@@ -279,7 +298,10 @@
     <!-- Primary Tab Strip -->
     <nav class="tab-scroll flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" aria-label="報表分頁">
       <button type="button" data-tab="picks" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
-        🏆 格局加權總榜（格局・採光）
+        🏆 格局加權總榜（現況 16 案）
+      </button>
+      <button type="button" data-tab="wanda" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+        🌿 萬大線開通預想（7案・2027底）
       </button>
       <button type="button" data-tab="custom" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
         ⭐ 自選比較儀表板（<span id="customTabCount">0</span>案・獨立PK）
@@ -288,13 +310,13 @@
         🪜 夾層四圖詳解（3案立體看懂）
       </button>
       <button type="button" data-tab="commute" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
-        通勤＆30分寬容雷達（Google Maps）
+        通勤＆萬大線雷達（Google Maps）
       </button>
       <button type="button" data-tab="market" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
         市場走勢＆實登庫
       </button>
       <button type="button" data-tab="system" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer">
-        加權公式＆西門市況
+        加權公式＆區域市況
       </button>
     </nav>
 
@@ -303,24 +325,25 @@
       <!-- Scoring Methodology + West Gate Quick Notice Strip -->
       <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs">
         <div class="space-y-1">
-          <div class="font-bold text-[var(--foreground)]">🏆 本次更新：2026-12-19 實測清榜（移除 3 案下架）＋ 捷運 ≤ 30 分＆好格局加權（佔 40/100 分）</div>
+          <div class="font-bold text-[var(--foreground)]">🏆 V2.4 更新：新增「🌿 萬大線一期開通預想」7 案實測 ＋ 現況雙關 11 案好格局排行（40/100 分）</div>
           <div class="text-[var(--muted-foreground)]">
             格局評分：明廳(+10)・邊間雙/三面採光(+8)・雙臥開窗(+6)・衛浴開窗(+6)・獨立廚房接陽台(+5)・主建≥14坪零走道(+5)。
-            <span class="text-[var(--warning)] font-medium">西門／萬華實況：1,700–1,800 萬 25 年內合規成屋僅「台北晶麒」（暗廳），要明廳正兩房門檻已達 2,175 萬+。</span>
+            <span class="text-[var(--success)] font-medium">新亮點：假設萬大線一期（預計 2027 底完工）通車，LG04 加蚋／LG05 永平國小／LG06 中和可經 LG01 轉綠線 23–28 分直達小巨蛋！</span>
           </div>
         </div>
-        <button type="button" onclick="switchTab('picks'); setPickFilter('gem')" class="shrink-0 self-start lg:self-auto px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--warning)] font-semibold hover:opacity-85 transition cursor-pointer">
-          看 2 間板橋/三重「格局 37 分遺珠」→
+        <button type="button" onclick="switchTab('wanda')" class="shrink-0 self-start lg:self-auto px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--success)] font-semibold hover:opacity-85 transition cursor-pointer">
+          看「🌿 萬大線開通解鎖」7 案 →
         </button>
       </div>
 
       <!-- Filter Row -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-filter="pass" class="pick-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">🏆 雙關過關排行 (11)</button>
+          <button type="button" data-filter="pass" class="pick-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">🏆 現況雙關過關 (11)</button>
+          <button type="button" data-filter="wanda" class="pick-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">🌿 萬大線開通解鎖 (7)</button>
           <button type="button" data-filter="gem" class="pick-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">🌟 格局天花板遺珠 (2)</button>
           <button type="button" data-filter="close" class="pick-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">⚠️ 特殊備選 (3)</button>
-          <button type="button" data-filter="all" class="pick-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">全部顯示 (16)</button>
+          <button type="button" data-filter="all" class="pick-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">全部顯示 (23)</button>
         </div>
         <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
           <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-1.5 bg-[var(--foreground)] inline-block rounded-xs"></span>實牆</span>
@@ -335,6 +358,104 @@
       <div id="picksGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
     </main>
 
+    <!-- TAB 1.1: WANDA LINE PHASE 1 FUTURE-UNLOCKED PICKS -->
+    <section id="panel-wanda" class="tab-panel hidden space-y-4 animate-enter">
+      <!-- Top Scenario Banner: Before vs After Wanda Line Commute Revolution -->
+      <div class="bg-[var(--card)] border border-[var(--success)]/50 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--success)]/15 text-[var(--success)]">🌿 假設萬大線一期通車情境</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">預計 2027 底完工・2028 上通車・12/10 已啟動主線自駕測試</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">萬大線一期 → LG01 中正紀念堂站內轉綠線 → 台北小巨蛋（≤ 30 分新解鎖建案）</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              中正紀念堂（G10/LG01）直達台北小巨蛋（G17）綠線僅 7 站約 14 分（加站內轉乘約 4–5 分）；一旦萬大線開通，<strong class="text-[var(--foreground)]">LG02 植物園～LG06 中和</strong>全數落入小巨蛋 30 分鐘生活圈！以下 7 案皆為 2026-12-25 跨信義／大家／住商／中信實測在售物件，並以 Google Maps 逐一驗證門牌步行至未來車站出入口距離。
+            </p>
+          </div>
+          <a
+            href="./wanda-line/"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--success)] text-white hover:opacity-90 transition"
+          >
+            <span>🗺️ 看萬大線 22 站互動路線圖 ↗</span>
+          </a>
+        </div>
+
+        <!-- 3 Hub Before-vs-After Commute Comparison Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[var(--foreground)]">LG06 中和站（雙捷轉環狀 Y12）</span>
+              <span class="px-2 py-0.5 rounded-md font-mono font-bold bg-[var(--success)]/15 text-[var(--success)]">省 ~21 分!</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)]">
+              現況 Google 實測 <span class="line-through text-[var(--error)]">49 分</span>（環狀轉綠） → 通車後 <strong class="text-[var(--success)]">約 28 分</strong>
+            </div>
+            <p class="text-[var(--muted-foreground)]">威力廣場／中山路二段圈從超標變身雙關熱區！收錄 <strong class="text-[var(--foreground)]">2 案雙關＋2 案 11 分大空間遺珠</strong>。</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[var(--foreground)]">LG05 永和永平國小（仁愛公園）</span>
+              <span class="px-2 py-0.5 rounded-md font-mono font-bold bg-[var(--success)]/15 text-[var(--success)]">免公車轉乘</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)]">
+              現況 Google 實測 <span class="line-through text-[var(--error)]">36–45 分</span>（接駁／長走） → 通車後 <strong class="text-[var(--success)]">約 26 分</strong>
+            </div>
+            <p class="text-[var(--muted-foreground)]">仁愛公園純住特區終結無捷運痛點！目前 ≤25 年兩房兩千萬內稀缺釋出僅 <strong class="text-[var(--foreground)]">仁愛國寶 7F（1 案）</strong>。</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[var(--foreground)]">LG04 加蚋站（北市南萬華門牌）</span>
+              <span class="px-2 py-0.5 rounded-md font-mono font-bold bg-[var(--success)]/15 text-[var(--success)]">免跨橋進城</span>
+            </div>
+            <div class="font-mono text-[var(--muted-foreground)]">
+              現況 Google 實測 <span class="line-through text-[var(--error)]">39 分</span>（走龍山寺23分） → 通車後 <strong class="text-[var(--success)]">約 23 分</strong>
+            </div>
+            <p class="text-[var(--muted-foreground)]">台北市親民門牌首度通捷運！收錄 <strong class="text-[var(--foreground)]">冠輝文蔚預售（走 9 分）＋ 仁暉雅筑 6.8 年成屋（走 14 分遺珠）</strong>。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wanda Filter Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-wfilter="all" class="wanda-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">🌿 全部萬大線 (7)</button>
+          <button type="button" data-wfilter="pass" class="wanda-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">✅ 步行≤10分雙關 (4)</button>
+          <button type="button" data-wfilter="gem" class="wanda-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">🌟 11–14分大空間／格局遺珠 (3)</button>
+          <button type="button" data-wfilter="LG06" class="wanda-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">LG06 中和 (4)</button>
+          <button type="button" data-wfilter="LG05" class="wanda-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">LG05 永平國小 (1)</button>
+          <button type="button" data-wfilter="LG04" class="wanda-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer">LG04 加蚋 (2)</button>
+        </div>
+        <button type="button" onclick="switchTab('custom'); applyComparePreset('wandaVsTop')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--primary)] hover:opacity-85 transition cursor-pointer">
+          ⚔️ 萬大黑馬 vs #1 景安贊 並排 PK →
+        </button>
+      </div>
+
+      <!-- Wanda Line Property Cards Grid -->
+      <div id="wandaGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
+      <!-- Honest Market Reality Notes for LG02 / LG03 / LG07 -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2.5 text-xs">
+        <h3 class="text-sm font-bold text-[var(--foreground)]">🧭 其他萬大線一期站點實測現況（為何目前 0 件雙關入榜？）</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[var(--muted-foreground)] leading-relaxed">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--foreground)] mb-1">LG02 植物園 ／ LG03 廈安（中正／萬華交界）</div>
+            實測信義／大家／住商／中信 4 大平台，25 年內電梯兩房開價與實登皆已站上 2,800–4,800 萬（如植心苑 3,300 萬），<strong class="text-[var(--warning)]">2,050 萬內目前 0 件</strong>；若願意看預售可持續追蹤南機場周邊新案。
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--foreground)] mb-1">LG07 連城錦和（遠東世紀廣場・約 30 分壓線）</div>
+            出站即到家指標大案「<strong class="text-[var(--foreground)]">大同新紀元</strong>」（2028 下半年完工、近一年均價 77.6 萬/坪）截至 2026/12 已售 95 成、兩房近完銷僅剩 1 房；周邊成屋 <strong class="text-[var(--foreground)]">合康雙捷市 12F</strong>（1,998 萬）與 <strong class="text-[var(--foreground)]">森之郡-翡翠 10F</strong>（1,650 萬含車）實測走 LG07 分別為 15 分與 14 分，已列入通勤雷達對照。
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-semibold text-[var(--foreground)] mb-1">⚠️ 工業宅／遠站已主動排除</div>
+            中和站旁「<strong class="text-[var(--foreground)]">漢皇 super（1,588 萬）</strong>」與「<strong class="text-[var(--foreground)]">世界 V1（1,788 萬）</strong>」經查謄本皆屬「乙種工業區／一般事務所」，已依純住原則主動排除；LG08 中和高中（32–34 分）及二期土城樹林（2031 通車）亦未混入。
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 1.2: DEDICATED CUSTOM PICKS & SIDE-BY-SIDE PK COMPARISON DASHBOARD -->
     <section id="panel-custom" class="tab-panel hidden space-y-4 animate-enter">
       <!-- Top Intake & Sync Control Strip -->
@@ -342,7 +463,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">⭐ 我的自選加碼專區（獨立於 16 案總榜）</h2>
+              <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">⭐ 我的自選加碼專區（獨立於 23 案總榜與萬大線專區）</h2>
               <span id="customStatusPill" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--warning)]">已同步 0 案</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -373,6 +494,9 @@
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
             <button type="button" onclick="applyComparePreset('default')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition cursor-pointer">
               預設標竿 PK
+            </button>
+            <button type="button" onclick="applyComparePreset('wandaVsTop')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--success)]/70 text-[var(--success)] hover:bg-[var(--secondary)] transition cursor-pointer">
+              🌿 萬大黑馬 vs #1 景安贊
             </button>
             <button type="button" onclick="applyComparePreset('customVsTop')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer">
               自選 vs #1 景安贊
@@ -498,13 +622,14 @@
         <!-- Filter & Comparison Race Chart -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-cfilter="all" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition">全部 19 社區</button>
-            <button type="button" data-cfilter="pass" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition">✅ 雙關通過 (15)</button>
+            <button type="button" data-cfilter="all" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition">全部 29 社區</button>
+            <button type="button" data-cfilter="pass" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition">✅ 現況雙關 (15)</button>
+            <button type="button" data-cfilter="wanda" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition">🌿 萬大線通車情境 (10)</button>
             <button type="button" data-cfilter="fail" class="cfilter-btn px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition">❌ 步行超標 (4)</button>
           </div>
           <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
             <span>步行紅線：≤ 10 分</span>
-            <span class="text-[var(--primary)] font-semibold">捷運紅線：≤ 30 分 (+1–2站寬容)</span>
+            <span class="text-[var(--primary)] font-semibold">捷運紅線：≤ 30 分 (+1–2站 ＋ 萬大線一期)</span>
           </div>
         </div>
 
@@ -625,8 +750,8 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-[var(--foreground)]">民國 114–115 年實價登錄明細庫（32 筆・含內政部 115/12/11 官方 CSV）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">按社區篩選，快速對照 16 案在售物件與內政部 115/12/11 官方完整門牌成交行情</p>
+            <h2 class="text-base font-bold text-[var(--foreground)]">民國 114–115 年實價登錄明細庫（43 筆・含萬大線沿線＋內政部 115/12/11 官方 CSV）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">按社區篩選，快速對照現況 16 案＋萬大線 7 案在售物件與官方成交行情</p>
           </div>
           <div id="txFilters" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -666,19 +791,19 @@
             </div>
             <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
               <div class="font-semibold text-[var(--foreground)]">🚶 Google Maps ≤ 10 分（硬門檻）</div>
-              <p class="text-[var(--muted-foreground)] mt-1">逐一實測門牌步行時間；步行 12–14 分但格局 37–38 分者改列「遺珠榜」</p>
+              <p class="text-[var(--muted-foreground)] mt-1">逐一實測門牌步行時間；步行 11–14 分但格局或空間超強者改列「遺珠榜」</p>
             </div>
             <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
-              <div class="font-semibold text-[var(--success)]">🚇 轉乘小巨蛋 ≤ 30 分（20 分・+1–2 站寬容）</div>
-              <p class="text-[var(--muted-foreground)] mt-1">由原 25 分放寬 1–2 站，成功解鎖南勢角（27分）、府中（29分）與大坪林／七張圈</p>
+              <div class="font-semibold text-[var(--success)]">🚇 轉乘小巨蛋 ≤ 30 分（20 分・含萬大線一期）</div>
+              <p class="text-[var(--muted-foreground)] mt-1">現況解鎖南勢角／府中／大坪林；萬大線一期（預計 2027 底完工）另解鎖 LG02–LG06 經 LG01 轉綠線直衝小巨蛋</p>
             </div>
             <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
               <div class="font-semibold text-[var(--foreground)]">👮 電梯＋24H 管理＋25 年內（15 分）</div>
-              <p class="text-[var(--muted-foreground)] mt-1">排除無警衛華廈（如府中 3625PS）、地上權與辦公室用途，純集合住宅優先</p>
+              <p class="text-[var(--muted-foreground)] mt-1">排除無警衛華廈、乙工工業宅（如漢皇 super／世界 V1）、地上權與辦公室用途，純集合住宅優先</p>
             </div>
             <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
-              <div class="font-semibold text-[var(--warning)]">🧭 西門／新店大坪林實測現況</div>
-              <p class="text-[var(--muted-foreground)] mt-1">西門 1,700–1,800 萬合規成屋僅台北晶麒（暗廳），要明廳正兩房需 2,175 萬+；大坪林／七張目前 2,050 萬內 25 年內電梯兩房為 0 件</p>
+              <div class="font-semibold text-[var(--warning)]">🧭 西門／萬大線實測現況</div>
+              <p class="text-[var(--muted-foreground)] mt-1">西門合規成屋僅台北晶麒；萬大線 LG02/LG03 兩千萬內 0 件，新主力落於 LG06 中和（4 案）、LG04 加蚋（2 案）與 LG05 永平國小（1 案）</p>
             </div>
           </div>
         </div>
@@ -689,11 +814,11 @@
 
           <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-[var(--foreground)]">⏰ 每日 09:00 自動排程（Asia/Taipei · 僅 Top 10 重大更新寄信）</span>
+              <span class="font-semibold text-[var(--foreground)]">⏰ 每日 09:00 自動排程（Asia/Taipei · 含萬大線一期監控）</span>
               <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--success)] font-semibold">✅ 已啟動</span>
             </div>
             <p class="text-[var(--muted-foreground)] leading-relaxed">
-              已正式啟用！每天台灣時間早上 09:00 自動巡檢 6 大房仲網 ＋ 內政部實價登錄官方 Open Data ＋ Google Maps，並靜默同步更新 Google Sheets 與本網頁；僅於「前十名新進榜／降價 ≥ 3% 或 50 萬／下架／新低實登」時主動寄送 Gmail 快報通知。
+              已正式啟用（於原對話持續執行）！每天台灣時間早上 09:00 自動巡檢 6 大房仲網 ＋ 內政部實價登錄官方 Open Data ＋ Google Maps（涵蓋現況捷運站與萬大線一期 LG02–LG07），並靜默同步更新 Google Sheets 與本網頁；僅於重大變動時主動寄送 Gmail 快報通知。
             </p>
           </div>
 
@@ -714,11 +839,12 @@
 
           <details class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 text-xs" open>
             <summary class="flex items-center justify-between cursor-pointer font-semibold text-[var(--foreground)]">
-              <span>🗺️ 查看「小巨蛋 ≤ 30 分鐘（含 +1–2 站新解鎖）」潛力捷運站清單</span>
+              <span>🗺️ 查看「小巨蛋 ≤ 30 分鐘（含 +1–2 站 ＋ 萬大線一期）」潛力捷運站清單</span>
               <span class="chevron-icon text-[var(--muted-foreground)]">▸</span>
             </summary>
             <div class="mt-2.5 space-y-2 text-[var(--muted-foreground)] leading-relaxed">
               <div><strong class="text-[var(--success)]">綠線直達（2–29分）</strong>：南京三民、松山、南京復興、松江南京、中山、北門、西門、小南門、中正紀念堂、古亭、台電大樓、公館、萬隆、景美 ＋ <strong class="text-[var(--primary)]">新解鎖：大坪林(26分)、七張(28分)</strong></div>
+              <div><strong class="text-[var(--success)]">🌿 萬大線一期（2027底完工→LG01轉綠線，19–30分）</strong>：LG02 植物園(19–20分)、LG03 廈安(20–22分)、<strong class="text-[var(--foreground)]">LG04 加蚋(22–24分・2案)</strong>、<strong class="text-[var(--foreground)]">LG05 永和永平國小(25–27分・1案)</strong>、<strong class="text-[var(--foreground)]">LG06 中和(27–30分・4案)</strong>、LG07 連城錦和(30–32分壓線觀察) · <a href="./wanda-line/" class="text-[var(--primary)] underline font-semibold">互動路線圖 ↗</a></div>
               <div><strong class="text-[var(--warning)]">橘線→松江南京轉（10–29分）</strong>：行天宮、中山國小、民權西路、大橋頭、台北橋、菜寮、三重、三重國小、三和國中、徐匯中學、頂溪、永安市場、景安 ＋ <strong class="text-[var(--primary)]">新解鎖：南勢角(27分)、先嗇宮(25分)、三民高中(26分)、蘆洲(28分)、頭前庄(27分)</strong></div>
               <div><strong class="text-[var(--primary)]">藍線→西門/忠孝轉（12–29分）</strong>：龍山寺、江子翠(21分)、新埔(23分)、善導寺、市政府、永春、後山埤、昆陽 ＋ <strong class="text-[var(--primary)]">新解鎖：板橋(26分)、府中(29分)、南港(26分)</strong></div>
               <div><strong class="text-[var(--foreground)]">棕線／紅線轉乘（10–29分）</strong>：中山國中、大直、西湖、港墘、六張犁、雙連、劍潭、士林、芝山、明德 ＋ <strong class="text-[var(--primary)]">新解鎖：石牌(26分)、唭哩岸(28分)、葫洲(26分)</strong></div>
@@ -1634,6 +1760,417 @@
         txs: [
           '115/06 · 6F · 15.31坪無車位 · 1,810萬（118.3萬/坪，備註夾層/陽台外推）'
         ]
+      },
+      // ---------------- TIER: WANDA (萬大線一期通車雙關過關 — 預計 2027 底完工解鎖) ----------------
+      {
+        id: 'xutai',
+        tier: 'wanda',
+        isWanda: true,
+        wandaStation: 'LG06',
+        wandaRank: 1,
+        score: 81,
+        fpScore: 29,
+        unlockTag: '🌿 萬大線 LG06 解鎖（49分→28分）',
+        badge: '🌿 萬大第 1 名 · 走6分貼平實登 1,588 萬!',
+        badgeTone: 'success',
+        name: '旭泰城光 10F',
+        district: '新北市中和區',
+        address: '新北市中和區中山路二段 208 號',
+        ask: 1588,
+        askNote: '降價 1.98%（原 1,620 萬），開價直接貼平 114/05 同坪實登 1,588 萬!',
+        realLow: 1500,
+        realHigh: 1588,
+        realLabel: '1,588 萬（114/05 同為 20.29 坪 2 房・78.26 萬/坪）',
+        layout: '2 房 1 廳 1 衛（10F 高樓邊間・挑高 3 米 6）',
+        pingTotal: '20.29 坪',
+        pingMain: '主建 11.89 坪',
+        pingExtra: '附屬建物 1.46 坪',
+        age: '9.2 年',
+        floor: '10F / 13F（一層 4 戶邊間・43 戶）',
+        mgmt: '社區警衛＋B1 統一垃圾處理（看屋確認全天／日班）',
+        mgmtFee: '2,390 元/月',
+        turnover: '43 戶精品大樓（近一年 2 筆實登 73.8–78.3 萬/坪）',
+        mrt: 'LG06 中和站（雙捷轉環狀 Y12）',
+        walkMin: 6,
+        walkDist: '350m',
+        mrtMin: 28,
+        transfer: '萬大線→LG01中正紀念堂轉綠線（現況49分→通車28分!）',
+        currentTransit: '現況環狀轉綠 49 分 → 通車後約 28 分（省 21 分!）',
+        lighting: {
+          summary: '10F 高樓邊間＋挑高 3.6m 空間感佳，距 LG06 中和站僅 350m（大家頁未附 CAD，看屋核對格局圖）',
+          orient: '10F 高樓邊間雙面採光示意（看屋索取原始格局圖）',
+          chips: [
+            { icon: '🚇', text: 'Google 實測走 LG06 僅 6 分 (350m)!', tone: 'success' },
+            { icon: '💰', text: '開價 1,588 萬＝同坪實登 0 價差!', tone: 'success' },
+            { icon: '🏙️', text: '9.2年 10F高樓・挑高3.6m一層4戶', tone: 'success' },
+            { icon: '🔍', text: '商業區住家用・現場確認警衛班別＆CAD', tone: 'warning' }
+          ]
+        },
+        source: '大家房屋（住商同步）',
+        url: 'https://www.great-home.com.tw/detail/?sn=hWS73955',
+        altUrl: 'https://www.sinyi.com.tw/communitylist/communityinfo/0023679',
+        altLabel: '信義社區實登',
+        voice: '萬大線通車解鎖第一名，中和區中山路二段旭泰城光十樓，總分八十一分！原本中和站搭環狀線轉綠線到小巨蛋要四十九分鐘嚴重超標，萬大線開通後直衝中正紀念堂轉綠線只要約二十八分鐘，一口氣狂省二十一分鐘！本案走路到 LG06 中和站僅六分鐘三百五十公尺，屋齡九點二年、十樓高樓層挑高三米六、一層四戶邊間，而且開價一千五百八十八萬竟然跟去年五月同坪數實登一千五百八十八萬完全零價差！看屋記得跟房仲索取原始格局圖，並確認四十三戶社區的保全班別。',
+        checklist: [
+          '大家頁面未附原始 CAD 格局圖，預約看屋先索取格局圖確認明廳與衛浴開窗狀況',
+          '大家頁標「日間保全」、信義社區頁標「全天候警衛」，看屋向管委會確認實際收包裹班別',
+          '同社區 114/05 5F 同 20.29 坪實登 1,588 萬（含夾層增建），現場確認 10F 裝潢與樓高利用'
+        ],
+        txs: [
+          '114/05 · 中山路二段210號 5F之1 · 20.29坪同型2房無車位 · 1,588萬（78.3萬/坪，備註夾層）',
+          '115/04 · 中山路二段208號 10F之1 · 16.10坪套房無車位 · 1,188萬（73.8萬/坪）'
+        ]
+      },
+      {
+        id: 'greenhouse',
+        tier: 'wanda',
+        isWanda: true,
+        wandaStation: 'LG06',
+        wandaRank: 2,
+        score: 78,
+        fpScore: 30,
+        unlockTag: '🌿 萬大線 LG06 解鎖（49分→28分）',
+        badge: '🌿 萬大第 2 名 · 1,600萬衛浴開窗＋雙陽台',
+        badgeTone: 'success',
+        name: '綠HOUSE（摩立捷）8F',
+        district: '新北市中和區',
+        address: '新北市中和區中山路二段 136 巷 26 號',
+        ask: 1600,
+        askNote: '降價 3%（原 1,660 萬 → 1,600 萬・77.78 萬/坪），總價極親民',
+        realLow: 1475,
+        realHigh: 1560,
+        realLabel: '113/06 最新實登 71.68 萬/坪（換算 20.57 坪約 1,475 萬）',
+        layout: '2 房 1 廳 1 衛（8F 朝西南・前後雙陽台・衛浴開窗）',
+        pingTotal: '20.57 坪',
+        pingMain: '主建 10.76 坪',
+        pingExtra: '雙陽台 1.89 坪＋雨遮 0.47 坪',
+        age: '7.2 年',
+        floor: '8F / 10F（一層 4 戶・34 戶靜巷）',
+        mgmt: '34 戶靜巷社區（管理費 1,772 元/月，看屋確認警衛時段）',
+        mgmtFee: '1,772 元/月',
+        turnover: '34 戶純住宅靜巷社區（釋出稀少，近一年無移轉）',
+        mrt: 'LG06 中和站（雙捷轉環狀 Y12）',
+        walkMin: 10,
+        walkDist: '700m',
+        mrtMin: 28,
+        transfer: '萬大線→LG01中正紀念堂轉綠線（現況49分→通車28分!）',
+        currentTransit: '現況環狀轉綠 49 分 → 通車後約 28 分（省 21 分!）',
+        lighting: {
+          summary: '8F 高樓朝西南・前後雙陽台通風佳且衛浴開窗（中信外框圖標示雙陽台，現場確認室內隔間）',
+          orient: '朝西南（前後雙陽台＋衛浴開窗）',
+          chips: [
+            { icon: '🪟', text: '格局 30/40・前後雙陽台＋衛浴開窗', tone: 'success' },
+            { icon: '💰', text: '已降價 3% 至 1,600 萬・7.2 年新屋', tone: 'success' },
+            { icon: '🚶', text: 'Google 實測走 LG06 剛好 10 分 (700m)', tone: 'success' },
+            { icon: '📐', text: '主建 10.76 坪小兩房・確認警衛班別', tone: 'warning' }
+          ]
+        },
+        source: '中信房屋',
+        url: 'https://buy.cthouse.com.tw/house/2086359.html',
+        altUrl: 'https://buy.cthouse.com.tw/community/20191015103632358.html',
+        altLabel: '中信社區實登',
+        voice: '萬大線通車解鎖第二名，中和區靜巷七年新屋綠 HOUSE 八樓，總分七十八分！原價一千六百六十萬已降價來到一千六百萬，屬於集合住宅純住規劃，最大亮點是小宅罕見擁有前後雙陽台加上衛浴開窗，通風採光條件很棒。Google Maps 實測走到 LG06 中和站剛剛好十分鐘壓線過關，未來二十八分鐘可到小巨蛋。看屋重點是主建物十點七六坪尺度較精巧，以及三十四戶小社區的警衛收包裹時段。',
+        checklist: [
+          '中信格局圖僅顯示前後雙陽台外框，現場實測兩間臥室床組尺度與客廳直接採光',
+          '34 戶小社區管理費 1,772 元/月，確認是否為日間警衛或搭配智慧包裹櫃',
+          '參考社區 113/06 實登 71.68 萬/坪，出價可抓 1,480–1,550 萬區間'
+        ],
+        txs: [
+          '113/06 · 綠HOUSE(摩立捷) 最新實登 · 71.68萬/坪（換算 20.57 坪約 1,475 萬基準）'
+        ]
+      },
+      {
+        id: 'guanhui',
+        tier: 'wanda',
+        isWanda: true,
+        wandaStation: 'LG04',
+        wandaRank: 3,
+        score: 75,
+        fpScore: 29,
+        unlockTag: '🌿 萬大線 LG04 北市門牌（預售）',
+        badge: '🌿 萬大第 3 名 · 北市門牌免跨橋 23 分到小巨蛋',
+        badgeTone: 'success',
+        name: '冠輝文蔚 A4 3F（預售）',
+        district: '台北市萬華區',
+        address: '台北市萬華區德昌街 165 號（寶興街 188 巷）',
+        ask: 1977,
+        askNote: '預售開 90.1 萬/坪（近 6 月實登均價 85.7 萬/坪 ≈ 1,881 萬・車位另購）',
+        realLow: 1850,
+        realHigh: 1910,
+        realLabel: '近 6 個月預售實登均價 85.7 萬/坪（115/08 多筆 2–5F）',
+        layout: '2 房 2 廳 1 衛（3F 邊間雙面・雙臥＋衛浴皆開窗・暗廳）',
+        pingTotal: '21.95 坪',
+        pingMain: '主建 12.70 坪',
+        pingExtra: '陽台 1.52 坪（未外推）',
+        age: '預售（2030 Q1）',
+        floor: '3F / 10F（一層 4 戶・37 戶・18cm 樓地板）',
+        mgmt: '預售集合住宅（待完工後管委會成立確認警衛機制）',
+        mgmtFee: '依未來管委會公告',
+        turnover: '37 戶住三預售案（冠輝建設・莫國箴建築師）',
+        mrt: 'LG04 加蚋站（萬大路/長泰街口）',
+        walkMin: 9,
+        walkDist: '600m',
+        mrtMin: 23,
+        transfer: '萬大線→LG01中正紀念堂轉綠線（現況39分→通車23分!）',
+        currentTransit: '現況走龍山寺轉乘 39 分 → 通車後約 23 分（北市免跨橋!）',
+        lighting: {
+          summary: '邊間西＋南雙面採光・雙臥開窗＋衛浴開窗＋獨立廚接工作陽台（惟客廳為內側暗廳）',
+          orient: '座東朝西（西＋南邊間雙面採光）',
+          chips: [
+            { icon: '🏙️', text: '台北市門牌免跨橋・LG04 走 9 分 (600m)', tone: 'success' },
+            { icon: '🪟', text: '邊間雙面・雙臥＋衛浴開窗＋未外推陽台', tone: 'success' },
+            { icon: '🗓️', text: '預售預計 2030 Q1 完工（銜接萬大通車）', tone: 'warning' },
+            { icon: '🛋️', text: '客廳為內側暗廳・開價 90 萬偏高需議', tone: 'warning' }
+          ]
+        },
+        source: '中信房屋',
+        url: 'https://buy.cthouse.com.tw/house/2135975.html',
+        altUrl: 'https://buy.cthouse.com.tw/house/2135948.html',
+        altLabel: '同案 A1 棟 (2,022萬)',
+        voice: '萬大線通車解鎖第三名，台北市萬華區南萬華預售新案冠輝文蔚 A4 棟三樓，總分七十五分！它是目前台北市門牌、步行十分鐘內抵達未來 LG04 加蚋站、開價在兩千萬內的唯一過關建案！Google Maps 實測走到萬大路加蚋站出口只要九分鐘六百公尺，通車後二十三分鐘就直達台北小巨蛋免跨橋。格局為邊間雙面採光，一層僅四戶，兩間臥室與衛浴皆開窗且陽台完整；但需留意它是預售屋預計二零三零年第一季完工，客廳屬內側暗廳，且開價九十萬略高於近半年實登均價八十五點七萬，建議對照實登議價。',
+        checklist: [
+          '本案為預售屋（預計 2030 Q1 完工），確認工程款分期節奏與自身交屋時間表',
+          '37 戶小基地社區（156 坪），詢問代銷／屋主未來規劃 24H 保全或日間管理預估管理費',
+          '對照近 6 個月預售實登均價 85.7 萬/坪（21.95 坪約 1,881 萬）進行議價'
+        ],
+        txs: [
+          '115/08 · 冠輝文蔚 2F/4F/5F 預售實登 · 近 6 月均價 85.7 萬/坪（換算 21.95 坪約 1,881 萬）',
+          '115/08 · 周邊寶興街140巷5號 14F (4年大樓) · 3,300 萬（78.0 萬/坪）'
+        ]
+      },
+      {
+        id: 'renaiguobao',
+        tier: 'wanda',
+        isWanda: true,
+        wandaStation: 'LG05',
+        wandaRank: 4,
+        score: 74,
+        fpScore: 26,
+        unlockTag: '🌿 萬大線 LG05 仁愛公園唯一釋出',
+        badge: '🌿 萬大第 4 名 · 235戶24H警衛低公設21%',
+        badgeTone: 'success',
+        name: '仁愛國寶 7F',
+        district: '新北市永和區',
+        address: '新北市永和區仁愛路 306 巷 71 號',
+        ask: 1980,
+        askNote: '大降 17.15%（原 2,390 萬 → 1,980 萬），仍高於 114/10 實登 1,688 萬可再談!',
+        realLow: 1450,
+        realHigh: 1688,
+        realLabel: '1,688 萬（114/10 22.78 坪 2 房・74.1 萬/坪）',
+        layout: '2 房 2 廳 1 衛（7F 低公設 21%・雙房開窗＋獨立廚接陽台）',
+        pingTotal: '17.97 坪',
+        pingMain: '主建 12.84 坪（公設僅 21%!）',
+        pingExtra: '陽台 0.71 坪（加窗）',
+        age: '22.5 年',
+        floor: '7F / 12F（一層 4 戶・235 戶大社區）',
+        mgmt: '24H 全天候警衛管理＋統一垃圾處理',
+        mgmtFee: '1,500 元/月',
+        turnover: '235 戶仁愛公園純住大社區（釋出極稀缺）',
+        mrt: 'LG05 永和永平國小站（保生路 25 號）',
+        walkMin: 8,
+        walkDist: '550m',
+        mrtMin: 26,
+        transfer: '萬大線→LG01中正紀念堂轉綠線（現況36–45分→通車26分!）',
+        currentTransit: '現況公車/長走轉雙捷 36–45 分 → 通車後免轉公車約 26 分!',
+        lighting: {
+          summary: '21% 超低公設大主建・雙房皆開窗＋獨立廚房接陽台（惟客廳在書房後方屬間接採光）',
+          orient: '建物朝東北（兩房皆朝東北開窗）',
+          chips: [
+            { icon: '🌳', text: '永和仁愛公園純住特區・235戶24H管理', tone: 'success' },
+            { icon: '🚶', text: 'Google 實測走 LG05 僅 8 分 (550m)!', tone: 'success' },
+            { icon: '📉', text: '已大降 17.15%・低公設 21% 管理費1500', tone: 'success' },
+            { icon: '💸', text: '開 110 萬/坪偏高・客廳間接採光/衛無窗', tone: 'warning' }
+          ]
+        },
+        source: '信義房屋',
+        url: 'https://www.sinyi.com.tw/buy/house/6864UV',
+        altUrl: 'https://www.sinyi.com.tw/communitylist/communityinfo/0006209',
+        altLabel: '信義社區實登',
+        voice: '萬大線通車解鎖第四名，永和區仁愛公園特區的仁愛國寶七樓，總分七十四分！仁愛公園周邊環境單純又緊鄰永平學區，是 LG05 永和永平國小站目前二十五年內、兩千萬內唯一在售的電梯兩房！Google Maps 實測走到保生路永平國小站只要八分鐘五百五十公尺，徹底擺脫原本搭公車或長走轉捷運四十分鐘的痛點，未來二十六分鐘就到小巨蛋。社區兩百三十五戶二十四小時警衛、管理費只要一千五百元、公設比低到百分之二十一。不過開價雖然已經降了百分之十七來到一千九百八十萬，單價仍破百萬，務必拿去年十月同社區兩房實登一千六百八十八萬大力議價！',
+        checklist: [
+          '114/10 同社區 4F 22.78 坪 2 房實登僅 1,688 萬（74.1 萬/坪），本戶 17.97 坪務必大幅議價',
+          '格局圖書房位於客廳前方，看屋評估是否改採玻璃拉門引進客廳自然光',
+          '屋齡 22.5 年，檢查窗框滲水、熱水管線與無窗衛浴之抽風排濕'
+        ],
+        txs: [
+          '114/10 · 仁愛路306巷83號 4F之3 · 22.78坪2房無車位 · 1,688萬（74.1萬/坪，備註其他增建）',
+          '115/06 · 仁愛路306巷79號 6F · 67.74坪3房含車 · 3,910萬（扣車400萬＝55.1萬/坪）'
+        ]
+      },
+      // ---------------- TIER: WANDA-GEM (萬大線大空間／格局遺珠 — 步行 11–14 分差臨門一腳!) ----------------
+      {
+        id: 'huanglou',
+        tier: 'wanda-gem',
+        isWanda: true,
+        wandaStation: 'LG06',
+        score: 84,
+        fpScore: 36,
+        unlockTag: '🌟 萬大線格局＆坪數霸主（步行11分）',
+        badge: '🌟 萬大線神格局遺珠 · 主建21.9坪＋主衛開窗!',
+        badgeTone: 'warning',
+        name: '皇樓 4F',
+        district: '新北市中和區',
+        address: '新北市中和區廣福路 55 號',
+        ask: 1980,
+        askNote: '開價 63.85 萬/坪居然低於社區 114–115 實登 66.0–66.1 萬/坪!',
+        realLow: 1980,
+        realHigh: 2050,
+        realLabel: '66.0–66.1 萬/坪（114/10–115/07 實登扣車單價）',
+        layout: '大 2 房 2 廳 2 衛（明廳・主衛開窗・獨立廚・前後加窗陽台）',
+        pingTotal: '31.01 坪',
+        pingMain: '主建 21.90 坪（全站最大室內!）',
+        pingExtra: '雙陽台 2.67 坪（主+陽 24.57 坪!）',
+        age: '25.2 年',
+        floor: '4F / 16F（200 戶成熟社區）',
+        mgmt: '24H 全天候警衛＋1F 統一垃圾處理',
+        mgmtFee: '1,550 元/月',
+        turnover: '200 戶中和成熟社區（公設僅 20.8%）',
+        mrt: 'LG06 中和站（雙捷轉環狀 Y12）',
+        walkMin: 11,
+        walkDist: '800m',
+        mrtMin: 28,
+        transfer: '萬大線→LG01中正紀念堂轉綠線（現況49分→通車28分!）',
+        currentTransit: '現況轉乘 49 分 → 通車後約 28 分（僅步行 11 分差 1 分!）',
+        lighting: {
+          summary: '格局高達 36/40！主建 21.90 坪超大明廳＋雙衛且主衛開窗＋獨立廚房接後陽台＋雙臥皆窗',
+          orient: '建物朝西（前後雙向採光＋主衛開窗）',
+          chips: [
+            { icon: '🏆', text: '格局 36/40・主+陽 24.57 坪全場之王!', tone: 'success' },
+            { icon: '🪟', text: '明廳＋雙衛主衛開窗＋獨立廚房＋24H管理', tone: 'success' },
+            { icon: '💰', text: '開 63.85 萬/坪低於社區實登 66.1 萬!', tone: 'success' },
+            { icon: '⏳', text: '實測走 LG06 11 分(差1分)＋屋齡 25.2 年', tone: 'warning' }
+          ]
+        },
+        source: '信義房屋',
+        url: 'https://www.sinyi.com.tw/buy/house/7530LX',
+        altUrl: 'https://www.sinyi.com.tw/communitylist/communityinfo/0001415',
+        altLabel: '信義社區實登',
+        voice: '萬大線專區最驚豔的大空間遺珠，中和區廣福路皇樓四樓，總分八十四分、格局高達三十六分！主建物竟然高達二十一點九坪、加上前後陽台逼近二十五坪，公設比只有百分之二十，根本是三房尺度做成超寬敞正兩房兩衛！明廳、雙臥開窗、主臥衛浴開窗、獨立廚房通通具備，還有兩百戶二十四小時警衛、管理費只要一千五百五十元，開價一千九百八十萬換算每坪六十三點八五萬竟然低於社區近一年實登六十六萬！唯二小遺憾是 Google Maps 實測走到 LG06 中和站十一分鐘剛好差一分鐘，且屋齡二十五點二年微超零點二年，如果你重視大室內空間與格局，絕對值得排進看屋清單！',
+        checklist: [
+          'Google Maps 實測步行至 LG06 中和站為 11 分 (800m)，實際走一趟體感距離',
+          '屋齡 25.2 年，現場重點檢查冷熱水管線、窗框防水與前後陽台加窗結構',
+          '對照社區 115/07 實登 66.1 萬/坪，開價 63.85 萬/坪已具誠意仍有議價空間'
+        ],
+        txs: [
+          '115/07 · 廣福路53巷8號 8F之2 · 42.21坪含車220萬 · 2,450萬（扣車 66.1 萬/坪）',
+          '114/10 · 廣福路53巷12號 13F之1 · 39.36坪含車250萬 · 2,288萬（扣車 66.0 萬/坪）'
+        ]
+      },
+      {
+        id: 'henghao',
+        tier: 'wanda-gem',
+        isWanda: true,
+        wandaStation: 'LG06',
+        score: 75,
+        fpScore: 30,
+        unlockTag: '🌟 萬大線 1.8 年新屋遺珠（步行11分）',
+        badge: '🌟 萬大線新屋遺珠 · 一層2戶邊間明廳＋雙陽台',
+        badgeTone: 'warning',
+        name: '恆好 3F',
+        district: '新北市中和區',
+        address: '新北市中和區中山路二段 112 號',
+        ask: 1990,
+        askFull: 2180,
+        askNote: '總價 2,180 萬含倉儲車位 7 坪（拆算屋價約 1,980–2,000 萬；實登均價 69.6 萬/坪）',
+        realLow: 1850,
+        realHigh: 1920,
+        realLabel: '近一年實登均價 69.62 萬/坪（2025/03 完工新屋）',
+        layout: '正 2 房 2 廳 1 衛（3F 邊間雙面・明廳・前後雙陽台・3.6m）',
+        pingTotal: '33.86 坪（含車位 7 坪）',
+        pingMain: '主建 12.56 坪',
+        pingExtra: '附屬建物 2.48 坪（前後雙陽台）',
+        age: '1.8 年',
+        floor: '3F / 10F（一層僅 2 戶・18 戶精品）',
+        mgmt: '18 戶精品小社區（管理費約 80 元/坪，無 24H 警衛）',
+        mgmtFee: '約 80 元/坪（依管委會）',
+        turnover: '2025/03 全新完工 18 戶單純華廈',
+        mrt: 'LG06 中和站（雙捷轉環狀 Y12）',
+        walkMin: 11,
+        walkDist: '750m',
+        mrtMin: 28,
+        transfer: '萬大線→LG01中正紀念堂轉綠線（現況49分→通車28分!）',
+        currentTransit: '現況轉乘 49 分 → 通車後約 28 分（僅步行 11 分差 1 分!）',
+        lighting: {
+          summary: '1.8 年全新成屋・一層僅 2 戶邊間雙面採光・明廳＋前後雙陽台＋主臥雙面開窗',
+          orient: '邊間雙面採光（前後雙陽台＋3.6m 挑高）',
+          chips: [
+            { icon: '✨', text: '1.8 年全新成屋・一層僅 2 戶超單純', tone: 'success' },
+            { icon: '☀️', text: '格局 30/40・邊間明廳＋前後雙陽台', tone: 'success' },
+            { icon: '🚶', text: '實測走 LG06 11 分(750m)僅差 1 分', tone: 'warning' },
+            { icon: '👮', text: '18 戶無 24H 警衛・倉儲車位限高寬', tone: 'warning' }
+          ]
+        },
+        source: '大家房屋（住商同步）',
+        url: 'https://www.great-home.com.tw/detail/?sn=hOS217501',
+        altUrl: 'https://buy.cthouse.com.tw/community/20191213160707774.html',
+        altLabel: '中信社區實登',
+        voice: '萬大線專區第二間遺珠，中和區中山路二段屋齡僅一點八年的全新成屋恆好三樓！最大特色是一層只有兩戶超單純、邊間雙面採光明廳加上前後雙陽台，總價兩千一百八十萬含一個倉儲式車位，拆算房屋本體約一千九百九十萬。需要留意三點：Google Maps 實測走到 LG06 中和站十一分鐘剛好差一分鐘，十八戶迷你社區沒有二十四小時警衛，而且倉儲車位有車身尺寸限制與保養費，看屋務必一併評估。',
+        checklist: [
+          '18 戶小社區無 24H 保全，確認目前包裹收件（智慧櫃/鄰近超商）與垃圾集中處理方式',
+          '確認倉儲式機械車位限高、限重、保養費分攤與取車等待時間',
+          '對照社區近一年實登均價 69.62 萬/坪（26.86 坪屋體約 1,870 萬）談判出價'
+        ],
+        txs: [
+          '114–115 · 恆好（中山路二段112號）近一年實登均價 · 69.62 萬/坪（2025/03 完工）'
+        ]
+      },
+      {
+        id: 'renhui',
+        tier: 'wanda-gem',
+        isWanda: true,
+        wandaStation: 'LG04',
+        score: 74,
+        fpScore: 31,
+        unlockTag: '🌟 南萬華 6.8 年北市成屋遺珠',
+        badge: '🌟 北市成屋遺珠 · 一層3戶皆邊間明廳!',
+        badgeTone: 'warning',
+        name: '仁暉雅筑 3F',
+        district: '台北市萬華區',
+        address: '台北市萬華區寶興街 68 巷 29 號',
+        ask: 1888,
+        askNote: '開 84.5 萬/坪（周邊近半年大樓均價 71.7 萬/坪 ≈ 1,602 萬，議價彈性大）',
+        realLow: 1550,
+        realHigh: 1700,
+        realLabel: '周邊近半年均價 71.7 萬/坪（社區歷史均價 55.4 萬・2年無成交）',
+        layout: '正 2 房 1 廳 1 衛（3F 一層 3 戶皆邊間・明廳・陽台未外推）',
+        pingTotal: '22.34 坪',
+        pingMain: '主建 12.21 坪',
+        pingExtra: '陽台 1.42 坪（完整未外推）',
+        age: '6.8 年',
+        floor: '3F / 7F（一層 3 戶皆邊間・18 戶）',
+        mgmt: '磁扣進出（管理費 2,010 元/月，⚠️ 無 24H 警衛）',
+        mgmtFee: '2,010 元/月',
+        turnover: '18 戶南萬華純住華廈（惜售，2 年內無成交）',
+        mrt: 'LG04 加蚋站（萬大路 329 號）',
+        walkMin: 14,
+        walkDist: '950m',
+        mrtMin: 23,
+        transfer: '萬大線→LG01中正紀念堂轉綠線（現況39分→通車23分!）',
+        currentTransit: '現況走龍山寺 39 分 → 通車後走 14 分/YouBike 4 分＋捷 23 分!',
+        lighting: {
+          summary: '9 張實景照確認：一層 3 戶全邊間・明廳大窗接未外推陽台＋雙臥皆開窗（衛浴乾濕分離無窗）',
+          orient: '朝東北偏北（邊間明廳＋雙臥開窗）',
+          chips: [
+            { icon: '🏙️', text: '南萬華唯一 6.8 年北市成屋明廳兩房!', tone: 'success' },
+            { icon: '☀️', text: '格局 31/40・一層 3 戶皆邊間＋陽台未外推', tone: 'success' },
+            { icon: '🚶', text: '實測走 LG04 14 分(房仲標693m直線)', tone: 'warning' },
+            { icon: '🔑', text: '18 戶採磁扣進出・無 24H 警衛收包裹', tone: 'warning' }
+          ]
+        },
+        source: '大家房屋（住商同步 YS205986）',
+        url: 'https://www.great-home.com.tw/detail/?sn=hYS205986',
+        altUrl: 'https://www.hbhousing.com.tw/detail?sn=YS205986',
+        altLabel: '住商同步頁',
+        voice: '萬大線專區第三間遺珠，台北市萬華區寶興街六點八年成屋仁暉雅筑三樓！它是整個南萬華 LG04 加蚋站生活圈在兩千萬內、屋齡十年內唯一能立即入住的台北市明廳邊間兩房，一層三戶戶戶邊間、陽台完整沒有外推、雙臥室通通開窗。之所以放進遺珠有兩個原因：第一，房仲寫距加蚋站六百九十三公尺，但我們用 Google Maps 沿街實測要走十四分鐘，騎 YouBike 約四分鐘會比較舒服；第二，十八戶華廈採磁扣進出、沒有二十四小時警衛收包裹，且開價八十四點五萬明顯高於周邊七十一點七萬均價，建議以一千六百萬至一千七百萬區間切入議價。',
+        checklist: [
+          '18 戶社區採「磁扣進出」無 24H 保全，確認包裹代收方式與垃圾清運時段',
+          'Google Maps 實測沿寶興街走至 LG04 加蚋站需 14 分 (950m–1.0km)，評估 YouBike 接駁',
+          '周邊 1,000m 近半年大樓均價 71.69 萬/坪（22.34 坪約 1,602 萬），開價 1,888 萬可強力議價'
+        ],
+        txs: [
+          '115/10 · 仁暉雅筑周邊 1km 大樓均價 · 71.69 萬/坪（住商近 6 月統計，+2% YoY）',
+          '歷史實登 · 仁暉雅筑（寶興街68巷29號）· 均價 55.37 萬/坪（高點 65.8 萬，2 年內無釋出）'
+        ]
       }
     ];
 
@@ -1665,6 +2202,18 @@
       { name: '捷運一品', district: '中和', mrt: '南勢角站', walk: 8, walkDist: '550m', mrtTime: 27, transfer: '松江南京轉綠線', status: 'pass', note: '🥈 第2名・+1站解鎖黑馬 (89分)' },
       { name: '揚昇河畔 10F', district: '板橋', mrt: '府中站', walk: 10, walkDist: '700m', mrtTime: 28, transfer: '西門轉綠線', status: 'pass', note: '🆕 第5名・1,698萬主建16.38坪雙衛!' },
       { name: '新板時尚 A13-9', district: '板橋', mrt: '府中站', walk: 8, walkDist: '550m', mrtTime: 29, transfer: '西門轉綠線', status: 'pass', note: '🏆 第10名・放寬+2站府中邊間明廳' },
+      // 萬大線一期通車預想（預計 2027 底完工 → LG01 中正紀念堂站內轉綠線）
+      { name: '冠輝文蔚 A4（預售）', district: '萬華', mrt: 'LG04 加蚋站', walk: 9, walkDist: '600m', mrtTime: 23, transfer: 'LG01中正紀念堂轉綠線', status: 'pass', isWanda: true, note: '🌿 萬大#3・北市門牌免跨橋（現況39分→23分）' },
+      { name: '仁愛國寶 7F', district: '永和', mrt: 'LG05 永平國小站', walk: 8, walkDist: '550m', mrtTime: 26, transfer: 'LG01中正紀念堂轉綠線', status: 'pass', isWanda: true, note: '🌿 萬大#4・仁愛公園特區（現況36–45分→26分）' },
+      { name: '旭泰城光 10F', district: '中和', mrt: 'LG06 中和站', walk: 6, walkDist: '350m', mrtTime: 28, transfer: 'LG01中正紀念堂轉綠線', status: 'pass', isWanda: true, note: '🌿 萬大#1・1,588萬貼實登（現況49分→28分!）' },
+      { name: '綠HOUSE（摩立捷）8F', district: '中和', mrt: 'LG06 中和站', walk: 10, walkDist: '700m', mrtTime: 28, transfer: 'LG01中正紀念堂轉綠線', status: 'pass', isWanda: true, note: '🌿 萬大#2・1,600萬雙陽台開窗衛（49分→28分）' },
+      { name: '恆好 3F', district: '中和', mrt: 'LG06 中和站', walk: 11, walkDist: '750m', mrtTime: 28, transfer: 'LG01中正紀念堂轉綠線', status: 'fail', isWanda: true, reason: '🌟 萬大新屋遺珠・走LG06 11分差1分（1.8年一層2戶）' },
+      { name: '皇樓 4F', district: '中和', mrt: 'LG06 中和站', walk: 11, walkDist: '800m', mrtTime: 28, transfer: 'LG01中正紀念堂轉綠線', status: 'fail', isWanda: true, reason: '🌟 萬大神格局遺珠・走LG06 11分差1分（主建21.9坪!）' },
+      { name: '福容京都（預售）', district: '萬華', mrt: 'LG04 加蚋站', walk: 13, walkDist: '950m', mrtTime: 23, transfer: 'LG01中正紀念堂轉綠線', status: 'fail', isWanda: true, reason: '🌿 LG04對照組・德昌街272巷走13分超標（65–69萬/坪）' },
+      { name: '仁暉雅筑 3F', district: '萬華', mrt: 'LG04 加蚋站', walk: 14, walkDist: '950m', mrtTime: 23, transfer: 'LG01中正紀念堂轉綠線', status: 'fail', isWanda: true, reason: '🌟 萬大北市遺珠・走LG04 14分（6.8年成屋明廳邊間）' },
+      { name: '森之郡-翡翠 10F', district: '中和', mrt: 'LG07 連城錦和站', walk: 14, walkDist: '1.0km', mrtTime: 30, transfer: 'LG01中正紀念堂轉綠線', status: 'fail', isWanda: true, reason: '🌿 LG07對照組・走14分超標（1,650萬含車位）' },
+      { name: '合康雙捷市 12F', district: '中和', mrt: 'LG07 連城錦和站', walk: 15, walkDist: '1.1km', mrtTime: 30, transfer: 'LG01中正紀念堂轉綠線', status: 'fail', isWanda: true, reason: '🌿 LG07對照組・走LG07 15分/走景安13分皆超標' },
+      // 現況步行超標
       { name: '國揚天情 12F', district: '中和', mrt: '景安站', walk: 11, walkDist: '750m', mrtTime: 24, transfer: '松江南京轉綠線', status: 'fail', reason: '步行 11 分差1分（降7%扣車1,810萬・3.6m夾層）' },
       { name: '逍遙遊', district: '三重', mrt: '徐匯中學站', walk: 12, walkDist: '850m', mrtTime: 24, transfer: '松江南京轉綠線', status: 'fail', reason: '🌟 格局37分遺珠・實測步行12分超標' },
       { name: '江翠 Park', district: '板橋', mrt: '新埔民生站', walk: 13, walkDist: '950m', mrtTime: 29, transfer: '轉新埔→西門轉綠線', status: 'fail', reason: '🌟 格局37分遺珠・實測步行13分超標' },
@@ -1672,6 +2221,17 @@
     ];
 
     const TRANSACTIONS = [
+      { ym: '115/10', area: '萬華區', community: '仁暉雅筑(周邊)', total: '約 1,602 萬基準', unit: '71.7 萬/坪', spec: '寶興街1km大樓近6月均價', floor: '—', note: '🌿 萬大LG04基準！在售仁暉雅筑開84.5萬可談' },
+      { ym: '115/10', area: '中和區', community: '森之郡-翡翠', total: '1,380 萬 (不含車 1,230)', unit: '50.7 萬/坪', spec: '圓通路299巷42號 · 27.83坪含機位', floor: '4F', note: '🌿 LG07周邊對照；10F含車開1,650萬' },
+      { ym: '115/08', area: '萬華區', community: '冠輝文蔚', total: '約 1,881 萬基準', unit: '85.7 萬/坪', spec: '德昌街165號 · 預售2房(21.95坪)', floor: '2–5F', note: '🌿 萬大LG04預售近6月均價；A4開1,977萬' },
+      { ym: '115/07', area: '中和區', community: '皇樓', total: '2,450 萬 (不含車 2,230)', unit: '66.1 萬/坪', spec: '廣福路53巷8號 · 42.21坪含車220萬', floor: '8F', note: '🌿 萬大LG06大空間遺珠！4F開63.85萬低於實登!' },
+      { ym: '115/06', area: '永和區', community: '仁愛國寶', total: '3,910 萬 (不含車 3,510)', unit: '55.1 萬/坪', spec: '仁愛路306巷79號 · 67.74坪含車', floor: '6F', note: '🌿 萬大LG05大戶實登參考' },
+      { ym: '115/04', area: '中和區', community: '旭泰城光', total: '1,188 萬', unit: '73.8 萬/坪', spec: '中山路二段208號 · 16.10坪套房', floor: '10F', note: '🌿 萬大LG06首選社區近期成交參考' },
+      { ym: '114–115', area: '中和區', community: '恆好', total: '約 1,870 萬基準', unit: '69.6 萬/坪', spec: '中山路二段112號 · 26.86坪(不含車)', floor: '中樓', note: '🌿 萬大LG06 1.8年新屋均價；3F含車開2,180萬' },
+      { ym: '114/10', area: '永和區', community: '仁愛國寶', total: '1,688 萬', unit: '74.1 萬/坪', spec: '仁愛路306巷83號 · 22.78坪2房無車', floor: '4F', note: '🌿 萬大LG05超硬議價錨點！7F開1,980萬可砍' },
+      { ym: '114/10', area: '中和區', community: '皇樓', total: '2,288 萬 (不含車 2,038)', unit: '66.0 萬/坪', spec: '廣福路53巷12號 · 39.36坪含車250萬', floor: '13F', note: '🌿 皇樓高樓層扣車單價穩站 66 萬/坪' },
+      { ym: '114/05', area: '中和區', community: '旭泰城光', total: '1,588 萬', unit: '78.3 萬/坪', spec: '中山路二段210號 · 20.29坪2房無車', floor: '5F', note: '🔥 與在售 10F 同坪數 1,588 萬 0 價差!' },
+      { ym: '113/06', area: '中和區', community: '綠HOUSE', total: '約 1,475 萬基準', unit: '71.7 萬/坪', spec: '中山路二段136巷26號 · 20.57坪基準', floor: '中樓', note: '🌿 萬大LG06 7.2年新屋；8F開1,600萬已降3%' },
       { ym: '115/12公告', area: '三重區', community: '寶和妍稙', total: '1,630 萬', unit: '68.2 萬/坪', spec: '正德街67號 · 23.90坪(主建14.56)', floor: '4F', note: '🔥 內政部115/12/11 CSV首度曝光！4F一手原價' },
       { ym: '115/12公告', area: '三重區', community: '寶和妍稙', total: '1,678 萬', unit: '70.2 萬/坪', spec: '正德街67號 · 23.90坪(主建14.56)', floor: '3F', note: '🔥 內政部115/12/11 CSV本社區一手實登' },
       { ym: '115/12公告', area: '三重區', community: '寶和妍稙', total: '1,726 萬', unit: '72.2 萬/坪', spec: '正德街67號 · 23.90坪(主建14.56)', floor: '5F', note: '🔥 內政部115/12/11 CSV本社區一手實登' },
@@ -4259,6 +4819,495 @@
           </svg>
         `;
       }
+      // 20. 旭泰城光 10F (LG06 中和站 6分・挑高3.6m邊間・1,588萬貼平實登)
+      if (id === 'xutai') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="旭泰城光10F邊間挑高3米6傳統家配示意圖">
+            ${fpDefs(uid)}
+            <rect x="64" y="48" width="340" height="208" fill="var(--card)"/>
+            <rect x="350" y="48" width="54" height="100" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="64" y="48" width="286" height="108" fill="url(#sunT-${uid})"/>
+            <rect x="268" y="48" width="136" height="208" fill="url(#sunR-${uid})"/>
+            <rect x="64" y="148" width="88" height="108" fill="var(--primary)" fill-opacity="0.06"/>
+            <rect x="152" y="168" width="116" height="88" fill="var(--secondary)" fill-opacity="0.40"/>
+
+            ${symDoubleBed(74, 58, 84, 62, 'top')}
+            <g opacity="0.88" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="196" y="60" width="96" height="26" rx="4"/>
+              <rect x="216" y="94" width="56" height="18" rx="3" fill="var(--card)"/>
+            </g>
+            ${symWasher(366, 114)}
+            <text x="377" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">陽台</text>
+            ${symBathFixtures(66, 152, 82, 56)}
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="160" y="226" width="86" height="22" rx="2"/>
+              <rect x="166" y="230" width="18" height="14" rx="2"/>
+              <circle cx="204" cy="237" r="4.5" fill="none"/><circle cx="222" cy="237" r="4.5" fill="none"/>
+            </g>
+            ${symSingleBed(308, 198, 86, 46, false)}
+
+            <g stroke="var(--foreground)" stroke-width="2.6" stroke-linecap="square">
+              <line x1="176" y1="48" x2="176" y2="118"/>
+              <line x1="64" y1="148" x2="152" y2="148"/>
+              <line x1="152" y1="148" x2="152" y2="256"/>
+              <line x1="350" y1="48" x2="350" y2="148"/>
+              <line x1="268" y1="148" x2="404" y2="148"/>
+              <line x1="268" y1="184" x2="268" y2="256"/>
+            </g>
+            <rect x="64" y="48" width="340" height="208" fill="none" stroke="var(--foreground)" stroke-width="4.5"/>
+
+            ${symWindowH(78, 162, 48)}
+            ${symWindowH(192, 336, 48)}
+            ${symWindowV(404, 162, 240)}
+
+            <line x1="214" y1="256" x2="246" y2="256" stroke="var(--card)" stroke-width="7"/>
+            <line x1="214" y1="256" x2="214" y2="228" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M214 228 A28 28 0 0 1 242 256" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="230" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↑ 大門</text>
+
+            <text x="116" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">主臥室</text>
+            <text x="256" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">10F 客廳 (3.6m)</text>
+            <text x="108" y="232" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">浴廁</text>
+            <text x="206" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">餐廚玄關</text>
+            <text x="336" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">次臥室</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M120 14 L120 38 M114 31 L120 38 L126 31"/>
+              <path d="M262 14 L262 38 M256 31 L262 38 L268 31"/>
+              <path d="M446 200 L418 200 M425 194 L418 200 L425 206"/>
+            </g>
+            <text x="442" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">🌿LG06</text>
+            <text x="442" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">3.6m邊間</text>
+            <text x="240" y="297" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">依10F邊間兩房規格示意｜看屋務必索取原始CAD核對格局與開窗</text>
+          </svg>
+        `;
+      }
+      // 21. 綠HOUSE（摩立捷）8F (LG06 中和站 10分・前後雙陽台＋衛浴開窗・1,600萬)
+      if (id === 'greenhouse') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="綠HOUSE摩立捷8F前後雙陽台與衛浴開窗家配示意圖">
+            ${fpDefs(uid)}
+            <rect x="64" y="54" width="340" height="202" fill="var(--card)"/>
+            <rect x="64" y="54" width="156" height="42" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="64" y="214" width="128" height="42" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="64" y="54" width="340" height="106" fill="url(#sunT-${uid})"/>
+            <rect x="280" y="120" width="124" height="136" fill="url(#sunR-${uid})"/>
+            <rect x="220" y="196" width="184" height="60" fill="var(--primary)" fill-opacity="0.06"/>
+            <rect x="64" y="164" width="128" height="50" fill="var(--secondary)" fill-opacity="0.40"/>
+
+            <text x="142" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">前陽台 (朝西南)</text>
+            ${symWasher(74, 224)}
+            <text x="142" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">後工作陽台</text>
+
+            <g opacity="0.88" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="74" y="128" width="76" height="24" rx="4"/>
+              <rect x="158" y="130" width="28" height="20" rx="3" fill="var(--card)"/>
+            </g>
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="72" y="186" width="84" height="20" rx="2"/>
+              <rect x="78" y="190" width="18" height="12" rx="2"/>
+              <circle cx="114" cy="196" r="4.5" fill="none"/><circle cx="132" cy="196" r="4.5" fill="none"/>
+            </g>
+            ${symDoubleBed(310, 62, 84, 58, 'right')}
+            ${symSingleBed(310, 144, 84, 42, false)}
+            ${symBathFixtures(228, 200, 110, 52)}
+
+            <g stroke="var(--foreground)" stroke-width="2.6" stroke-linecap="square">
+              <line x1="220" y1="54" x2="220" y2="106"/>
+              <line x1="220" y1="134" x2="220" y2="160"/>
+              <line x1="220" y1="186" x2="220" y2="212"/>
+              <line x1="220" y1="240" x2="220" y2="256"/>
+              <line x1="220" y1="134" x2="404" y2="134"/>
+              <line x1="220" y1="196" x2="404" y2="196"/>
+              <line x1="64" y1="96" x2="220" y2="96"/>
+              <line x1="64" y1="214" x2="192" y2="214"/>
+              <line x1="192" y1="214" x2="192" y2="256"/>
+            </g>
+            <rect x="64" y="54" width="340" height="202" fill="none" stroke="var(--foreground)" stroke-width="4.5"/>
+
+            ${symWindowH(80, 204, 54)}
+            ${symWindowH(92, 188, 96)}
+            ${symWindowH(236, 386, 54)}
+            ${symWindowV(404, 144, 186)}
+            ${symWindowV(404, 206, 246)}
+            ${symWindowH(76, 178, 256)}
+
+            <line x1="194" y1="256" x2="220" y2="256" stroke="var(--card)" stroke-width="7"/>
+            <line x1="194" y1="256" x2="194" y2="230" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M194 230 A26 26 0 0 1 220 256" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="208" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↑ 大門</text>
+
+            <text x="134" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">8F 明廳</text>
+            <text x="126" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">廚餐接後陽台</text>
+            <text x="264" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">主臥室</text>
+            <text x="264" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">次臥室</text>
+            <text x="368" y="230" text-anchor="middle" class="fp-halo" font-size="12" font-weight="700" fill="var(--success)">衛浴開窗!</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M142 16 L142 42 M136 35 L142 42 L148 35"/>
+              <path d="M312 16 L312 42 M306 35 L312 42 L318 35"/>
+              <path d="M446 226 L418 226 M425 220 L418 226 L425 232"/>
+            </g>
+            ${symCompass(442, 108, 225, '西南↑')}
+            <text x="240" y="297" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">依中信前後雙陽台外框與文案示意｜現場確認隔間尺度與保全班別</text>
+          </svg>
+        `;
+      }
+      // 22. 冠輝文蔚 A4 3F 預售 (中信 CAD 100% 還原！北朝上・座東朝西・西+南邊間雙面・雙臥+衛浴開窗・暗廳)
+      if (id === 'guanhui') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="冠輝文蔚A4棟3F預售邊間雙面採光傳統家配圖">
+            ${fpDefs(uid)}
+            <rect x="64" y="34" width="340" height="224" fill="var(--card)"/>
+            <rect x="64" y="86" width="88" height="46" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="64" y="34" width="142" height="52" fill="var(--secondary)" fill-opacity="0.45"/>
+            <rect x="64" y="132" width="122" height="50" fill="var(--primary)" fill-opacity="0.06"/>
+            <rect x="206" y="34" width="198" height="148" fill="var(--muted-foreground)" fill-opacity="0.04"/>
+            <rect x="64" y="182" width="340" height="76" fill="url(#sunB-${uid})"/>
+            <rect x="64" y="86" width="96" height="172" fill="url(#sunL-${uid})"/>
+
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="72" y="40" width="96" height="18" rx="2"/>
+              <rect x="78" y="43" width="18" height="12" rx="2"/>
+              <circle cx="116" cy="49" r="4.5" fill="none"/><circle cx="136" cy="49" r="4.5" fill="none"/>
+              <rect x="174" y="40" width="22" height="18" rx="2" fill="var(--secondary)"/>
+            </g>
+            ${symWasher(72, 98)}
+            <text x="122" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">陽台</text>
+            ${symBathFixtures(70, 136, 108, 42)}
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="234" y="54" width="54" height="26" rx="3"/>
+              <rect x="214" y="102" width="26" height="64" rx="4"/>
+              <rect x="386" y="104" width="12" height="58" rx="2" fill="var(--card)"/>
+            </g>
+            ${symDoubleBed(74, 190, 82, 58, 'left')}
+            ${symSingleBed(310, 200, 84, 44, false)}
+
+            <g stroke="var(--foreground)" stroke-width="2.6" stroke-linecap="square">
+              <line x1="64" y1="86" x2="152" y2="86"/>
+              <line x1="152" y1="86" x2="152" y2="132"/>
+              <line x1="64" y1="132" x2="186" y2="132"/>
+              <line x1="186" y1="132" x2="186" y2="152"/>
+              <line x1="186" y1="176" x2="186" y2="182"/>
+              <line x1="64" y1="182" x2="196" y2="182"/>
+              <line x1="224" y1="182" x2="262" y2="182"/>
+              <line x1="290" y1="182" x2="404" y2="182"/>
+              <line x1="234" y1="182" x2="234" y2="258"/>
+            </g>
+            <rect x="64" y="34" width="340" height="224" fill="none" stroke="var(--foreground)" stroke-width="4.5"/>
+
+            ${symWindowV(64, 92, 126)}
+            ${symWindowV(64, 140, 174)}
+            ${symWindowH(86, 218, 258)}
+            ${symWindowH(252, 386, 258)}
+
+            <line x1="352" y1="34" x2="384" y2="34" stroke="var(--card)" stroke-width="7"/>
+            <line x1="384" y1="34" x2="384" y2="62" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M384 62 A28 28 0 0 1 356 34" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="368" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↓ 大門</text>
+
+            <text x="132" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">獨立廚房</text>
+            <text x="134" y="163" text-anchor="middle" class="fp-halo" font-size="12" font-weight="700" fill="var(--success)">開窗衛浴!</text>
+            <text x="312" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">客餐廳</text>
+            <text x="312" y="144" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(內側暗廳)</text>
+            <text x="196" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">主臥室</text>
+            <text x="272" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">次臥室</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M18 156 L46 156 M39 150 L46 156 L39 162"/>
+              <path d="M150 286 L150 264 M144 271 L150 264 L156 271"/>
+              <path d="M318 286 L318 264 M312 271 L318 264 L324 271"/>
+            </g>
+            ${symCompass(442, 74, 0, '北↑')}
+            <text x="442" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">🌿LG04</text>
+            <text x="442" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">☀西+南</text>
+            <text x="240" y="302" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">中信CAD還原｜北市預售(2030 Q1)・邊間雙臥＋衛浴開窗（暗廳）</text>
+          </svg>
+        `;
+      }
+      // 23. 仁愛國寶 7F (LG05 永平國小 8分・信義 CAD 100% 還原！21%低公設・獨立廚接陽台・雙房開窗・客廳間接光)
+      if (id === 'renaiguobao') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="仁愛國寶7F低公設雙房開窗傳統家配圖">
+            ${fpDefs(uid)}
+            <rect x="64" y="48" width="340" height="208" fill="var(--card)"/>
+            <rect x="64" y="48" width="92" height="56" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="64" y="104" width="92" height="82" fill="var(--secondary)" fill-opacity="0.45"/>
+            <rect x="156" y="48" width="248" height="114" fill="url(#sunT-${uid})"/>
+            <rect x="156" y="134" width="122" height="122" fill="var(--muted-foreground)" fill-opacity="0.04"/>
+            <rect x="278" y="164" width="126" height="92" fill="var(--primary)" fill-opacity="0.06"/>
+
+            ${symWasher(72, 68)}
+            <text x="122" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">加窗陽台</text>
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="70" y="112" width="22" height="64" rx="2"/>
+              <rect x="73" y="118" width="16" height="18" rx="2"/>
+              <circle cx="81" cy="150" r="4.5" fill="none"/><circle cx="81" cy="166" r="4.5" fill="none"/>
+              <rect x="114" y="204" width="34" height="28" rx="3" fill="var(--secondary)"/>
+            </g>
+            ${symSingleBed(174, 58, 86, 42, true)}
+            ${symDoubleBed(304, 58, 86, 62, 'top')}
+            <g opacity="0.88" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="176" y="218" width="84" height="26" rx="4"/>
+              <rect x="194" y="190" width="48" height="18" rx="3" fill="var(--card)"/>
+            </g>
+            ${symBathFixtures(286, 170, 110, 56)}
+
+            <g stroke="var(--foreground)" stroke-width="2.6" stroke-linecap="square">
+              <line x1="156" y1="48" x2="156" y2="186"/>
+              <line x1="64" y1="104" x2="156" y2="104"/>
+              <line x1="278" y1="48" x2="278" y2="134"/>
+              <line x1="278" y1="164" x2="278" y2="206"/>
+              <line x1="278" y1="234" x2="278" y2="256"/>
+              <line x1="156" y1="134" x2="220" y2="134"/>
+              <line x1="248" y1="134" x2="278" y2="134"/>
+              <line x1="278" y1="164" x2="404" y2="164"/>
+            </g>
+            <rect x="64" y="48" width="340" height="208" fill="none" stroke="var(--foreground)" stroke-width="4.5"/>
+
+            ${symWindowH(76, 144, 48)}
+            ${symWindowH(172, 264, 48)}
+            ${symWindowH(294, 390, 48)}
+
+            <line x1="78" y1="256" x2="110" y2="256" stroke="var(--card)" stroke-width="7"/>
+            <line x1="78" y1="256" x2="78" y2="228" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M78 228 A28 28 0 0 1 106 256" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="94" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↑ 大門</text>
+
+            <text x="122" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">獨立廚房</text>
+            <text x="108" y="198" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">餐廳</text>
+            <text x="218" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">書房/次臥</text>
+            <text x="342" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">主臥室</text>
+            <text x="218" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">客廳</text>
+            <text x="218" y="180" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(間接採光)</text>
+            <text x="342" y="244" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">浴廁(無窗)</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M218 14 L218 38 M212 31 L218 38 L224 31"/>
+              <path d="M342 14 L342 38 M336 31 L342 38 L348 31"/>
+            </g>
+            ${symCompass(442, 84, 45, '東北↑')}
+            <text x="442" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">🌿LG05</text>
+            <text x="240" y="297" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">信義CAD還原｜21%低公設・雙房開窗＋獨立廚（書房改玻璃門可引光）</text>
+          </svg>
+        `;
+      }
+      // 24. 皇樓 4F (LG06 中和站 11分遺珠・主建 21.90坪全站最大！信義 CAD 100% 還原！明廳＋雙衛主衛開窗＋獨立廚)
+      if (id === 'huanglou') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="皇樓4F主建21.9坪大明廳與主衛開窗傳統家配圖">
+            ${fpDefs(uid)}
+            <rect x="56" y="44" width="356" height="214" fill="var(--card)"/>
+            <rect x="56" y="44" width="80" height="72" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="358" y="184" width="54" height="74" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="56" y="116" width="80" height="74" fill="var(--secondary)" fill-opacity="0.45"/>
+            <rect x="56" y="190" width="92" height="68" fill="var(--primary)" fill-opacity="0.06"/>
+            <rect x="326" y="128" width="86" height="56" fill="var(--primary)" fill-opacity="0.08"/>
+            <rect x="136" y="44" width="276" height="90" fill="url(#sunT-${uid})"/>
+            <rect x="248" y="128" width="164" height="130" fill="url(#sunR-${uid})"/>
+
+            ${symWasher(64, 84)}
+            <text x="100" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">後陽台</text>
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="62" y="124" width="22" height="58" rx="2"/>
+              <rect x="65" y="129" width="16" height="16" rx="2"/>
+              <circle cx="73" cy="158" r="4" fill="none"/><circle cx="73" cy="172" r="4" fill="none"/>
+            </g>
+            ${symBathFixtures(60, 194, 84, 58)}
+            ${symSingleBed(152, 54, 88, 42, true)}
+            ${symDoubleBed(318, 52, 84, 62, 'right')}
+            ${symBathFixtures(330, 132, 78, 48)}
+            <g opacity="0.88" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="162" y="144" width="52" height="28" rx="3"/>
+              <rect x="232" y="224" width="96" height="26" rx="4"/>
+              <rect x="252" y="196" width="56" height="18" rx="3" fill="var(--card)"/>
+            </g>
+            <text x="385" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">前陽台</text>
+
+            <g stroke="var(--foreground)" stroke-width="2.6" stroke-linecap="square">
+              <line x1="136" y1="44" x2="136" y2="116"/>
+              <line x1="56" y1="116" x2="136" y2="116"/>
+              <line x1="56" y1="190" x2="148" y2="190"/>
+              <line x1="148" y1="190" x2="148" y2="218"/>
+              <line x1="148" y1="244" x2="148" y2="258"/>
+              <line x1="258" y1="44" x2="258" y2="128"/>
+              <line x1="136" y1="128" x2="214" y2="128"/>
+              <line x1="242" y1="128" x2="286" y2="128"/>
+              <line x1="314" y1="128" x2="412" y2="128"/>
+              <line x1="326" y1="128" x2="326" y2="184"/>
+              <line x1="326" y1="184" x2="412" y2="184"/>
+              <line x1="358" y1="184" x2="358" y2="258"/>
+            </g>
+            <rect x="56" y="44" width="356" height="214" fill="none" stroke="var(--foreground)" stroke-width="4.5"/>
+
+            ${symWindowV(56, 56, 106)}
+            ${symWindowH(150, 244, 44)}
+            ${symWindowH(274, 396, 44)}
+            ${symWindowV(412, 138, 174)}
+            ${symWindowV(412, 194, 248)}
+            ${symWindowV(358, 194, 248)}
+
+            <line x1="164" y1="258" x2="196" y2="258" stroke="var(--card)" stroke-width="7"/>
+            <line x1="164" y1="258" x2="164" y2="230" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M164 230 A28 28 0 0 1 192 258" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="180" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↑ 大門</text>
+
+            <text x="110" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">獨立廚</text>
+            <text x="104" y="238" text-anchor="middle" class="fp-halo" font-size="12" fill="var(--muted-foreground)">客衛</text>
+            <text x="197" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">次臥室</text>
+            <text x="288" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">主臥</text>
+            <text x="368" y="162" text-anchor="middle" class="fp-halo" font-size="12" font-weight="700" fill="var(--success)">主衛開窗!</text>
+            <text x="274" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">4F 大明廳</text>
+            <text x="274" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success)">主建21.9坪!</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M197 12 L197 34 M191 27 L197 34 L203 27"/>
+              <path d="M335 12 L335 34 M329 27 L335 34 L341 27"/>
+              <path d="M448 156 L422 156 M429 150 L422 156 L429 162"/>
+              <path d="M448 220 L422 220 M429 214 L422 220 L429 226"/>
+            </g>
+            <text x="444" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">格局36</text>
+            <text x="240" y="298" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">信義CAD還原｜主+陽24.57坪大明廳＋主衛開窗＋獨立廚（走LG06 11分）</text>
+          </svg>
+        `;
+      }
+      // 25. 恆好 3F (LG06 中和站 11分遺珠・1.8年一層2戶・大家 CAD 100% 還原！邊間明廳＋前後雙陽台)
+      if (id === 'henghao') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="恆好3F一層2戶邊間明廳與前後雙陽台傳統家配圖">
+            ${fpDefs(uid)}
+            <rect x="64" y="48" width="340" height="208" fill="var(--card)"/>
+            <rect x="64" y="48" width="104" height="64" fill="var(--primary)" fill-opacity="0.06"/>
+            <rect x="168" y="48" width="118" height="44" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="286" y="48" width="118" height="98" fill="var(--secondary)" fill-opacity="0.40"/>
+            <rect x="276" y="216" width="128" height="40" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="64" y="138" width="340" height="118" fill="url(#sunB-${uid})"/>
+            <rect x="64" y="112" width="112" height="144" fill="url(#sunL-${uid})"/>
+
+            ${symBathFixtures(70, 52, 92, 54)}
+            ${symWasher(178, 60)}
+            <text x="242" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">後陽台</text>
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="374" y="74" width="22" height="62" rx="2"/>
+              <rect x="377" y="80" width="16" height="16" rx="2"/>
+              <circle cx="385" cy="110" r="4" fill="none"/><circle cx="385" cy="124" r="4" fill="none"/>
+              <rect x="302" y="88" width="52" height="28" rx="3" fill="var(--secondary)"/>
+            </g>
+            <g opacity="0.88" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="292" y="156" width="88" height="24" rx="4"/>
+              <rect x="314" y="186" width="46" height="16" rx="3" fill="var(--card)"/>
+            </g>
+            <text x="340" y="241" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">前陽台</text>
+            ${symSingleBed(186, 198, 80, 44, true)}
+            ${symDoubleBed(74, 178, 82, 66, 'top')}
+
+            <g stroke="var(--foreground)" stroke-width="2.6" stroke-linecap="square">
+              <line x1="168" y1="48" x2="168" y2="112"/>
+              <line x1="64" y1="112" x2="140" y2="112"/>
+              <line x1="286" y1="48" x2="286" y2="92"/>
+              <line x1="168" y1="92" x2="286" y2="92"/>
+              <line x1="176" y1="138" x2="176" y2="256"/>
+              <line x1="276" y1="138" x2="276" y2="256"/>
+              <line x1="176" y1="138" x2="236" y2="138"/>
+              <line x1="276" y1="216" x2="404" y2="216"/>
+            </g>
+            <rect x="64" y="48" width="340" height="208" fill="none" stroke="var(--foreground)" stroke-width="4.5"/>
+
+            ${symWindowH(180, 274, 48)}
+            ${symWindowV(64, 134, 236)}
+            ${symWindowH(80, 162, 256)}
+            ${symWindowH(190, 262, 256)}
+            ${symWindowH(290, 390, 216)}
+            ${symWindowH(290, 390, 256)}
+
+            <line x1="298" y1="48" x2="330" y2="48" stroke="var(--card)" stroke-width="7"/>
+            <line x1="298" y1="48" x2="298" y2="76" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M298 76 A28 28 0 0 0 326 48" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="314" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↓ 大門</text>
+
+            <text x="116" y="102" text-anchor="middle" class="fp-halo" font-size="12" fill="var(--muted-foreground)">衛浴</text>
+            <text x="330" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">開放廚餐</text>
+            <text x="340" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">3F 明廳</text>
+            <text x="226" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">次臥室</text>
+            <text x="120" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">邊間主臥</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M18 184 L46 184 M39 178 L46 184 L39 190"/>
+              <path d="M120 284 L120 262 M114 269 L120 262 L126 269"/>
+              <path d="M340 284 L340 262 M334 269 L340 262 L346 269"/>
+            </g>
+            <text x="442" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">1.8年</text>
+            <text x="442" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">一層2戶</text>
+            <text x="240" y="300" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">大家CAD還原｜1.8年全新邊間明廳＋前後雙陽台（走LG06 11分）</text>
+          </svg>
+        `;
+      }
+      // 26. 仁暉雅筑 3F (LG04 加蚋站 14分遺珠・6.8年北市成屋一層3戶皆邊間・9張實景照確認明廳未外推陽台)
+      if (id === 'renhui') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="仁暉雅筑3F南萬華邊間明廳傳統家配示意圖">
+            ${fpDefs(uid)}
+            <rect x="64" y="48" width="340" height="208" fill="var(--card)"/>
+            <rect x="64" y="48" width="120" height="44" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="64" y="48" width="340" height="106" fill="url(#sunT-${uid})"/>
+            <rect x="268" y="48" width="136" height="150" fill="url(#sunR-${uid})"/>
+            <rect x="64" y="196" width="162" height="60" fill="var(--secondary)" fill-opacity="0.40"/>
+            <rect x="226" y="198" width="178" height="58" fill="var(--primary)" fill-opacity="0.06"/>
+
+            ${symWasher(74, 59)}
+            <text x="138" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">未外推陽台</text>
+            <g opacity="0.88" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="74" y="144" width="90" height="26" rx="4"/>
+              <rect x="92" y="114" width="52" height="18" rx="3" fill="var(--card)"/>
+            </g>
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="134" y="228" width="84" height="20" rx="2"/>
+              <rect x="140" y="232" width="18" height="12" rx="2"/>
+              <circle cx="176" cy="238" r="4.5" fill="none"/><circle cx="194" cy="238" r="4.5" fill="none"/>
+            </g>
+            ${symDoubleBed(310, 56, 84, 62, 'right')}
+            ${symSingleBed(310, 146, 84, 42, false)}
+            ${symBathFixtures(236, 202, 114, 50)}
+
+            <g stroke="var(--foreground)" stroke-width="2.6" stroke-linecap="square">
+              <line x1="184" y1="48" x2="184" y2="92"/>
+              <line x1="64" y1="92" x2="184" y2="92"/>
+              <line x1="226" y1="48" x2="226" y2="104"/>
+              <line x1="226" y1="132" x2="226" y2="158"/>
+              <line x1="226" y1="184" x2="226" y2="212"/>
+              <line x1="226" y1="240" x2="226" y2="256"/>
+              <line x1="226" y1="134" x2="404" y2="134"/>
+              <line x1="226" y1="198" x2="404" y2="198"/>
+            </g>
+            <rect x="64" y="48" width="340" height="208" fill="none" stroke="var(--foreground)" stroke-width="4.5"/>
+
+            ${symWindowH(76, 172, 48)}
+            ${symWindowH(86, 164, 92)}
+            ${symWindowH(242, 390, 48)}
+            ${symWindowV(404, 144, 188)}
+
+            <line x1="78" y1="256" x2="110" y2="256" stroke="var(--card)" stroke-width="7"/>
+            <line x1="78" y1="256" x2="78" y2="228" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M78 228 A28 28 0 0 1 106 256" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="94" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↑ 玄關</text>
+
+            <text x="150" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">3F 邊間明廳</text>
+            <text x="176" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">半開放廚台</text>
+            <text x="268" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">主臥室</text>
+            <text x="268" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">次臥室</text>
+            <text x="378" y="232" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">無窗</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M124 14 L124 38 M118 31 L124 38 L130 31"/>
+              <path d="M316 14 L316 38 M310 31 L316 38 L322 31"/>
+              <path d="M446 166 L418 166 M425 160 L418 166 L425 172"/>
+            </g>
+            <text x="442" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">北市門牌</text>
+            <text x="442" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">一層3戶</text>
+            <text x="240" y="297" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">依9張實景照與社區平面示意｜一層3戶皆邊間明廳（走LG04 14分）</text>
+          </svg>
+        `;
+      }
       return '';
     }
 
@@ -4357,9 +5406,168 @@
       `;
     }
 
+    let currentWandaFilter = 'all';
+
+    function renderPropertyCard(p, ctx = 'picks') {
+      const toneColor = p.badgeTone === 'success' ? 'text-[var(--success)]' : 'text-[var(--warning)]';
+      const curMode = p.hasMezzanine ? (cardView[p.id] || 'plan') : 'plan';
+      const cardId = ctx === 'wanda' ? `wcard-${p.id}` : `card-${p.id}`;
+      const svgSuffix = ctx === 'wanda' ? 'wanda' : 'card';
+      const borderCls = p.isWanda ? 'border-[var(--success)]/55' : 'border-[var(--border)]';
+      const rankBadge = p.rank
+        ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">#${p.rank}</span>`
+        : p.isWanda
+          ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-[var(--success)] text-white">${p.wandaRank ? '🌿 萬大#' + p.wandaRank : '🌿 萬大遺珠'}</span>`
+          : '';
+      return `
+        <article id="${cardId}" class="card-lift bg-[var(--card)] border ${borderCls} rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+          <div class="space-y-3.5">
+            <!-- Card Top Header -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${rankBadge}
+                  <h3 class="text-lg font-bold text-[var(--foreground)]">${p.name}</h3>
+                  <span class="text-xs text-[var(--muted-foreground)]">${p.district}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--primary)]">🏆 ${p.score}分｜格局 ${p.fpScore}/40</span>
+                  <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] ${toneColor}">${p.badge}</span>
+                  ${p.unlockTag ? `<span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--success)]">${p.unlockTag.startsWith('🌿') || p.unlockTag.startsWith('🌟') ? p.unlockTag : '✨ ' + p.unlockTag}</span>` : ''}
+                  ${p.hasMezzanine ? `<span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--primary)]">🪜 ${p.mezzTag}</span>` : ''}
+                </div>
+              </div>
+              <div class="shrink-0 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="toggleCompare('${p.id}')"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${isCompared(p.id) ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"
+                  title="加入／移出獨立 PK 比較儀表板（最多4間）"
+                >
+                  <span>${isCompared(p.id) ? '✓ PK中' : '⚔️ PK'}</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="speakProperty('${p.id}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition cursor-pointer"
+                  title="語音播報這間重點"
+                >
+                  <svg class="w-3.5 h-3.5 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <span>聽重點</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Price Gauge -->
+            ${renderPriceGauge(p)}
+
+            <!-- Traditional Furnished Floorplan + Lighting Block -->
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs">
+                  <span class="font-semibold text-[var(--foreground)]">📐 ${p.hasMezzanine ? '夾層四視角格局圖' : '傳統家配格局 ＆ ☀️ 採光'}</span>
+                  <span class="text-[var(--muted-foreground)] ml-1.5">${p.lighting.orient}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${p.hasMezzanine ? `
+                    <div class="inline-flex rounded-lg bg-[var(--secondary)] p-0.5 text-xs">
+                      ${VIEW_MODES.map((m) => `
+                        <button type="button" onclick="setCardView('${p.id}','${m.key}')" class="px-2 py-0.5 rounded-md cursor-pointer transition ${curMode === m.key ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${m.short}</button>
+                      `).join('')}
+                    </div>
+                    <button type="button" onclick="openMezzBoard('${p.id}')" class="px-2 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer" title="一次攤開 4 張對照圖">
+                      🪜 4圖同看
+                    </button>
+                  ` : ''}
+                  <button type="button" onclick="openFpModal('${p.id}','${curMode}')" class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium hover:opacity-85 cursor-pointer" title="放大檢視大圖">
+                    🔍 放大
+                  </button>
+                </div>
+              </div>
+              <div onclick="openFpModal('${p.id}','${curMode}')" class="w-full overflow-hidden rounded-lg cursor-zoom-in" title="點擊放大檢視完整圖面">
+                ${renderFloorplanSVG(p.id, svgSuffix, curMode)}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${p.lighting.chips.map((c) => {
+                  const cls = c.tone === 'success'
+                    ? 'text-[var(--success)]'
+                    : c.tone === 'warning'
+                    ? 'text-[var(--warning)]'
+                    : 'text-[var(--muted-foreground)]';
+                  return `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--secondary)] text-xs font-medium ${cls}">${c.icon} ${c.text}</span>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Commute Pill Strip -->
+            <div class="flex flex-col gap-1 px-3 py-2 rounded-xl ${p.isWanda ? 'bg-[var(--success)]/10 border border-[var(--success)]/30' : 'bg-[var(--secondary)]'} text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 font-medium text-[var(--foreground)]">
+                  <span>🚶 ${p.walkMin}分 (${p.walkDist})</span>
+                  <span class="text-[var(--muted-foreground)]">→</span>
+                  <span>🚇 ${p.mrt}</span>
+                  <span class="text-[var(--muted-foreground)]">→</span>
+                  <span class="${p.isWanda ? 'text-[var(--success)]' : 'text-[var(--primary)]'} font-bold">🏟️ 小巨蛋 ${p.mrtMin}分</span>
+                </div>
+                <span class="text-[var(--muted-foreground)]">${p.transfer}</span>
+              </div>
+              ${p.currentTransit ? `<div class="text-[var(--success)] font-medium">🌿 萬大線通車效益（預計 2027 底完工）：${p.currentTransit}</div>` : ''}
+            </div>
+
+            <!-- Key Icon Chips -->
+            <div class="flex flex-wrap gap-1.5 text-xs text-[var(--muted-foreground)]">
+              <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">📐 ${p.pingTotal}（${p.pingMain}）</span>
+              <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">⏳ 屋齡 ${p.age}</span>
+              <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">🏢 ${p.floor}</span>
+              <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">👮 ${p.mgmt}</span>
+            </div>
+          </div>
+
+          <!-- Collapsible Detailed Drawer (click only when interested!) -->
+          <details class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] px-3.5 py-2.5 text-xs">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-[var(--foreground)]">
+              <span>📂 展開詳細規格・實價登錄・看屋重點</span>
+              <span class="chevron-icon text-[var(--muted-foreground)]">▸</span>
+            </summary>
+            <div class="mt-3 pt-2.5 border-t border-[var(--card-border)] space-y-2.5 text-[var(--muted-foreground)] leading-relaxed">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <div><strong class="text-[var(--foreground)]">地址</strong>：${p.address}</div>
+                <div><strong class="text-[var(--foreground)]">格局</strong>：${p.layout}</div>
+                <div><strong class="text-[var(--foreground)]">附屬面積</strong>：${p.pingExtra}</div>
+                <div><strong class="text-[var(--foreground)]">管理費</strong>：${p.mgmtFee}</div>
+                <div class="sm:col-span-2"><strong class="text-[var(--foreground)]">換手流動性</strong>：${p.turnover}</div>
+              </div>
+              <div>
+                <div class="font-semibold text-[var(--foreground)] mb-1">近期 114–115 年實價登錄：</div>
+                <ul class="space-y-0.5 pl-4 list-disc">
+                  ${p.txs.map((t) => `<li class="font-mono">${t}</li>`).join('')}
+                </ul>
+              </div>
+              <div>
+                <div class="font-semibold text-[var(--foreground)] mb-1">看屋必確認重點：</div>
+                <ul class="space-y-0.5 pl-4 list-disc">
+                  ${p.checklist.map((item) => `<li>${item}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">
+                  查看原物件頁（${p.source.split('（')[0]}）↗
+                </a>
+                ${p.altUrl ? `<a href="${p.altUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]">${p.altLabel} ↗</a>` : ''}
+              </div>
+            </div>
+          </details>
+        </article>
+      `;
+    }
+
     function renderPicks() {
       const grid = document.getElementById('picksGrid');
-      const filtered = PROPERTIES.filter((p) => currentPickFilter === 'all' || p.tier === currentPickFilter);
+      const filtered = PROPERTIES.filter((p) => {
+        if (currentPickFilter === 'all') return true;
+        if (currentPickFilter === 'wanda') return Boolean(p.isWanda);
+        return p.tier === currentPickFilter;
+      });
 
       document.querySelectorAll('.pick-filter-btn').forEach((btn) => {
         const active = btn.dataset.filter === currentPickFilter;
@@ -4368,147 +5576,33 @@
           : 'pick-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer';
       });
 
-      grid.innerHTML = filtered.map((p) => {
-        const toneColor = p.badgeTone === 'success' ? 'text-[var(--success)]' : 'text-[var(--warning)]';
-        const curMode = p.hasMezzanine ? (cardView[p.id] || 'plan') : 'plan';
-        return `
-          <article id="card-${p.id}" class="card-lift bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
-            <div class="space-y-3.5">
-              <!-- Card Top Header -->
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-2">
-                    ${p.rank ? `<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-xs font-mono font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">#${p.rank}</span>` : ''}
-                    <h3 class="text-lg font-bold text-[var(--foreground)]">${p.name}</h3>
-                    <span class="text-xs text-[var(--muted-foreground)]">${p.district}</span>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                    <span class="inline-block px-2 py-0.5 rounded-md text-xs font-mono font-bold bg-[var(--secondary)] text-[var(--primary)]">🏆 ${p.score}分｜格局 ${p.fpScore}/40</span>
-                    <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] ${toneColor}">${p.badge}</span>
-                    ${p.unlockTag ? `<span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--success)]">✨ ${p.unlockTag}</span>` : ''}
-                    ${p.hasMezzanine ? `<span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--primary)]">🪜 ${p.mezzTag}</span>` : ''}
-                  </div>
-                </div>
-                <div class="shrink-0 flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onclick="toggleCompare('${p.id}')"
-                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${isCompared(p.id) ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"
-                    title="加入／移出獨立 PK 比較儀表板（最多4間）"
-                  >
-                    <span>${isCompared(p.id) ? '✓ PK中' : '⚔️ PK'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onclick="speakProperty('${p.id}')"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 transition cursor-pointer"
-                    title="語音播報這間重點"
-                  >
-                    <svg class="w-3.5 h-3.5 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                    <span>聽重點</span>
-                  </button>
-                </div>
-              </div>
+      grid.innerHTML = filtered.map((p) => renderPropertyCard(p, 'picks')).join('');
+    }
 
-              <!-- Price Gauge -->
-              ${renderPriceGauge(p)}
+    function renderWanda() {
+      const grid = document.getElementById('wandaGrid');
+      if (!grid) return;
+      const filtered = PROPERTIES.filter((p) => {
+        if (!p.isWanda) return false;
+        if (currentWandaFilter === 'all') return true;
+        if (currentWandaFilter === 'pass') return p.tier === 'wanda';
+        if (currentWandaFilter === 'gem') return p.tier === 'wanda-gem';
+        return p.wandaStation === currentWandaFilter;
+      });
 
-              <!-- Traditional Furnished Floorplan + Lighting Block -->
-              <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="text-xs">
-                    <span class="font-semibold text-[var(--foreground)]">📐 ${p.hasMezzanine ? '夾層四視角格局圖' : '傳統家配格局 ＆ ☀️ 採光'}</span>
-                    <span class="text-[var(--muted-foreground)] ml-1.5">${p.lighting.orient}</span>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    ${p.hasMezzanine ? `
-                      <div class="inline-flex rounded-lg bg-[var(--secondary)] p-0.5 text-xs">
-                        ${VIEW_MODES.map((m) => `
-                          <button type="button" onclick="setCardView('${p.id}','${m.key}')" class="px-2 py-0.5 rounded-md cursor-pointer transition ${curMode === m.key ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${m.short}</button>
-                        `).join('')}
-                      </div>
-                      <button type="button" onclick="openMezzBoard('${p.id}')" class="px-2 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer" title="一次攤開 4 張對照圖">
-                        🪜 4圖同看
-                      </button>
-                    ` : ''}
-                    <button type="button" onclick="openFpModal('${p.id}','${curMode}')" class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium hover:opacity-85 cursor-pointer" title="放大檢視大圖">
-                      🔍 放大
-                    </button>
-                  </div>
-                </div>
-                <div onclick="openFpModal('${p.id}','${curMode}')" class="w-full overflow-hidden rounded-lg cursor-zoom-in" title="點擊放大檢視完整圖面">
-                  ${renderFloorplanSVG(p.id, 'card', curMode)}
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${p.lighting.chips.map((c) => {
-                    const cls = c.tone === 'success'
-                      ? 'text-[var(--success)]'
-                      : c.tone === 'warning'
-                      ? 'text-[var(--warning)]'
-                      : 'text-[var(--muted-foreground)]';
-                    return `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[var(--secondary)] text-xs font-medium ${cls}">${c.icon} ${c.text}</span>`;
-                  }).join('')}
-                </div>
-              </div>
+      document.querySelectorAll('.wanda-filter-btn').forEach((btn) => {
+        const active = btn.dataset.wfilter === currentWandaFilter;
+        btn.className = active
+          ? 'wanda-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--success)] text-white transition cursor-pointer'
+          : 'wanda-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer';
+      });
 
-              <!-- Commute Pill Strip -->
-              <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--secondary)] text-xs">
-                <div class="flex flex-wrap items-center gap-1.5 font-medium text-[var(--foreground)]">
-                  <span>🚶 ${p.walkMin}分 (${p.walkDist})</span>
-                  <span class="text-[var(--muted-foreground)]">→</span>
-                  <span>🚇 ${p.mrt}</span>
-                  <span class="text-[var(--muted-foreground)]">→</span>
-                  <span class="text-[var(--primary)] font-bold">🏟️ 小巨蛋 ${p.mrtMin}分</span>
-                </div>
-                <span class="text-[var(--muted-foreground)]">${p.transfer}</span>
-              </div>
+      grid.innerHTML = filtered.map((p) => renderPropertyCard(p, 'wanda')).join('');
+    }
 
-              <!-- Key Icon Chips -->
-              <div class="flex flex-wrap gap-1.5 text-xs text-[var(--muted-foreground)]">
-                <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">📐 ${p.pingTotal}（${p.pingMain}）</span>
-                <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">⏳ 屋齡 ${p.age}</span>
-                <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">🏢 ${p.floor}</span>
-                <span class="px-2 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)]">👮 ${p.mgmt}</span>
-              </div>
-            </div>
-
-            <!-- Collapsible Detailed Drawer (click only when interested!) -->
-            <details class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] px-3.5 py-2.5 text-xs">
-              <summary class="flex items-center justify-between cursor-pointer font-semibold text-[var(--foreground)]">
-                <span>📂 展開詳細規格・實價登錄・看屋重點</span>
-                <span class="chevron-icon text-[var(--muted-foreground)]">▸</span>
-              </summary>
-              <div class="mt-3 pt-2.5 border-t border-[var(--card-border)] space-y-2.5 text-[var(--muted-foreground)] leading-relaxed">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                  <div><strong class="text-[var(--foreground)]">地址</strong>：${p.address}</div>
-                  <div><strong class="text-[var(--foreground)]">格局</strong>：${p.layout}</div>
-                  <div><strong class="text-[var(--foreground)]">附屬面積</strong>：${p.pingExtra}</div>
-                  <div><strong class="text-[var(--foreground)]">管理費</strong>：${p.mgmtFee}</div>
-                  <div class="sm:col-span-2"><strong class="text-[var(--foreground)]">換手流動性</strong>：${p.turnover}</div>
-                </div>
-                <div>
-                  <div class="font-semibold text-[var(--foreground)] mb-1">近期 115 年實價登錄：</div>
-                  <ul class="space-y-0.5 pl-4 list-disc">
-                    ${p.txs.map((t) => `<li class="font-mono">${t}</li>`).join('')}
-                  </ul>
-                </div>
-                <div>
-                  <div class="font-semibold text-[var(--foreground)] mb-1">看屋必確認重點：</div>
-                  <ul class="space-y-0.5 pl-4 list-disc">
-                    ${p.checklist.map((item) => `<li>${item}</li>`).join('')}
-                  </ul>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 pt-1">
-                  <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">
-                    查看原物件頁（${p.source.split('（')[0]}）↗
-                  </a>
-                  ${p.altUrl ? `<a href="${p.altUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]">${p.altLabel} ↗</a>` : ''}
-                </div>
-              </div>
-            </details>
-          </article>
-        `;
-      }).join('');
+    function setWandaFilter(filter) {
+      currentWandaFilter = filter;
+      renderWanda();
     }
 
     function setCardView(id, mode) {
@@ -4623,15 +5717,21 @@
       const walkPct = Math.max(12, Math.round((c.walk / total) * 100));
       const mrtPct = 100 - walkPct;
 
-      document.getElementById('simCommunity').textContent = `${c.name}（${c.district}）`;
-      document.getElementById('simRouteText').textContent = `步行 ${c.walk} 分 (${c.walkDist}) → ${c.mrt} → ${c.transfer} → 台北小巨蛋 ${c.mrtTime} 分`;
+      document.getElementById('simCommunity').textContent = `${c.isWanda ? '🌿 ' : ''}${c.name}（${c.district}）`;
+      document.getElementById('simRouteText').textContent = `步行 ${c.walk} 分 (${c.walkDist}) → ${c.mrt} → ${c.transfer} → 台北小巨蛋 ${c.mrtTime} 分${c.isWanda ? '（萬大線一期通車預估）' : ''}`;
       document.getElementById('simStationLabel').textContent = `🚇 ${c.mrt}`;
       document.getElementById('simTransferLabel').textContent = c.transfer.includes('直達') ? '⚡ 直達免轉' : `🔄 ${c.transfer}`;
       document.getElementById('simWalkBar').style.width = walkPct + '%';
       document.getElementById('simMrtBar').style.width = mrtPct + '%';
 
       const badge = document.getElementById('simStatusBadge');
-      if (c.status === 'pass') {
+      if (c.isWanda && c.status === 'pass') {
+        badge.textContent = `🌿 萬大通車雙關通過 · 合計 ${total} 分`;
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)] self-start sm:self-auto';
+      } else if (c.isWanda) {
+        badge.textContent = `🌿 萬大步行超標 · ${c.reason}`;
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--warning)] self-start sm:self-auto';
+      } else if (c.status === 'pass') {
         badge.textContent = `雙關通過 · 合計 ${total} 分`;
         badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--success)] self-start sm:self-auto';
       } else {
@@ -4663,26 +5763,29 @@
 
       const list = document.getElementById('commuteList');
       list.innerHTML = COMMUTE_ALL.map((c, idx) => {
-        if (currentCFilter !== 'all' && c.status !== currentCFilter) return '';
+        if (currentCFilter === 'wanda' && !c.isWanda) return '';
+        if (currentCFilter === 'pass' && (c.status !== 'pass' || c.isWanda)) return '';
+        if (currentCFilter === 'fail' && (c.status !== 'fail' || c.isWanda)) return '';
         const walkFail = c.walk > 10;
         const mrtFail = c.mrtTime > 30;
         const walkBarPct = Math.min(100, (c.walk / 16) * 100);
         const mrtBarPct = Math.min(100, (c.mrtTime / 34) * 100);
         const isSelected = idx === selectedCommuteIdx;
+        const statusIcon = c.isWanda ? (c.status === 'pass' ? '🌿' : '🌿⚠️') : (c.status === 'pass' ? '✅' : '❌');
 
         return `
           <button
             type="button"
             onclick="runCommuteSim(${idx})"
-            class="w-full text-left p-3 rounded-xl border transition cursor-pointer ${isSelected ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--card-border)] hover:border-[var(--border)]'}"
+            class="w-full text-left p-3 rounded-xl border transition cursor-pointer ${isSelected ? 'bg-[var(--secondary)] border-[var(--primary)]' : (c.isWanda ? 'bg-[var(--background)] border-[var(--success)]/40 hover:border-[var(--success)]' : 'bg-[var(--background)] border-[var(--card-border)] hover:border-[var(--border)]')}"
           >
             <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center text-xs">
               <div class="md:col-span-3 flex items-center justify-between md:block">
-                <div class="font-semibold text-[var(--foreground)]">${c.status === 'pass' ? '✅' : '❌'} ${c.name} <span class="font-normal text-[var(--muted-foreground)]">(${c.district})</span></div>
-                <div class="text-[var(--muted-foreground)]">${c.mrt}</div>
+                <div class="font-semibold text-[var(--foreground)]">${statusIcon} ${c.name} <span class="font-normal text-[var(--muted-foreground)]">(${c.district})</span></div>
+                <div class="text-[var(--muted-foreground)]">${c.mrt}${c.isWanda ? ' · 2027底' : ''}</div>
               </div>
 
-              <!-- Walk Bar (cutoff at 10/15 = 66.7%) -->
+              <!-- Walk Bar (cutoff at 10/16 = 62.5%) -->
               <div class="md:col-span-3 space-y-1">
                 <div class="flex justify-between">
                   <span class="text-[var(--muted-foreground)]">步行</span>
@@ -4697,18 +5800,18 @@
               <!-- MRT Bar (new cutoff at 30/34 = 88.2%, old 25m mark at 73.5%) -->
               <div class="md:col-span-3 space-y-1">
                 <div class="flex justify-between">
-                  <span class="text-[var(--muted-foreground)]">捷運至小巨蛋</span>
-                  <span class="font-mono font-semibold ${mrtFail ? 'text-[var(--error)]' : (c.mrtTime >= 25 ? 'text-[var(--success)]' : 'text-[var(--primary)]')}">${c.mrtTime} 分${c.mrtTime >= 25 && !mrtFail ? ' (+1–2站)' : ''}</span>
+                  <span class="text-[var(--muted-foreground)]">${c.isWanda ? '萬大線→小巨蛋' : '捷運至小巨蛋'}</span>
+                  <span class="font-mono font-semibold ${mrtFail ? 'text-[var(--error)]' : (c.isWanda || c.mrtTime >= 25 ? 'text-[var(--success)]' : 'text-[var(--primary)]')}">${c.mrtTime} 分${c.isWanda ? ' (通車後)' : (c.mrtTime >= 25 && !mrtFail ? ' (+1–2站)' : '')}</span>
                 </div>
                 <div class="h-2 rounded-full bg-[var(--card)] relative overflow-hidden">
-                  <div class="h-full rounded-full ${mrtFail ? 'bg-[var(--error)]' : (c.mrtTime >= 25 ? 'bg-[var(--success)]' : 'bg-[var(--primary)]')}" style="width:${mrtBarPct}%"></div>
+                  <div class="h-full rounded-full ${mrtFail ? 'bg-[var(--error)]' : (c.isWanda || c.mrtTime >= 25 ? 'bg-[var(--success)]' : 'bg-[var(--primary)]')}" style="width:${mrtBarPct}%"></div>
                   <div class="absolute top-0 bottom-0 w-0.5 bg-[var(--muted-foreground)] opacity-45" style="left:73.5%" title="原25分線"></div>
                   <div class="absolute top-0 bottom-0 w-0.5 bg-[var(--foreground)] opacity-70" style="left:88.2%" title="新30分紅線"></div>
                 </div>
               </div>
 
               <!-- Verdict note -->
-              <div class="md:col-span-3 md:text-right ${c.status === 'pass' ? 'text-[var(--muted-foreground)]' : 'text-[var(--error)] font-medium'}">
+              <div class="md:col-span-3 md:text-right ${c.status === 'pass' ? (c.isWanda ? 'text-[var(--success)] font-medium' : 'text-[var(--muted-foreground)]') : (c.isWanda ? 'text-[var(--warning)] font-medium' : 'text-[var(--error)] font-medium')}">
                 ${c.status === 'pass' ? c.note : c.reason}
               </div>
             </div>
@@ -4721,7 +5824,7 @@
     // RENDER TAB 3: TRANSACTIONS TABLE
     // =========================================================================
     let currentTxFilter = '全部';
-    const TX_GROUPS = ['全部', '景安贊', '捷運一品', '蒲陽南山', '寶和妍稙', '寶和妍稙(周邊)', '揚昇河畔', '星光環', '中和路周邊', '台北晶麒', '寶亞南山公舘', '新板時尚', '永康芬揚', '江翠 Park', '逍遙遊', '漢皇盛世', '力欣百漾', '閱禾琚'];
+    const TX_GROUPS = ['全部', '旭泰城光', '綠HOUSE', '冠輝文蔚', '仁愛國寶', '皇樓', '恆好', '仁暉雅筑(周邊)', '森之郡-翡翠', '景安贊', '捷運一品', '蒲陽南山', '寶和妍稙', '寶和妍稙(周邊)', '揚昇河畔', '星光環', '中和路周邊', '台北晶麒', '寶亞南山公舘', '新板時尚', '永康芬揚', '江翠 Park', '逍遙遊', '漢皇盛世', '力欣百漾', '閱禾琚'];
 
     function renderTx() {
       document.getElementById('txFilters').innerHTML = TX_GROUPS.map((g) => {
@@ -4755,7 +5858,8 @@
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
-      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+      const panel = document.getElementById(`panel-${tab}`);
+      if (panel) panel.classList.remove('hidden');
 
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         const active = btn.dataset.tab === tab;
@@ -4770,6 +5874,9 @@
     });
     document.querySelectorAll('.pick-filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => setPickFilter(btn.dataset.filter));
+    });
+    document.querySelectorAll('.wanda-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setWandaFilter(btn.dataset.wfilter));
     });
     document.querySelectorAll('.cfilter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -4790,33 +5897,40 @@
       {
         tab: 'picks',
         cardId: null,
-        title: '1/5 格局加權＋30分寬容總覽（2026-12-19 清榜版）',
-        text: '歡迎收聽二零二六年十二月十九日最新清榜版看屋報表！這次已全面清除下架物件，保留十六間在售精選，並把捷運到小巨蛋放寬一兩站到三十分鐘內、好格局權重拉高到四十分。中和景安贊與南勢角捷運一品憑著邊間明廳與獨立廚房穩居前兩名；西門周邊兩千萬內二十五年內合規成屋仍只有台北晶麒，要明廳正兩房門檻已超過兩千一百七十五萬。'
+        title: '1/6 格局加權＋萬大線開通預想總覽（2026-12-25 V2.4）',
+        text: '歡迎收聽二零二六年十二月二十五日 V2.4 最新版看屋報表！目前總計收錄二十三間在售精選，包含現況捷運十六間，以及全新加入的萬大線第一期通車解鎖七大建案！萬大線預計二零二七年底完工，只要在中正紀念堂站內轉一次綠線就能直奔台北小巨蛋，一口氣把中和中山路、永和仁愛公園跟萬華加蚋都拉進三十分鐘生活圈。'
       },
       {
         tab: 'picks',
         cardId: 'card-jinganzan',
-        title: '2/5 新科冠軍：景安贊（92分・格局38/40）',
-        text: '第一名是中和區景安贊，總分九十二分！邊間三面採光，客廳、兩間臥室、衛浴跟獨立廚房通通都有對外開窗，幾乎零走道浪費。走八分鐘到景安雙捷運站，二十四分鐘到小巨蛋，開價已大降百分之七來到一千八百三十萬貼近實登，看屋記得現場實測四樓高架車聲。'
+        title: '2/6 現況總榜冠軍：景安贊（92分・格局38/40）',
+        text: '現況第一名是中和區景安贊，總分九十二分！邊間三面採光，客廳、兩間臥室、衛浴跟獨立廚房通通都有對外開窗，幾乎零走道浪費。走八分鐘到景安雙捷運站，二十四分鐘到小巨蛋，開價已大降百分之七來到一千八百三十萬貼近實登，看屋記得現場實測四樓高架車聲。'
       },
       {
         tab: 'picks',
         cardId: 'card-jieyunyipin',
-        title: '3/5 放寬+1站最大黑馬：捷運一品（89分）',
-        text: '第二名是放寬一站後直接解鎖的南勢角站捷運一品，九樓高樓制震宅、一層僅四戶，邊間雙面採光明廳加獨立封閉廚房直通陽台。走八分鐘搭車二十七分鐘到小巨蛋，而且今年同坪數實登只要一千六百萬，議價空間非常漂亮！'
+        title: '3/6 放寬+1站最大黑馬：捷運一品（89分）',
+        text: '第二名是放寬一站後直接解鎖的南勢角站捷運一品，九樓高樓制震宅、一層僅四戶，邊間雙面採光明廳加獨立封閉廚房直通陽台。走八分鐘搭車二十七分鐘到小巨蛋，而且同坪數實登只要一千六百萬，議價空間非常漂亮！'
       },
       {
         tab: 'picks',
         cardId: 'card-baohe',
-        title: '4/5 新屋亮點：蒲陽南山 ＆ 寶和妍稙',
+        title: '4/6 新屋亮點：蒲陽南山 ＆ 寶和妍稙',
         text: '第三與第四名分別是屋齡一年多的蒲陽南山，以及三重全新交屋零點二年的寶和妍稙。寶和妍稙一層只有三戶、邊間三面採光且衛浴開窗無外推，走九分鐘到台北橋站二十一分鐘直達小巨蛋，是全新小宅的高分亮點。'
       },
       {
         tab: 'picks',
         filter: 'gem',
         cardId: 'card-jiangcuipark',
-        title: '5/5 別錯過「格局 37 分天花板遺珠」',
-        text: '最後別忘了切到「格局天花板遺珠」看目前仍在售的兩間神級物件：前後雙陽台加坡平車位的板橋江翠 Park，以及三重一層三戶三面全明的逍遙遊，格局分數都高達三十七分，唯一遺憾是 Google Maps 實測步行十二到十三分鐘，如果願意騎 YouBike 接駁非常值得一起看！'
+        title: '5/6 別錯過「格局 37 分天花板遺珠」',
+        text: '也別忘了切到「格局天花板遺珠」看目前仍在售的兩間神級物件：前後雙陽台加坡平車位的板橋江翠 Park，以及三重一層三戶三面全明的逍遙遊，格局分數都高達三十七分，唯一遺憾是 Google Maps 實測步行十二到十三分鐘，如果願意騎 YouBike 接駁非常值得一起看！'
+      },
+      {
+        tab: 'wanda',
+        wfilter: 'all',
+        cardId: 'wcard-xutai',
+        title: '6/6 萬大線通車解鎖 7 大建案（省時最多 21 分！）',
+        text: '最後切到全新「萬大線開通預想」專區！通車後 LG06 中和站搭車到小巨蛋從現在四十九分鐘直接壓縮到二十八分鐘，一口氣狂省二十一分鐘！四間雙關過關首選包含開價一千五百八十八萬等於實登的旭泰城光、一千六百萬雙陽台開窗衛浴的綠HOUSE、北市萬華門牌的冠輝文蔚，以及永和仁愛公園特區的仁愛國寶；想找超大室內空間，也必看走十一分鐘、主建高達二十一坪九的皇樓！'
       }
     ];
 
@@ -4900,6 +6014,7 @@
       const step = TOUR_STEPS[index];
       switchTab(step.tab);
       if (step.tab === 'picks') setPickFilter(step.filter || 'pass');
+      if (step.tab === 'wanda') setWandaFilter(step.wfilter || 'all');
       clearHighlights();
       if (step.cardId) {
         const card = document.getElementById(step.cardId);
@@ -4918,7 +6033,7 @@
       if (!p) return;
       stopSpeech();
       clearHighlights();
-      const card = document.getElementById(`card-${id}`);
+      const card = (activeTab === 'wanda' && document.getElementById(`wcard-${id}`)) || document.getElementById(`card-${id}`) || document.getElementById(`wcard-${id}`);
       if (card) card.classList.add('speaking-highlight');
       document.getElementById('tourBtnLabel').textContent = '播報中...';
       speakOne(`🔊 ${p.name}（${p.district}）重點語音`, p.voice, () => {
@@ -5019,11 +6134,14 @@
       }
       renderCustomDashboard();
       renderPicks();
+      renderWanda();
     }
 
     function applyComparePreset(mode) {
       if (mode === 'clear') {
         compareIds = [];
+      } else if (mode === 'wandaVsTop') {
+        compareIds = ['xutai', 'huanglou', 'guanhui', 'jinganzan'];
       } else if (mode === 'customVsTop') {
         if (CUSTOM_PICKS.length > 0) {
           compareIds = [...CUSTOM_PICKS.slice(0, 3).map((c) => c.id), 'jinganzan'].slice(0, 4);
@@ -5035,6 +6153,7 @@
       }
       renderCustomDashboard();
       renderPicks();
+      renderWanda();
     }
 
     function parseNum(str) {
@@ -5141,17 +6260,29 @@
       if (picker) {
         const chipHtml = (item) => {
           const active = isCompared(item.id);
-          const tag = item._isCustom ? `⭐ ${item.code || '自選'}` : (item.rank ? `#${item.rank}` : (item.tier === 'gem' ? '🌟' : '⚠️'));
+          const tag = item._isCustom
+            ? `⭐ ${item.code || '自選'}`
+            : item.isWanda
+              ? (item.wandaRank ? `🌿 萬大#${item.wandaRank}` : '🌿 萬大遺珠')
+              : (item.rank ? `#${item.rank}` : (item.tier === 'gem' ? '🌟' : '⚠️'));
+          const activeCls = item.isWanda
+            ? 'bg-[var(--success)] text-white font-semibold'
+            : 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold';
+          const idleCls = item.isWanda
+            ? 'bg-[var(--card)] border border-[var(--success)]/45 text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+            : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
           return `
             <button
               type="button"
               onclick="toggleCompare('${item.id}')"
-              class="px-2.5 py-1 rounded-lg text-xs transition cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}"
+              class="px-2.5 py-1 rounded-lg text-xs transition cursor-pointer ${active ? activeCls : idleCls}"
             >
               ${active ? '✓ ' : ''}${tag} ${item.name}
             </button>
           `;
         };
+        const wandaItems = allItems.filter((x) => !x._isCustom && x.isWanda);
+        const regularItems = allItems.filter((x) => !x._isCustom && !x.isWanda);
         picker.innerHTML = `
           ${CUSTOM_PICKS.length > 0 ? `
             <div class="space-y-1.5">
@@ -5161,10 +6292,14 @@
           ` : ''}
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-[var(--foreground)]">🏆 總榜標竿（16 案，點選加入／取消並排 PK）</span>
+              <span class="font-semibold text-[var(--foreground)]">🏆 現況總榜標竿（${regularItems.length} 案，點選加入／取消並排 PK）</span>
               <span class="font-mono text-[var(--muted-foreground)]">已選 ${compareIds.length} / 4 間</span>
             </div>
-            <div class="flex flex-wrap gap-1.5">${allItems.filter((x) => !x._isCustom).map(chipHtml).join('')}</div>
+            <div class="flex flex-wrap gap-1.5">${regularItems.map(chipHtml).join('')}</div>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            <div class="text-xs font-semibold text-[var(--success)]">🌿 萬大線通車解鎖（${wandaItems.length} 案・2027 底完工 → LG01 轉綠線）</div>
+            <div class="flex flex-wrap gap-1.5">${wandaItems.map(chipHtml).join('')}</div>
           </div>
         `;
       }
@@ -5194,14 +6329,14 @@
             <tr class="border-b-2 border-[var(--border)]">
               <th class="py-2.5 pr-3 w-28 font-semibold text-[var(--muted-foreground)] align-top">比較維度</th>
               ${selected.map((p) => `
-                <th class="py-2.5 px-3 align-top border-l border-[var(--card-border)] ${p._isCustom ? 'bg-[var(--warning)]/10' : ''}">
+                <th class="py-2.5 px-3 align-top border-l border-[var(--card-border)] ${p._isCustom ? 'bg-[var(--warning)]/10' : (p.isWanda ? 'bg-[var(--success)]/10' : '')}">
                   <div class="flex items-start justify-between gap-1.5">
                     <div>
-                      <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-mono font-bold ${p._isCustom ? 'bg-[var(--warning)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
-                        ${p._isCustom ? '⭐ ' + (p.code || '自選') : (p.rank ? '#' + p.rank : (p.tier === 'gem' ? '🌟 遺珠' : '⚠️ 備選'))}
+                      <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-mono font-bold ${p._isCustom ? 'bg-[var(--warning)] text-white' : (p.isWanda ? 'bg-[var(--success)] text-white' : 'bg-[var(--primary)] text-[var(--primary-foreground)]')}">
+                        ${p._isCustom ? '⭐ ' + (p.code || '自選') : (p.isWanda ? (p.wandaRank ? '🌿 萬大#' + p.wandaRank : '🌿 萬大遺珠') : (p.rank ? '#' + p.rank : (p.tier === 'gem' ? '🌟 遺珠' : '⚠️ 備選')))}
                       </span>
                       <div class="text-sm font-bold text-[var(--foreground)] mt-1">${p.name}</div>
-                      <div class="font-normal text-[var(--muted-foreground)]">${p.district || ''}</div>
+                      <div class="font-normal text-[var(--muted-foreground)]">${p.district || ''}${p.isWanda ? ' · 萬大一期' : ''}</div>
                     </div>
                     <button type="button" onclick="toggleCompare('${p.id}')" class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer" title="移出 PK">✕</button>
                   </div>
@@ -5296,7 +6431,8 @@
                 return `
                   <td class="py-2.5 px-3 border-l border-[var(--card-border)]">
                     <div class="font-mono ${winCls(tot === minCommute)}">${tot !== null ? '合計 ' + tot + ' 分' : '—'} ${tot === minCommute && selected.length > 1 ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] text-[10px]">最快</span>' : ''}</div>
-                    <div class="text-[var(--muted-foreground)] mt-0.5">捷運 ${p.mrtMin ?? '—'} 分（${p.transfer || ''}）</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">${p.isWanda ? '🌿 通車後 ' : ''}捷運 ${p.mrtMin ?? '—'} 分（${p.transfer || ''}）</div>
+                    ${p.wandaBefore ? `<div class="text-[11px] text-[var(--warning)] mt-0.5">現況：${p.wandaBefore}</div>` : ''}
                   </td>
                 `;
               }).join('')}
@@ -5324,13 +6460,28 @@
       `;
     }
 
+    function applyHashRoute() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      const validTabs = ['picks', 'wanda', 'custom', 'mezzanine', 'commute', 'market', 'system'];
+      if (validTabs.includes(h)) {
+        switchTab(h);
+      } else if (h.startsWith('wanda-')) {
+        const st = h.replace('wanda-', '').toUpperCase();
+        switchTab('wanda');
+        if (['LG04', 'LG05', 'LG06'].includes(st)) setWandaFilter(st);
+      }
+    }
+
     // Initial render
     switchTab('picks');
     renderPicks();
+    renderWanda();
     renderCustomDashboard();
     renderMezzanineBoard();
     renderCommuteList();
     renderTx();
+    applyHashRoute();
+    window.addEventListener('hashchange', applyHashRoute);
   </script>
 </body>
 </html>

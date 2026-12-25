@@ -351,6 +351,27 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="arenaCommuteGrid"></div>
     </section>
 
+    <!-- Verified Eligible 2BR Properties Unlocked by Wanda Line -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base font-extrabold text-[var(--foreground)]">🏠 萬大線開通解鎖：符合需求兩房建案實測（7 案）</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background:rgba(104,193,48,0.16);color:#4D9B20;">2026-12-25 實測</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            依「實登 1,700–1,800 萬（開價 ≤ 2,050 萬）・25 年內電梯管理兩房・Google Maps 步行實測・未來小巨蛋 ≤ 30 分」篩選，點下方卡片可於主報表檢視傳統家配 SVG 格局圖與 4 案 PK
+          </p>
+        </div>
+        <a href="../#wanda"
+           class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white transition-opacity hover:opacity-90"
+           style="background:#47991c;">
+          開啟主報表「🌿 萬大線開通預想」專區 →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="wandaPicksGrid"></div>
+    </section>
+
     <!-- High-Res Poster Preview Section (Click to Zoom / Download) -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -779,6 +800,26 @@
             <div class="text-[var(--muted-foreground)] font-semibold mb-1">站點特色與區域亮點</div>
             <p class="text-xs text-[var(--foreground)] leading-relaxed">${st.highlight}</p>
           </div>
+          ${(() => {
+            const matched = WANDA_PICKS.filter(p => p.station === st.code);
+            if (!matched.length) return '';
+            return `
+              <div class="rounded-xl p-3 border space-y-2" style="background:rgba(104,193,48,0.08);border-color:rgba(104,193,48,0.35);">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold" style="color:#4D9B20;">🏠 本站符合需求在售兩房（${matched.length} 案）</span>
+                  <a href="../#wanda" class="text-xs font-bold underline" style="color:#008659;">看家配圖 →</a>
+                </div>
+                <div class="space-y-1.5">
+                  ${matched.map(p => `
+                    <div class="flex items-center justify-between gap-2 text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-2.5 py-1.5">
+                      <span class="font-bold text-[var(--foreground)] truncate">${p.tag} ${p.name}</span>
+                      <span class="font-mono shrink-0" style="color:#008659;">${p.price}・走${p.walk}分</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          })()}
         </div>
 
         <div class="flex items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
@@ -795,14 +836,98 @@
       `;
     }
 
+    const WANDA_PICKS = [
+      {
+        station: "LG06", stationName: "中和站", tag: "✅ 雙關", name: "旭泰城光 10F",
+        district: "中和區・中山路二段", price: "1,588 萬", spec: "9.2年・20.29坪(主11.89)・挑高3.6m邊間",
+        walk: 6, mrt: 28, before: "49分→28分", score: 81, fp: 29,
+        note: "距LG06僅350m、開價直接貼平114/05同坪實登1,588萬！",
+        url: "https://www.great-home.com.tw/detail/?sn=hWS73955"
+      },
+      {
+        station: "LG06", stationName: "中和站", tag: "✅ 雙關", name: "綠HOUSE（摩立捷）8F",
+        district: "中和區・中山路二段", price: "1,600 萬", spec: "7.2年・20.57坪(主10.76)・前後陽台＋衛浴開窗",
+        walk: 10, mrt: 28, before: "49分→28分", score: 78, fp: 30,
+        note: "已降3%、7.2年新屋且衛浴開窗＋雙陽台，總價親民。",
+        url: "https://buy.cthouse.com.tw/house/2086359.html"
+      },
+      {
+        station: "LG04", stationName: "加蚋站", tag: "✅ 雙關(預售)", name: "冠輝文蔚 A4 3F",
+        district: "北市萬華・德昌街", price: "1,977 萬", spec: "預售(2030Q1)・21.95坪(主12.70)・邊間衛浴開窗",
+        walk: 9, mrt: 23, before: "39分→23分", score: 75, fp: 29,
+        note: "台北市門牌免跨橋！LG04步行9分，近6月均價85.7萬/坪。",
+        url: "https://buy.cthouse.com.tw/house/2135975.html"
+      },
+      {
+        station: "LG05", stationName: "永和永平國小", tag: "✅ 雙關", name: "仁愛國寶 7F",
+        district: "永和區・仁愛路", price: "1,980 萬", spec: "22.5年・17.97坪(主12.84)・235戶24H低公設21%",
+        walk: 8, mrt: 26, before: "36-45分→26分", score: 74, fp: 26,
+        note: "仁愛公園特區唯一兩千萬內兩房！已降17%，可對照實登1,688萬議價。",
+        url: "https://www.sinyi.com.tw/buy/house/6864UV"
+      },
+      {
+        station: "LG06", stationName: "中和站", tag: "🌟 格局遺珠", name: "皇樓 4F",
+        district: "中和區・廣福路", price: "1,980 萬", spec: "25.2年・31.01坪(主21.90!)・明廳＋主衛開窗＋獨立廚",
+        walk: 11, mrt: 28, before: "49分→28分", score: 84, fp: 36,
+        note: "格局36/40全區最大室內24.57坪、開63.85萬低於實登！僅步行11分差1分。",
+        url: "https://www.sinyi.com.tw/buy/house/7530LX"
+      },
+      {
+        station: "LG06", stationName: "中和站", tag: "🌟 新屋遺珠", name: "恆好 3F",
+        district: "中和區・中山路二段", price: "屋約1,980萬", spec: "1.8年・33.86坪含車(主12.56)・一層2戶邊間明廳",
+        walk: 11, mrt: 28, before: "49分→28分", score: 75, fp: 30,
+        note: "含倉儲車位2,180萬(實登均價69.6萬/坪)，一層2戶前後雙陽台。",
+        url: "https://www.great-home.com.tw/detail/?sn=hOS217501"
+      },
+      {
+        station: "LG04", stationName: "加蚋站", tag: "🌟 北市遺珠", name: "仁暉雅筑 3F",
+        district: "北市萬華・寶興街", price: "1,888 萬", spec: "6.8年・22.34坪(主12.21)・一層3戶邊間明廳",
+        walk: 14, mrt: 23, before: "39分→23分", score: 74, fp: 31,
+        note: "南萬華唯一6.8年成屋明廳邊間兩房（實測走LG04 14分、磁扣進出）。",
+        url: "https://www.great-home.com.tw/detail/?sn=hYS205986"
+      }
+    ];
+
+    function renderWandaPicks() {
+      const el = document.getElementById("wandaPicksGrid");
+      if (!el) return;
+      el.innerHTML = WANDA_PICKS.map(p => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 flex flex-col justify-between gap-2.5">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <button onclick="selectStation('${p.station}', true)" class="px-2 py-0.5 rounded-md text-xs font-extrabold text-white shrink-0 cursor-pointer" style="background:#4FA421;" title="於上方路線圖定位 ${p.station}">${p.station}</button>
+                <span class="text-sm font-extrabold text-[var(--foreground)] truncate">${p.name}</span>
+              </div>
+              <span class="text-xs font-mono font-bold shrink-0" style="color:#008659;">${p.score}分</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-md font-bold" style="background:rgba(104,193,48,0.14);color:#4D9B20;">${p.tag}</span>
+              <span class="font-mono font-bold text-[var(--foreground)]">${p.price}</span>
+              <span class="text-[var(--muted-foreground)]">・格局 ${p.fp}/40</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">${p.district}｜${p.spec}</div>
+            <div class="text-xs font-mono px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+              🚶 走${p.stationName} <b>${p.walk}分</b> → 🏟️ 小巨蛋 <b>${p.mrt}分</b> <span style="color:#4D9B20;">(${p.before})</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.note}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+            <a href="../#wanda" class="font-bold hover:underline" style="color:#4D9B20;">📐 看格局圖＆PK →</a>
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold">原物件頁 ↗</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function renderArenaGrid() {
       const picks = [
         { code: "LG01", name: "中正紀念堂", time: "約 14 分", note: "綠線直達 7 站" },
-        { code: "LG02", name: "植物園", time: "約 19–20 分", note: "中正區・南海路" },
-        { code: "LG03", name: "廈安", time: "約 20–22 分", note: "中正/萬華交界" },
-        { code: "LG04", name: "加蚋", time: "約 22–24 分", note: "南萬華・免跨河" },
-        { code: "LG05", name: "永平國小", time: "約 25–27 分", note: "永和過河第1站" },
-        { code: "LG06", name: "中和站", time: "約 27–30 分", note: "萬大＋環狀雙捷" }
+        { code: "LG02", name: "植物園", time: "約 19–20 分", note: "中正區・2050萬內0件" },
+        { code: "LG03", name: "廈安", time: "約 20–22 分", note: "中正/萬華・2050萬內0件" },
+        { code: "LG04", name: "加蚋", time: "約 22–24 分", note: "🏠 2案入榜（冠輝/仁暉）" },
+        { code: "LG05", name: "永平國小", time: "約 25–27 分", note: "🏠 1案入榜（仁愛國寶）" },
+        { code: "LG06", name: "中和站", time: "約 27–30 分", note: "🏠 4案入榜（旭泰/綠H/皇樓/恆好）" }
       ];
       document.getElementById("arenaCommuteGrid").innerHTML = picks.map(p => `
         <button onclick="selectStation('${p.code}', true)"
@@ -849,6 +974,7 @@
 
       grid.innerHTML = filtered.map(st => {
         const isSel = st.code === selectedCode;
+        const pickCnt = WANDA_PICKS.filter(p => p.station === st.code).length;
         return `
           <button onclick="selectStation('${st.code}', true)"
                   class="text-left p-3.5 rounded-xl border transition-all bg-[var(--background)] cursor-pointer ${isSel ? 'ring-2 ring-[var(--primary)] border-[var(--primary)]' : 'border-[var(--border)] hover:border-[var(--primary)]'}">
@@ -865,6 +991,7 @@
               <span class="px-2 py-0.5 rounded-md text-xs font-semibold" style="background:${st.phase === 1 ? 'rgba(104,193,48,0.14);color:#4D9B20;' : 'rgba(245,158,11,0.14);color:#D97706;'}">${st.phase === 1 ? '2027底完工' : '2031完工'}</span>
               ${st.transfers.length ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">轉乘站</span>` : ""}
               ${st.inArena30 ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold" style="background:rgba(0,134,89,0.14);color:#008659;">小巨蛋30分內</span>` : ""}
+              ${pickCnt ? `<span class="px-2 py-0.5 rounded-md text-xs font-bold text-white" style="background:#47991c;">🏠 ${pickCnt}案入榜</span>` : ""}
             </div>
           </button>
         `;
@@ -915,6 +1042,7 @@
     renderSvgStations();
     renderInspector();
     renderArenaGrid();
+    renderWandaPicks();
     renderDistrictPills();
     renderStationCards();
   </script>
