@@ -116,7 +116,7 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
-            <span class="font-mono font-semibold text-[var(--primary)]">2026-12-25 V2.4（新增「🌿 萬大線通車解鎖」7 案實測）</span>
+            <span class="font-mono font-semibold text-[var(--primary)]">2026-12-28 V2.4.1（23 案全在售・#6 星光環新降 38 萬貼實登）</span>
             <span>·</span>
             <span>小巨蛋捷運 ≤ 30 分 (+1–2 站 ＋ 萬大線一期)</span>
             <span>·</span>
@@ -288,8 +288,8 @@
             <svg class="w-4 h-4 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
           </div>
           <div class="mt-1 flex items-baseline gap-1.5">
-            <span class="text-2xl font-bold font-mono tabular-nums text-[var(--primary)]">43</span>
-            <span class="text-xs text-[var(--muted-foreground)]">筆含萬大線實登</span>
+            <span class="text-2xl font-bold font-mono tabular-nums text-[var(--primary)]">45</span>
+            <span class="text-xs text-[var(--muted-foreground)]">筆含 12/21 官方實登</span>
           </div>
         </button>
       </div>
@@ -750,7 +750,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-[var(--foreground)]">民國 114–115 年實價登錄明細庫（43 筆・含萬大線沿線＋內政部 115/12/11 官方 CSV）</h2>
+            <h2 class="text-base font-bold text-[var(--foreground)]">民國 114–115 年實價登錄明細庫（45 筆・含萬大線沿線＋內政部 115/12/21 官方 CSV）</h2>
             <p class="text-xs text-[var(--muted-foreground)]">按社區篩選，快速對照現況 16 案＋萬大線 7 案在售物件與官方成交行情</p>
           </div>
           <div id="txFilters" class="flex flex-wrap gap-1.5"></div>
@@ -1163,16 +1163,16 @@
         id: 'starlight',
         tier: 'pass',
         rank: 6,
-        score: 85,
+        score: 86,
         fpScore: 30,
-        badge: '第 6 名 · 綠線直達通勤王者',
+        badge: '🔥 12/28 新降38萬 · 貼齊1800萬實登',
         badgeTone: 'success',
         name: '星光環',
         district: '台北市大同區',
         address: '台北市大同區南京西路 167 巷 28 號',
-        ask: 1838,
-        askFull: 1988,
-        askNote: '總價 1,988 萬含機位（拆算不含車約 1,838 萬）',
+        ask: 1800,
+        askFull: 1950,
+        askNote: '🔥 12/28 新降價 1.91%（原 1,988 → 1,950 萬含機位；扣 150 萬＝1,800 萬完全貼齊實登！）',
         realLow: 1768,
         realHigh: 1800,
         realLabel: '1,768–1,800 萬（不含車）',
@@ -1197,18 +1197,18 @@
           summary: '邊間・兩房＋廚房三空間全開窗！',
           orient: '落地窗朝西北（大門朝東）',
           chips: [
+            { icon: '🔥', text: '12/28 降38萬至1,950萬含車（=實登）', tone: 'success' },
             { icon: '⚡', text: '綠線直達小巨蛋僅 6 分鐘!', tone: 'success' },
             { icon: '☀️', text: '邊間・雙臥＋廚房皆開窗', tone: 'success' },
-            { icon: '↕️', text: '客廳/主臥保留 3.2m 挑高', tone: 'success' },
             { icon: '📦', text: '客廳/浴廁無窗・無陽台', tone: 'warning' }
           ]
         },
         source: '信義房屋',
         url: 'https://www.sinyi.com.tw/buy/house/1241QU',
-        voice: '第六名是台北市大同區星光環，總分八十五分。最大殺手鐧是走八分鐘到中山站、搭綠線直達小巨蛋只要六分鐘免轉車！這戶沒有做睡人夾層與內梯，而是平面正兩房，客廳、廚房與主臥保留三米二挑高，僅在浴廁與次臥正上方做高處儲藏間，而且兩房加廚房都有開窗。因主建物十點八九坪且無陽台與客廳開窗，在格局加權後排第六，但仍是最強北市通勤首選。',
+        voice: '第六名是台北市大同區星光環，最新在十二月二十八日降價三十八萬到一千九百五十萬含機械車位，扣車位後剛好等於社區今年八月一千八百萬的實價登錄，總分上升到八十六分！最大殺手鐧是走八分鐘到中山站、搭綠線直達小巨蛋只要六分鐘免轉車，而且是平面正兩房保留三米二挑高、兩房加廚房都有開窗，是目前最強的台北市直達通勤首選。',
         checklist: [
-          '點「🪜 4圖同看」對照下層平面、上層儲藏覆蓋區、3D立體與3.6m剖面',
-          '現場確認高處儲藏間深度、承重，以及浴廁上方防潮通風狀況',
+          '12/28 已降價 38 萬貼齊 115/08 實登 1,950 萬，議價時可再拿 115/04 無車位 1,768 萬（89.1 萬/坪）當低標錨點',
+          '點「🪜 4圖同看」對照下層平面、上層儲藏覆蓋區、3D立體與3.6m剖面，現場確認高處儲藏間深度與防潮通風',
           '確認機械車位高度／寬度限制，以及無陽台之洗烘衣機擺放動線'
         ],
         txs: [
@@ -1265,6 +1265,7 @@
           '次臥大窗處註記陽台外移（仍保留後工作陽台）'
         ],
         txs: [
+          '🔥 115/10（12/21官方CSV）· 中和路390號 11F (20年2房 25.4坪無車) · 1,876萬（73.9萬/坪，本案開70.85萬低於此單價!）',
           '115/08 · 永安周邊美麗永安 16F (19.4年2房 30.11坪) · 2,560萬（85.0萬/坪）',
           '115/05 · 中和路237之1號 4F (2房含車180萬) · 1,650萬（扣車 72.1萬/坪）'
         ]
@@ -2221,6 +2222,8 @@
     ];
 
     const TRANSACTIONS = [
+      { ym: '115/11(12/21CSV)', area: '中和區', community: '捷運一品', total: '1,875 萬 (不含車 1,625)', unit: '78.0 萬/坪', spec: '景新街476號周邊 · 30.7坪含車(8年2房)', floor: '9F', note: '🆕 內政部115/12/21官方CSV！南勢角景新街新屋實登對照' },
+      { ym: '115/10(12/21CSV)', area: '中和區', community: '中和路周邊', total: '1,876 萬', unit: '73.9 萬/坪', spec: '中和路390號 · 25.4坪無車(20年2房)', floor: '11F', note: '🔥 內政部115/12/21官方CSV！#7中和路11F開70.85萬低於此實登!' },
       { ym: '115/10', area: '萬華區', community: '仁暉雅筑(周邊)', total: '約 1,602 萬基準', unit: '71.7 萬/坪', spec: '寶興街1km大樓近6月均價', floor: '—', note: '🌿 萬大LG04基準！在售仁暉雅筑開84.5萬可談' },
       { ym: '115/10', area: '中和區', community: '森之郡-翡翠', total: '1,380 萬 (不含車 1,230)', unit: '50.7 萬/坪', spec: '圓通路299巷42號 · 27.83坪含機位', floor: '4F', note: '🌿 LG07周邊對照；10F含車開1,650萬' },
       { ym: '115/08', area: '萬華區', community: '冠輝文蔚', total: '約 1,881 萬基準', unit: '85.7 萬/坪', spec: '德昌街165號 · 預售2房(21.95坪)', floor: '2–5F', note: '🌿 萬大LG04預售近6月均價；A4開1,977萬' },
