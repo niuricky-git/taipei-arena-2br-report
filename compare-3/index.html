@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雙北兩房 3 案深度比較｜台北晶麒 15F A3 × 捷運一品 9F × 中和路 11F</title>
+  <meta name="description" content="台北晶麒 15F A3（含坡平車位競價分析）與 #2 捷運一品 9F、#7 中和路 11F 全維度比較：格局圖、車位單賣與單租、歷史漲幅、10 年屋齡折舊曲線、租金投報與去化抗性。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="雙北兩房 3 案深度比較｜台北晶麒 15F A3 × 捷運一品 9F × 中和路 11F" />
+  <meta property="og:description" content="含傳統格局圖、晶麒 15F A3 出價紅綠燈＆房貸試算器、坡平車位單賣與單租實務、歷史漲幅與未來 10 年屋齡折舊曲線。" />
+  <meta property="og:url" content="https://niuricky-git.github.io/taipei-arena-2br-report/compare-3/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34'%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ta-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@tailwindcss/browser@4';document.head.appendChild(s);"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    html.dark {
+      color-scheme: dark;
+      --background: #0b1120;
+      --card: #111827;
+      --card-border: #1e293b;
+      --border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    }
+    .card-lift { transition: transform 0.2s ease, border-color 0.2s ease; }
+    .card-lift:hover { transform: translateY(-2px); }
+    .fp-halo {
+      paint-order: stroke fill;
+      stroke: var(--card);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    @keyframes sunPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.06); }
+    }
+    .sun-ray { animation: sunPulse 2.8s ease-in-out infinite; transform-origin: center; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chevron-icon { transform: rotate(90deg); }
+    .chevron-icon { transition: transform 0.2s ease; }
+    input[type="range"] { accent-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5 min-w-0">
+
+    <!-- Top Action Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <a href="../" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition font-semibold">
+        ← 返回小巨蛋兩房總報表
+      </a>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="btnCopyUrl" onclick="copyShareUrl()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition cursor-pointer">
+          <span>📋 複製網址貼 LINE</span>
+        </button>
+        <button type="button" id="btnTheme" onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition font-semibold cursor-pointer">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">深色</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Header & Quick Decision Verdict -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--primary)] font-mono font-bold">2026-12-29 專題比較頁</span>
+          <span>自住舒適 × 資產保值 × 車位去化 × 屋齡折舊 × 租金投報</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--foreground)]">
+          雙北兩房 3 案深度對決：台北晶麒 15F A3 × 捷運一品 9F × 中和路 11F
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          針對最新降價釋出並傳出有人出價 <strong class="text-[var(--foreground)]">2,040 萬含坡平車位</strong> 的「台北晶麒 15 樓 A3（康定路 103 號 15 樓之 2）」，直接拉齊總榜 #2《捷運一品》與 #7《中和路 11F》進行全維度實證拆解。
+        </p>
+      </div>
+
+      <!-- 3-Archetype Verdict Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--primary)]/50 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[var(--primary)]">🏙️ 資產保值・屋齡・投報冠軍</span>
+            <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] font-mono font-bold text-[var(--primary)]">台北晶麒 15F A3</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            北市門牌＋10.8 年最年輕＋變現與收租最強（4.2–4.55 萬/月）。<strong class="text-[var(--foreground)]">守在 2,060–2,100 萬內且車位在 B1–B4 才跟價</strong>；須接受暗廳與單層 15 戶。
+          </p>
+        </div>
+
+        <div class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--success)]/50 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[var(--success)]">🏡 居住體感・格局・省錢冠軍</span>
+            <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] font-mono font-bold text-[var(--success)]">#2 捷運一品 9F</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            邊間明廳＋<strong class="text-[var(--foreground)]">唯一獨立封閉開窗廚房</strong>＋一層 4 戶制震宅；談到 1,650–1,720 萬少背 ~350 萬房貸，住起來最沒妥協感。
+          </p>
+        </div>
+
+        <div class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--warning)]/50 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[var(--warning)]">📐 室內實坪・四號公園冠軍</span>
+            <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] font-mono font-bold text-[var(--warning)]">#7 中和路 11F</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            主建 <strong class="text-[var(--foreground)]">16.96 坪（比晶麒多 3.65 坪實坪）</strong>＋一層 3 戶大明廳；惟屋齡已 19.4 年，10 年後直撞 30 年老屋折舊斷層線。
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Jump Strip -->
+      <nav class="no-scrollbar flex items-center gap-2 overflow-x-auto whitespace-nowrap pt-1 text-xs" aria-label="章節快速導覽">
+        <a href="#sec-calc" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--primary)] font-semibold hover:opacity-85">🚦 晶麒 15F 競價試算</a>
+        <a href="#sec-cards" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85">📐 3 案卡片＆格局圖</a>
+        <a href="#sec-matrix" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85">📊 12 維度橫向總表</a>
+        <a href="#sec-parking" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85">🚗 車位單賣＆單租帳本</a>
+        <a href="#sec-age" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85">📈 歷史漲幅＆10 年屋齡線</a>
+        <a href="#sec-rent" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] font-medium hover:opacity-85">🔑 租金投報・去化・抗性</a>
+      </nav>
+    </header>
+
+    <!-- MODULE 1: INTERACTIVE BIDDING & MORTGAGE CALCULATOR FOR 台北晶麒 15F A3 -->
+    <section id="sec-calc" class="bg-[var(--card)] border border-[var(--primary)]/45 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">🚦 台北晶麒 15F A3 互動競價紅綠燈 ＆ 月付試算器</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            屋主 12/28 剛從 2,500 萬降到 2,300 萬，傳已有買方出 2,040 萬。滑動調整你的出價與車位條件，立即核對安全邊際與實質月付！
+          </p>
+        </div>
+        <span id="calcLightBadge" class="self-start md:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--success)]/15 text-[var(--success)]">
+          🟢 具折讓安全邊際
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Controls -->
+        <div class="lg:col-span-5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-4 space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-baseline justify-between text-xs">
+              <label for="bidSlider" class="font-semibold text-[var(--foreground)]">你的預計總出價（含坡平車位 #244）</label>
+              <span id="bidDisplay" class="text-xl font-extrabold font-mono tabular-nums text-[var(--primary)]">2,060 萬</span>
+            </div>
+            <input id="bidSlider" type="range" min="2000" max="2220" step="10" value="2060" class="w-full cursor-pointer" oninput="updateBidCalc()" />
+            <div class="flex justify-between text-[11px] font-mono text-[var(--muted-foreground)]">
+              <span>2,000萬</span>
+              <span>競價2,040</span>
+              <span>建議上限2,100</span>
+              <span>16F實登2,128</span>
+              <span>2,220萬</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--foreground)]">車位 #244 所在樓層（影響車位價值）</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnParkHigh" onclick="setParkTier('high')" class="px-3 py-2 rounded-xl border font-semibold cursor-pointer transition">
+                B1–B3 搶手坡平<div class="text-[11px] font-normal opacity-80">實登估 280 萬</div>
+              </button>
+              <button type="button" id="btnParkDeep" onclick="setParkTier('deep')" class="px-3 py-2 rounded-xl border font-semibold cursor-pointer transition">
+                B4–B6 深層坡平<div class="text-[11px] font-normal opacity-80">實登估 250 萬</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 text-xs">
+            <div class="font-semibold text-[var(--foreground)]">交屋後車位使用方式</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnUseSelf" onclick="setParkUse('self')" class="px-3 py-2 rounded-xl border font-semibold cursor-pointer transition">
+                🚗 自用停車<div class="text-[11px] font-normal opacity-80">無車位租金補貼</div>
+              </button>
+              <button type="button" id="btnUseRent" onclick="setParkUse('rent')" class="px-3 py-2 rounded-xl border font-semibold cursor-pointer transition">
+                💵 社區單租鄰居<div class="text-[11px] font-normal opacity-80">淨收 +4,500 元/月</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Calculated Output -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3">
+              <div class="text-[11px] text-[var(--muted-foreground)]">拆算純屋總價</div>
+              <div id="outHouseTotal" class="text-lg font-extrabold font-mono tabular-nums text-[var(--foreground)] mt-0.5">1,780 萬</div>
+              <div id="outParkVal" class="text-[11px] text-[var(--muted-foreground)]">扣車位 280 萬</div>
+            </div>
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3">
+              <div class="text-[11px] text-[var(--muted-foreground)]">拆算屋單價 (23.94坪)</div>
+              <div id="outUnitPrice" class="text-lg font-extrabold font-mono tabular-nums text-[var(--primary)] mt-0.5">74.35 萬</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">115年2房均 78萬</div>
+            </div>
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3">
+              <div class="text-[11px] text-[var(--muted-foreground)]">比正樓上 16F 實登</div>
+              <div id="outVs16F" class="text-lg font-extrabold font-mono tabular-nums text-[var(--success)] mt-0.5">-68 萬</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">16F實登 2,128萬</div>
+            </div>
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3">
+              <div class="text-[11px] text-[var(--muted-foreground)]">30年8成實質月付</div>
+              <div id="outMonthly" class="text-lg font-extrabold font-mono tabular-nums text-[var(--foreground)] mt-0.5">6.26 萬</div>
+              <div id="outMonthlySub" class="text-[11px] text-[var(--muted-foreground)]">利率2.2%・自用計</div>
+            </div>
+          </div>
+
+          <div id="calcAdviceBox" class="rounded-xl p-3.5 border text-xs leading-relaxed"></div>
+
+          <!-- 3-Way Monthly Cashflow Comparison Bar -->
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-[var(--foreground)]">💳 30 年房貸實質月付橫向比較（皆以 8 成貸、利率 2.2% 試算）</span>
+              <span class="text-[11px] text-[var(--muted-foreground)]">含兩房議價預估價</span>
+            </div>
+            <div id="monthlyBars" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: 3 PROPERTY CARDS WITH TRADITIONAL FURNISHED SVG FLOORPLANS -->
+    <section id="sec-cards" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">📐 三案核心規格 ＆ 傳統家配格局圖（點擊圖面可放大）</h2>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-1.5 bg-[var(--foreground)] inline-block"></span>實牆</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-2 bg-[var(--warning)] opacity-75 inline-block rounded-xs"></span>開窗與採光</span>
+          <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-[var(--primary)] opacity-25 border border-dashed border-[var(--primary)] inline-block"></span>陽台</span>
+        </div>
+      </div>
+      <div id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- MODULE 3: FULL 12-DIMENSION MATRIX -->
+    <section id="sec-matrix" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">📊 12 大關鍵維度橫向對決總表</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">手機可左右滑動完整對照；綠色標示該維度勝出者，橘／紅色標示須優先審視之風險。</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs min-w-[740px]">
+          <thead>
+            <tr class="border-b-2 border-[var(--border)]">
+              <th class="py-2.5 pr-3 w-32 font-semibold text-[var(--muted-foreground)]">評估維度</th>
+              <th class="py-2.5 px-3 border-l border-[var(--card-border)] bg-[var(--primary)]/8">
+                <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--primary)] text-white text-[11px] font-mono font-bold">附圖競價案</span>
+                <div class="text-sm font-bold text-[var(--foreground)] mt-1">台北晶麒 15F A3</div>
+                <div class="font-normal text-[var(--muted-foreground)]">台北市萬華區・103號 15F-2</div>
+              </th>
+              <th class="py-2.5 px-3 border-l border-[var(--card-border)] bg-[var(--success)]/8">
+                <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--success)] text-white text-[11px] font-mono font-bold">總榜 #2・89分</span>
+                <div class="text-sm font-bold text-[var(--foreground)] mt-1">捷運一品 9F</div>
+                <div class="font-normal text-[var(--muted-foreground)]">新北市中和區・南勢角站</div>
+              </th>
+              <th class="py-2.5 px-3 border-l border-[var(--card-border)] bg-[var(--warning)]/8">
+                <span class="inline-block px-1.5 py-0.5 rounded bg-[var(--warning)] text-white text-[11px] font-mono font-bold">總榜 #7・84分</span>
+                <div class="text-sm font-bold text-[var(--foreground)] mt-1">中和路 11F 邊間</div>
+                <div class="font-normal text-[var(--muted-foreground)]">新北市中和區・永安市場站</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody" class="divide-y divide-[var(--card-border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODULE 4: PARKING DEEP DIVE -->
+    <section id="sec-parking" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">🚗 台北晶麒坡平車位 #244：好不好單賣？單租划算嗎？</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">買含車位物件最怕車位變套牢資產；以下直接拆解法規限制、社區供需缺口與 591 實測月租行情。</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-4 space-y-2">
+          <div class="font-bold text-[var(--foreground)]">📜 法規限制：只能賣給「同社區鄰居」</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            本戶車位（<strong class="text-[var(--foreground)]">10.19 坪</strong>）登記在「共同使用部分 18.07 坪」內，屬<strong class="text-[var(--foreground)]">法定停車位（約定專用）</strong>。依《公寓大廈管理條例》，<span class="text-[var(--warning)] font-semibold">不能單賣給社區外的人</span>，只能移轉給台北晶麒的其他區分所有權人。
+          </p>
+        </div>
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--success)]/45 p-4 space-y-2">
+          <div class="font-bold text-[var(--success)]">🔥 社區內部供需：極稀缺、非常好賣！</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            全社區高達 <strong class="text-[var(--foreground)]">687 戶</strong>，但總車位僅 <strong class="text-[var(--foreground)]">410 個（車位比僅 59.7%，超過 270 戶沒車位！）</strong>，且 B7 還是限高 155cm 的機械位。因此 <strong class="text-[var(--success)]">B1–B6 坡道平面大車位</strong> 在社區內屬於硬通貨，114–115 年實登普遍落在 <strong class="text-[var(--foreground)]">250–280 萬</strong>（最高 300–310 萬）。
+          </p>
+        </div>
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--primary)]/45 p-4 space-y-2">
+          <div class="font-bold text-[var(--primary)]">💵 不開車先單租：月收 5,000–5,500 元</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            實查 591 台北晶麒 B3／B6 坡平車位月租行情為 <strong class="text-[var(--foreground)]">5,000–5,500 元/月</strong>，扣除車位月管理費 500 元，淨收約 <strong class="text-[var(--primary)]">4,500–5,000 元/月</strong>（年淨收 ~5.4–6 萬），可幫你抵銷約 130–140 萬房貸月付！<span class="text-[var(--warning)] font-semibold">惟出價前必先問 #244 在 B 幾（B6 較 B2 折價 30–40 萬）。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5: HISTORICAL GROWTH + 10-YEAR AGE DEPRECIATION CHARTS -->
+    <section id="sec-age" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Chart 1: Historical Price Growth -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">📈 過往上漲幅度（歷史實登低點 → 長均 → 115 年最新）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">單位：萬/坪（已扣除車位；中和路以永安市場同齡電梯大樓實登區間對照）</p>
+        </div>
+        <div id="chartHistory" class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 overflow-hidden"></div>
+        <ul class="text-xs text-[var(--muted-foreground)] space-y-1 pl-4 list-disc leading-relaxed">
+          <li><strong class="text-[var(--foreground)]">台北晶麒</strong>：走勢「先崩後大漲」，2018 谷底 53 萬強彈至 115 年 76.8–80.1 萬（+45–51%），但因 687 戶供給大，屬「跟漲大盤、難暴衝」。</li>
+          <li><strong class="text-[var(--foreground)]">#2 捷運一品</strong>：低點 35.8 萬穩步創高至 65.2 萬（+82%），但 65 萬基期在雙和捷運宅仍偏親民，下檔支撐強。</li>
+          <li><strong class="text-[var(--foreground)]">#7 中和路 11F</strong>：永安＋四號公園剛需穩漲 +35–50% 至 72–85 萬，本戶開 70.9 萬已具折價保護。</li>
+        </ul>
+      </div>
+
+      <!-- Chart 2: 10-Year Age Threshold Curve -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">⏳ 屋齡老化曲線（2026 → 2031 → 2036 買方濾網斷層）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">台灣買家常用「20 年內／25 年內」篩選，且屋齡接近 30 年時銀行估價與修繕折舊風險顯著放大。</p>
+        </div>
+        <div id="chartAge" class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 overflow-hidden"></div>
+        <ul class="text-xs text-[var(--muted-foreground)] space-y-1 pl-4 list-disc leading-relaxed">
+          <li><strong class="text-[var(--primary)]">台北晶麒（10.8 → 20.8 年）🏆</strong>：未來 10 年都卡在「20 年內青壯年鋼骨帶」，在老屋林立的萬華區極度保值。</li>
+          <li><strong class="text-[var(--success)]">#2 捷運一品（14.9 → 24.9 年）</strong>：5 年內完全在 20 年黃金帶；第 8–10 年靠低總價與好格局穩守。</li>
+          <li><strong class="text-[var(--error)]">#7 中和路 11F（19.4 → 29.4 年）⚠️</strong>：10 年後直撞「30 年老屋斷層線」，是用未來屋齡折舊換取今日 16.96 坪大實坪。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MODULE 6: RENTAL YIELD, LIQUIDITY, RESISTANCES & 3 MUST-ASK QUESTIONS -->
+    <section id="sec-rent" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Rental Yield & Liquidity -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">🔑 租金投報率 ＆ 退場去化速度（以租養房安全墊）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">萬一 3–5 年後換屋想留著收租，或急需變現出場，三案表現差距一目了然。</p>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--primary)]/45 p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-[var(--foreground)]">① 台北晶麒 15F A3（23.94坪＋坡平車位）</span>
+              <span class="font-mono font-bold text-[var(--primary)]">月租 4.2–4.55 萬 ｜ 毛投報 2.45%–2.65% 🏆</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full rounded-full bg-[var(--primary)]" style="width:94%"></div>
+            </div>
+            <div class="text-[var(--muted-foreground)]">
+              屋單租 ~3.8–4.0 萬＋車位單租 0.5–0.55 萬（扣管理費 2,655 淨投報 ~2.3–2.5%）。<strong class="text-[var(--foreground)]">去化最快（年換手 5.2%）</strong>，貼實登 1–2 月必售；但同時 60–70 戶在售、難賣創高價。
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--success)]/45 p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-[var(--foreground)]">② #2 捷運一品 9F（23.97坪無車）</span>
+              <span class="font-mono font-bold text-[var(--success)]">月租 3.0–3.4 萬 ｜ 毛投報 2.14%–2.43%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full rounded-full bg-[var(--success)]" style="width:82%"></div>
+            </div>
+            <div class="text-[var(--muted-foreground)]">
+              591 實測社區 2 房均租 33,900 元/月（估成交 1,680 萬計）。<strong class="text-[var(--foreground)]">全社區在售僅 1–4 戶</strong>，稀缺無自相殘殺，貼實登去化非常穩健。
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--warning)]/45 p-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-[var(--foreground)]">③ #7 中和路 11F（26.79坪大兩房無車）</span>
+              <span class="font-mono font-bold text-[var(--warning)]">月租 3.2–3.6 萬 ｜ 毛投報 2.08%–2.34%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full rounded-full bg-[var(--warning)]" style="width:78%"></div>
+            </div>
+            <div class="text-[var(--muted-foreground)]">
+              永安市場＋四號公園適合雙薪家庭長租（估成交 1,850 萬計）。現在靠實坪好賣，但 5–10 年後屋齡過 25 年去化期會明顯拉長。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resistance & 3 Must-Ask Questions -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">⚠️ 未來轉手抗性 ＆ 出價前必問 3 題</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">先確認好這三件事，再決定要不要對晶麒 15F A3 下斡旋！</p>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold text-[var(--primary)]">Q1. 「車位 #244 確切在 B 幾？」</div>
+            <p class="text-[var(--muted-foreground)] mt-1">B1–B3 與 B5–B6 價差可達 30–50 萬；若在 B1–B3 上限可抓 2,080–2,100 萬，若在 B4–B6 上限守 2,050–2,070 萬。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold text-[var(--primary)]">Q2. 「2,040 萬是已簽斡旋，還是口頭出價？」</div>
+            <p class="text-[var(--muted-foreground)] mt-1">屋主昨天才從 2,500 降到 2,300 萬，2,040 萬對方未必買得到，先確認屋主真實底價是否已鬆動到 2,100 萬內，避免淪為房仲墊高工具。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+            <div class="font-bold text-[var(--primary)]">Q3. 「白天不開燈實測暗廳＋洗曬動線」</div>
+            <p class="text-[var(--muted-foreground)] mt-1">親自走進客廳感受採光，確認能接受「暗廳＋無明火小廚＋洗衣服要穿過右臥＋單層 15 戶等電梯」，且核對無滲漏水紀錄再出價。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-3 space-y-1">
+      <div>數據基準：2026-12-29 實地查核 114–115 年實價登錄、住商／中信／信義／591 公開行情與 Google Maps 實測</div>
+      <div>
+        <a href="../" class="text-[var(--primary)] underline font-semibold">返回小巨蛋兩房完整視覺報表（總榜＋萬大線＋西門自選 6 案）↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Floorplan Zoom Modal -->
+  <div id="fpModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="fpModalTitle">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+        <div>
+          <h3 id="fpModalTitle" class="text-base sm:text-lg font-bold text-[var(--foreground)]">格局詳圖</h3>
+          <p id="fpModalSub" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <button type="button" onclick="closeFpModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">
+          ✕ 關閉
+        </button>
+      </div>
+      <div id="fpModalCanvas" class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 sm:p-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // THEME & SHARE
+    // =========================================================================
+    function syncThemeBtn() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = dark ? '淺色' : '深色';
+    }
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('ta-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeBtn();
+    }
+    async function copyShareUrl() {
+      const url = 'https://niuricky-git.github.io/taipei-arena-2br-report/compare-3/';
+      const btn = document.getElementById('btnCopyUrl');
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.innerHTML = '<span>✓ 已複製連結！直接貼 LINE</span>';
+        setTimeout(() => { btn.innerHTML = '<span>📋 複製網址貼 LINE</span>'; }, 2200);
+      } catch (e) {
+        window.prompt('請複製以下連結貼給朋友：', url);
+      }
+    }
+
+    // =========================================================================
+    // SVG ARCHITECTURAL HELPERS
+    // =========================================================================
+    function fpDefs(uid) {
+      return `
+        <defs>
+          <linearGradient id="sunR-${uid}" x1="1" y1="0.5" x2="0" y2="0.5">
+            <stop offset="0%" stop-color="var(--warning)" stop-opacity="0.30"/>
+            <stop offset="55%" stop-color="var(--warning)" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="var(--warning)" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="sunT-${uid}" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="var(--warning)" stop-opacity="0.30"/>
+            <stop offset="55%" stop-color="var(--warning)" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="var(--warning)" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="sunL-${uid}" x1="0" y1="0.5" x2="1" y2="0.5">
+            <stop offset="0%" stop-color="var(--warning)" stop-opacity="0.30"/>
+            <stop offset="55%" stop-color="var(--warning)" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="var(--warning)" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="patTile-${uid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="var(--primary)" stroke-opacity="0.22" stroke-width="1"/>
+          </pattern>
+          <pattern id="patRain-${uid}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="7" stroke="var(--muted-foreground)" stroke-opacity="0.28" stroke-width="1"/>
+          </pattern>
+        </defs>
+      `;
+    }
+    function symWindowH(x1, x2, y) {
+      return `
+        <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--card)" stroke-width="7"/>
+        <line x1="${x1}" y1="${y - 2.2}" x2="${x2}" y2="${y - 2.2}" stroke="var(--warning)" stroke-width="1.8"/>
+        <line x1="${x1}" y1="${y + 2.2}" x2="${x2}" y2="${y + 2.2}" stroke="var(--warning)" stroke-width="1.8"/>
+        <line x1="${x1}" y1="${y - 3}" x2="${x1}" y2="${y + 3}" stroke="var(--foreground)" stroke-width="2"/>
+        <line x1="${x2}" y1="${y - 3}" x2="${x2}" y2="${y + 3}" stroke="var(--foreground)" stroke-width="2"/>
+      `;
+    }
+    function symWindowV(x, y1, y2) {
+      return `
+        <line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--card)" stroke-width="7"/>
+        <line x1="${x - 2.2}" y1="${y1}" x2="${x - 2.2}" y2="${y2}" stroke="var(--warning)" stroke-width="1.8"/>
+        <line x1="${x + 2.2}" y1="${y1}" x2="${x + 2.2}" y2="${y2}" stroke="var(--warning)" stroke-width="1.8"/>
+        <line x1="${x - 3}" y1="${y1}" x2="${x + 3}" y2="${y1}" stroke="var(--foreground)" stroke-width="2"/>
+        <line x1="${x - 3}" y1="${y2}" x2="${x + 3}" y2="${y2}" stroke="var(--foreground)" stroke-width="2"/>
+      `;
+    }
+    function symCompass(cx, cy, deg, label) {
+      return `
+        <g transform="translate(${cx},${cy})">
+          <circle cx="0" cy="0" r="14" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+          <g transform="rotate(${deg})">
+            <polygon points="0,-10 3.5,2 0,0 -3.5,2" fill="var(--foreground)"/>
+            <polygon points="0,10 3.5,2 0,0 -3.5,2" fill="var(--muted-foreground)" opacity="0.35"/>
+          </g>
+          <text x="0" y="27" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--muted-foreground)">${label}</text>
+        </g>
+      `;
+    }
+    function symDoubleBed(x, y, w, h, headSide) {
+      let pillows = '', blanket = '';
+      if (headSide === 'top') {
+        pillows = `<rect x="${x + 6}" y="${y + 5}" width="${w / 2 - 9}" height="12" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.1"/><rect x="${x + w / 2 + 3}" y="${y + 5}" width="${w / 2 - 9}" height="12" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.1"/>`;
+        blanket = `<line x1="${x}" y1="${y + 24}" x2="${x + w}" y2="${y + 24}" stroke="var(--muted-foreground)" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+      } else if (headSide === 'left') {
+        pillows = `<rect x="${x + 5}" y="${y + 6}" width="12" height="${h / 2 - 9}" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.1"/><rect x="${x + 5}" y="${y + h / 2 + 3}" width="12" height="${h / 2 - 9}" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.1"/>`;
+        blanket = `<line x1="${x + 24}" y1="${y}" x2="${x + 24}" y2="${y + h}" stroke="var(--muted-foreground)" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+      } else {
+        pillows = `<rect x="${x + w - 17}" y="${y + 6}" width="12" height="${h / 2 - 9}" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.1"/><rect x="${x + w - 17}" y="${y + h / 2 + 3}" width="12" height="${h / 2 - 9}" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.1"/>`;
+        blanket = `<line x1="${x + w - 24}" y1="${y}" x2="${x + w - 24}" y2="${y + h}" stroke="var(--muted-foreground)" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+      }
+      return `<g opacity="0.88"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="1.2"/>${pillows}${blanket}</g>`;
+    }
+    function symSingleBed(x, y, w, h, headLeft) {
+      const px = headLeft ? x + 5 : x + w - 17;
+      const bx = headLeft ? x + 23 : x + w - 23;
+      return `<g opacity="0.88"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="1.2"/><rect x="${px}" y="${y + 6}" width="12" height="${h - 12}" rx="3" fill="var(--card)" stroke="var(--muted-foreground)" stroke-width="1.1"/><line x1="${bx}" y1="${y}" x2="${bx}" y2="${y + h}" stroke="var(--muted-foreground)" stroke-width="1.1" stroke-dasharray="3 2"/></g>`;
+    }
+    function symBathFixtures(x, y, w, h) {
+      const sx = x + w - 40, sy = y + 6, sw = 34, sh = Math.min(44, h - 12);
+      return `<g opacity="0.8" stroke="var(--muted-foreground)" stroke-width="1.1" fill="none"><rect x="${x + 8}" y="${y + 8}" width="14" height="8" rx="1.5" fill="var(--card)"/><ellipse cx="${x + 15}" cy="${y + 23}" rx="7" ry="9" fill="var(--card)"/><rect x="${x + 30}" y="${y + 6}" width="20" height="14" rx="3" fill="var(--card)"/><circle cx="${x + 40}" cy="${y + 13}" r="2.5"/><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="2" fill="var(--card)" fill-opacity="0.5"/><line x1="${sx}" y1="${sy}" x2="${sx + sw}" y2="${sy + sh}" stroke-dasharray="2 2"/><line x1="${sx + sw}" y1="${sy}" x2="${sx}" y2="${sy + sh}" stroke-dasharray="2 2"/><circle cx="${sx + sw / 2}" cy="${sy + sh / 2}" r="2.2"/></g>`;
+    }
+    function symWasher(x, y) {
+      return `<g opacity="0.85" stroke="var(--primary)" stroke-width="1.1" fill="var(--card)"><rect x="${x}" y="${y}" width="22" height="22" rx="3"/><circle cx="${x + 11}" cy="${y + 12}" r="6" fill="none"/><line x1="${x + 4}" y1="${y + 4}" x2="${x + 18}" y2="${y + 4}"/></g>`;
+    }
+
+    function renderFloorplanSVG(id, suffix = 'card') {
+      const uid = `${id}-${suffix}`;
+      // 1. 台北晶麒 15F A3 (康定路103號 15F-2・非邊間單面朝東・暗廳暗衛・內側電陶爐廚・陽台穿右臥進出)
+      if (id === 'jingqi15') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="台北晶麒15樓A3單面朝東景觀與暗廳格局圖">
+            ${fpDefs(uid)}
+            <!-- Neighbor walls indication (Non-corner!) -->
+            <rect x="34" y="54" width="24" height="202" fill="var(--secondary)" opacity="0.55" stroke="var(--border)" stroke-dasharray="3 2"/>
+            <text x="46" y="155" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)" transform="rotate(-90 46 155)">鄰戶 A5（實牆）</text>
+
+            <rect x="62" y="44" width="336" height="212" fill="var(--card)"/>
+            <!-- East Balcony (Top-Right, accessed via right bedroom!) -->
+            <rect x="242" y="44" width="156" height="44" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <!-- Sunlight Glow ONLY from Top (East) -->
+            <rect x="62" y="44" width="336" height="104" fill="url(#sunT-${uid})"/>
+            <!-- Interior Dark Zones (Bath + Kitchen + Dark Living) -->
+            <rect x="62" y="182" width="108" height="74" fill="var(--primary)" fill-opacity="0.07"/>
+            <rect x="294" y="182" width="104" height="74" fill="var(--secondary)" fill-opacity="0.5"/>
+
+            <!-- Furniture & Fixtures -->
+            ${symDoubleBed(74, 58, 92, 66, 'left')}
+            ${symSingleBed(258, 102, 92, 46, false)}
+            ${symWasher(366, 54)}
+            <text x="304" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">東向陽台(1.88坪)</text>
+            <!-- Dark Living / Dining -->
+            <g opacity="0.88" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="180" y="176" width="96" height="24" rx="4"/>
+              <rect x="198" y="210" width="58" height="18" rx="3" fill="var(--card)"/>
+            </g>
+            <!-- Interior Bath -->
+            ${symBathFixtures(66, 188, 98, 60)}
+            <!-- Interior Galley Kitchen (Electric) -->
+            <g opacity="0.85" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="304" y="226" width="84" height="22" rx="2"/>
+              <rect x="310" y="230" width="22" height="14" rx="2"/>
+              <circle cx="352" cy="237" r="4" fill="none"/><circle cx="368" cy="237" r="4" fill="none"/>
+            </g>
+
+            <!-- Interior Walls -->
+            <g stroke="var(--foreground)" stroke-width="2.6" stroke-linecap="square">
+              <line x1="226" y1="44" x2="226" y2="154"/>
+              <line x1="62" y1="154" x2="154" y2="154"/>
+              <line x1="182" y1="154" x2="256" y2="154"/>
+              <line x1="284" y1="154" x2="398" y2="154"/>
+              <line x1="242" y1="44" x2="242" y2="88"/>
+              <line x1="242" y1="88" x2="398" y2="88"/>
+              <line x1="62" y1="182" x2="170" y2="182"/>
+              <line x1="170" y1="182" x2="170" y2="210"/>
+              <line x1="170" y1="236" x2="170" y2="256"/>
+              <line x1="294" y1="182" x2="294" y2="256"/>
+            </g>
+            <rect x="62" y="44" width="336" height="212" fill="none" stroke="var(--foreground)" stroke-width="4.5"/>
+
+            <!-- Windows (ONLY Top East Facade!) -->
+            ${symWindowH(78, 212, 44)}
+            ${symWindowH(256, 384, 44)}
+            ${symWindowH(258, 358, 88)}
+
+            <!-- Entry Door (Bottom Center) -->
+            <line x1="212" y1="256" x2="244" y2="256" stroke="var(--card)" stroke-width="7"/>
+            <line x1="212" y1="256" x2="212" y2="228" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M212 228 A28 28 0 0 1 240 256" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="228" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↑ 大門(15戶梯廳)</text>
+
+            <!-- Room Labels -->
+            <text x="142" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">左臥室(開窗)</text>
+            <text x="316" y="138" text-anchor="middle" class="fp-halo" font-size="12" font-weight="700" fill="var(--foreground)">右臥(通陽台)</text>
+            <text x="230" y="172" text-anchor="middle" class="fp-halo" font-size="12.5" font-weight="700" fill="var(--warning)">客廳(無窗暗廳)</text>
+            <text x="116" y="242" text-anchor="middle" class="fp-halo" font-size="11.5" fill="var(--muted-foreground)">暗衛</text>
+            <text x="346" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">電陶爐小廚</text>
+            <text x="346" y="218" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">(無明火)</text>
+
+            <!-- East Sunlight Arrows -->
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M145 12 L145 34 M139 27 L145 34 L151 27"/>
+              <path d="M320 12 L320 34 M314 27 L320 34 L326 27"/>
+            </g>
+            ${symCompass(442, 74, -90, '朝東↑')}
+            <text x="442" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">15F遠景</text>
+            <text x="442" y="152" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">看雙子星</text>
+            <text x="442" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warning)">非邊間</text>
+            <text x="442" y="234" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">單面採光</text>
+            <text x="240" y="297" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">A3格局還原｜15F朝東開闊景觀・雙臥有窗（留意暗廳/暗衛/陽台穿右臥）</text>
+          </svg>
+        `;
+      }
+      // 2. #2 捷運一品 9F
+      if (id === 'jieyunyipin') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="捷運一品9樓邊間雙面採光與獨立廚房格局圖">
+            ${fpDefs(uid)}
+            <rect x="46" y="54" width="20" height="100" fill="url(#patRain-${uid})" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="56" y="106" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" transform="rotate(-90 56 106)">雨遮</text>
+
+            <rect x="66" y="50" width="340" height="208" fill="var(--card)"/>
+            <rect x="284" y="50" width="122" height="44" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="66" y="50" width="174" height="208" fill="url(#sunL-${uid})"/>
+            <rect x="190" y="50" width="216" height="118" fill="url(#sunT-${uid})"/>
+            <rect x="292" y="184" width="114" height="74" fill="var(--primary)" fill-opacity="0.06"/>
+
+            ${symDoubleBed(76, 62, 82, 64, 'left')}
+            <rect x="166" y="60" width="18" height="58" rx="2" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="1.1"/>
+            ${symSingleBed(198, 60, 78, 44, true)}
+            ${symWasher(374, 60)}
+            <text x="328" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">工作陽台</text>
+            <g opacity="0.86" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="304" y="102" width="94" height="22" rx="2"/>
+              <rect x="310" y="106" width="22" height="14" rx="2"/>
+              <circle cx="354" cy="113" r="5" fill="none"/><circle cx="372" cy="113" r="5" fill="none"/>
+              <rect x="378" y="132" width="22" height="22" rx="2" fill="var(--secondary)"/>
+            </g>
+            <g opacity="0.86" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="82" y="226" width="90" height="26" rx="4"/>
+              <line x1="82" y1="244" x2="172" y2="244"/>
+              <rect x="102" y="196" width="50" height="18" rx="3" fill="var(--card)"/>
+              <rect x="206" y="178" width="52" height="28" rx="3"/>
+            </g>
+            ${symBathFixtures(298, 188, 104, 66)}
+
+            <g stroke="var(--foreground)" stroke-width="2.8" stroke-linecap="square">
+              <line x1="190" y1="50" x2="190" y2="158"/>
+              <line x1="284" y1="50" x2="284" y2="122"/>
+              <line x1="284" y1="150" x2="284" y2="184"/>
+              <line x1="66" y1="158" x2="156" y2="158"/>
+              <line x1="182" y1="158" x2="196" y2="158"/>
+              <line x1="222" y1="158" x2="284" y2="158"/>
+              <line x1="284" y1="94" x2="320" y2="94"/>
+              <line x1="360" y1="94" x2="406" y2="94"/>
+              <line x1="284" y1="184" x2="406" y2="184"/>
+              <line x1="292" y1="184" x2="292" y2="214"/>
+              <line x1="292" y1="240" x2="292" y2="258"/>
+            </g>
+            ${symWindowH(320, 360, 94)}
+            <rect x="66" y="50" width="340" height="208" fill="none" stroke="var(--foreground)" stroke-width="5"/>
+            ${symWindowV(66, 62, 146)}
+            ${symWindowV(66, 170, 246)}
+            ${symWindowH(206, 272, 50)}
+            ${symWindowH(296, 396, 50)}
+
+            <line x1="230" y1="258" x2="264" y2="258" stroke="var(--card)" stroke-width="7"/>
+            <line x1="230" y1="258" x2="230" y2="230" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M230 230 A28 28 0 0 1 258 258" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="247" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">↑ 大門</text>
+
+            <text x="122" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">主臥室</text>
+            <text x="238" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">次臥室</text>
+            <text x="342" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">獨立封閉廚房</text>
+            <text x="130" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">9F 明廳客廳</text>
+            <text x="348" y="250" text-anchor="middle" class="fp-halo" font-size="11.5" fill="var(--muted-foreground)">衛浴(無窗)</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M16 106 L40 106 M33 100 L40 106 L33 112"/>
+              <path d="M16 208 L54 208 M47 202 L54 208 L47 214"/>
+              <path d="M240 14 L240 38 M234 31 L240 38 L246 31"/>
+            </g>
+            ${symCompass(444, 72, -135, '東北←')}
+            <text x="444" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--success)">格局34</text>
+            <text x="444" y="160" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">一層4戶</text>
+            <text x="240" y="297" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">9F高樓邊間雙面採光・唯一獨立封閉開窗廚房・一層4戶制震宅</text>
+          </svg>
+        `;
+      }
+      // 3. #7 中和路 11F 邊間兩房
+      if (id === 'zhonghelu') {
+        return `
+          <svg viewBox="0 0 480 310" class="w-full h-auto select-none" role="img" aria-label="中和路11樓大主建邊間兩房傳統家配圖">
+            ${fpDefs(uid)}
+            <rect x="54" y="50" width="350" height="208" fill="var(--card)"/>
+            <rect x="178" y="214" width="110" height="44" fill="url(#patTile-${uid})" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="54" y="50" width="350" height="106" fill="url(#sunT-${uid})"/>
+            <rect x="268" y="136" width="136" height="122" fill="url(#sunR-${uid})"/>
+            <rect x="376" y="156" width="28" height="100" fill="url(#patTile-${uid})" opacity="0.45"/>
+            <line x1="376" y1="156" x2="376" y2="256" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <rect x="54" y="194" width="124" height="64" fill="var(--primary)" fill-opacity="0.06"/>
+
+            <g opacity="0.86" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--secondary)">
+              <rect x="64" y="106" width="28" height="74" rx="4"/>
+              <line x1="72" y1="106" x2="72" y2="180"/>
+              <rect x="114" y="118" width="34" height="48" rx="4" fill="var(--card)"/>
+              <rect x="176" y="118" width="54" height="30" rx="3"/>
+            </g>
+            ${symDoubleBed(304, 62, 88, 66, 'right')}
+            <rect x="260" y="60" width="22" height="58" rx="2" fill="var(--secondary)" stroke="var(--muted-foreground)" stroke-width="1.1"/>
+            ${symSingleBed(296, 198, 74, 46, true)}
+            <g opacity="0.86" stroke="var(--muted-foreground)" stroke-width="1.1" fill="var(--card)">
+              <rect x="184" y="170" width="96" height="20" rx="2"/>
+              <rect x="190" y="173" width="20" height="14" rx="2"/>
+              <circle cx="232" cy="180" r="4.5" fill="none"/><circle cx="248" cy="180" r="4.5" fill="none"/>
+            </g>
+            ${symWasher(188, 224)}
+            <text x="246" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">後陽台</text>
+            ${symBathFixtures(60, 198, 114, 56)}
+
+            <g stroke="var(--foreground)" stroke-width="2.8" stroke-linecap="square">
+              <line x1="252" y1="50" x2="252" y2="112"/>
+              <line x1="252" y1="140" x2="252" y2="154"/>
+              <line x1="252" y1="154" x2="404" y2="154"/>
+              <line x1="288" y1="154" x2="288" y2="160"/>
+              <line x1="288" y1="188" x2="288" y2="258"/>
+              <line x1="178" y1="214" x2="214" y2="214"/>
+              <line x1="254" y1="214" x2="288" y2="214"/>
+              <line x1="178" y1="194" x2="178" y2="258"/>
+              <line x1="54" y1="194" x2="138" y2="194"/>
+              <line x1="164" y1="194" x2="178" y2="194"/>
+            </g>
+            ${symWindowH(214, 254, 214)}
+            <rect x="54" y="50" width="350" height="208" fill="none" stroke="var(--foreground)" stroke-width="5"/>
+            ${symWindowH(72, 232, 50)}
+            ${symWindowH(276, 388, 50)}
+            ${symWindowV(404, 168, 244)}
+            ${symWindowH(190, 276, 258)}
+
+            <line x1="54" y1="156" x2="54" y2="186" stroke="var(--card)" stroke-width="7"/>
+            <line x1="54" y1="156" x2="82" y2="156" stroke="var(--primary)" stroke-width="2.4"/>
+            <path d="M82 156 A28 28 0 0 1 54 184" fill="none" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="28" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">大門→</text>
+
+            <text x="152" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">11F 大景觀明廳</text>
+            <text x="152" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--success)">主建 16.96 坪最大!</text>
+            <text x="328" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">主臥室</text>
+            <text x="332" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">次臥</text>
+            <text x="232" y="206" text-anchor="middle" font-size="11.5" fill="var(--foreground)">半獨立廚房</text>
+            <text x="114" y="248" text-anchor="middle" class="fp-halo" font-size="11.5" fill="var(--muted-foreground)">衛浴(無窗)</text>
+
+            <g class="sun-ray" stroke="var(--warning)" stroke-width="2.2" fill="none" stroke-linecap="round">
+              <path d="M150 14 L150 38 M144 31 L150 38 L156 31"/>
+              <path d="M332 14 L332 38 M326 31 L332 38 L338 31"/>
+              <path d="M446 206 L416 206 M423 200 L416 206 L423 212"/>
+            </g>
+            ${symCompass(444, 72, 0, '北↑')}
+            <text x="444" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warning)">19.4年</text>
+            <text x="444" y="164" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">一層3戶</text>
+            <text x="240" y="297" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">11F高樓邊間雙面採光・主+陽19.04坪最寬敞（留意19.4年屋齡與外移）</text>
+          </svg>
+        `;
+      }
+      return '';
+    }
+
+    // =========================================================================
+    // DATA FOR THE 3 CASES
+    // =========================================================================
+    const CASES = [
+      {
+        id: 'jingqi15',
+        tag: '附圖競價案',
+        tagCls: 'bg-[var(--primary)] text-white',
+        borderCls: 'border-[var(--primary)]/55',
+        name: '台北晶麒 15F A3',
+        sub: '台北市萬華區康定路 103 號 15 樓之 2',
+        priceMain: '競價 2,040–2,100 萬',
+        priceSub: '開 2,300 萬（12/28 降 200 萬）｜含坡平車位 #244（拆屋 1,760–1,820 萬）',
+        realAnchor: '正樓上 16F 實登 2,128 萬（78.5 萬/坪）；同線 6F 2,180 萬（79.4 萬/坪）',
+        commute: '走龍山寺 7 分 → 小巨蛋 17 分（合計 24 分 🏆）',
+        specs: ['總 34.13 坪（屋 23.94）', '主建 13.31＋陽 1.88', '屋齡 10.8 年 🏆', '單層 15 戶・管理費 2,655/月'],
+        chips: [
+          { t: '✅ 謄本住家用（非事務所）', c: 'text-[var(--success)]' },
+          { t: '🏆 10 年後僅 20.8 年最保值', c: 'text-[var(--primary)]' },
+          { t: '⚠️ 暗廳・暗衛・陽台穿右臥', c: 'text-[var(--warning)]' }
+        ],
+        txs: [
+          '114/04 · 正樓上 103號 16F-2 · 含坡平250萬 · 2,128萬（扣車 78.5 萬/坪）',
+          '114/10 · 同線 103號 6F-2 · 含坡平280萬 · 2,180萬（扣車 79.4 萬/坪）',
+          '115/06 · 105號 18F-5 · 含坡平280萬 · 2,068萬（扣車 79.4 萬/坪）',
+          '115/08 · 105號 22F-2 · 22.85坪無車 · 1,830萬（80.1 萬/坪）'
+        ],
+        url: 'https://www.sinyi.com.tw/buy/house/9694CW',
+        source: '信義 9694CW（住商 WS93148 同案）'
+      },
+      {
+        id: 'jieyunyipin',
+        tag: '總榜 #2・89分',
+        tagCls: 'bg-[var(--success)] text-white',
+        borderCls: 'border-[var(--success)]/55',
+        name: '捷運一品 9F',
+        sub: '新北市中和區四維街 25 號',
+        priceMain: '開 1,828 萬（無車）',
+        priceSub: '原 1,950 萬降 122 萬（-6.3%）｜估合理議價 1,650–1,720 萬',
+        realAnchor: '115/04 同坪 3F 實登 1,600 萬（66.7 萬/坪）；均價 65.2 萬/坪',
+        commute: '走南勢角 8 分 → 小巨蛋 27 分（合計 35 分・起點站有位坐）',
+        specs: ['總 23.97 坪（公設 31.3%）', '主建 14.09＋陽 1.05', '屋齡 14.9 年（制震）', '一層 4 戶極單純'],
+        chips: [
+          { t: '⭐ 格局 34/40・邊間明廳', c: 'text-[var(--success)]' },
+          { t: '🍳 唯一獨立封閉開窗廚房', c: 'text-[var(--success)]' },
+          { t: '⚠️ 無車位・通勤較長・暗衛', c: 'text-[var(--warning)]' }
+        ],
+        txs: [
+          '115/04 · 3F · 23.97坪同型無車 · 1,600萬（66.7 萬/坪）',
+          '115/03 · 12F · 30.48坪含車 · 1,715萬（扣車 180萬＝63.7 萬/坪）'
+        ],
+        url: 'https://www.sinyi.com.tw/buy/house/1128RD',
+        source: '信義房屋 1128RD'
+      },
+      {
+        id: 'zhonghelu',
+        tag: '總榜 #7・84分',
+        tagCls: 'bg-[var(--warning)] text-white',
+        borderCls: 'border-[var(--warning)]/55',
+        name: '中和路 11F 邊間兩房',
+        sub: '新北市中和區中和路（永安市場＋四號公園）',
+        priceMain: '開 1,898 萬（無車）',
+        priceSub: '原 1,980 萬降 82 萬（70.9 萬/坪）｜估議價 1,800–1,860 萬',
+        realAnchor: '115/10 中和路390號 11F 實登 1,876 萬（73.9 萬/坪，本戶更低!）',
+        commute: '走永安市場 7 分 → 小巨蛋 22 分（合計 29 分）',
+        specs: ['總 26.79 坪（低公設 26.4%）', '主建 16.96＋陽 2.08 🏆', '屋齡 19.4 年 ⚠️', '一層 3 戶・管理費 2,277/月'],
+        chips: [
+          { t: '📐 主+陽 19.04 坪全場最大!', c: 'text-[var(--success)]' },
+          { t: '🏙️ 11F 北東雙面景觀明廳', c: 'text-[var(--success)]' },
+          { t: '🔴 10 年後破 29 年屋齡斷層', c: 'text-[var(--error)]' }
+        ],
+        txs: [
+          '115/10（12/21 CSV）· 中和路390號 11F · 25.4坪無車 · 1,876萬（73.9 萬/坪）',
+          '115/08 · 永安周邊美麗永安 16F · 30.11坪 · 2,560萬（85.0 萬/坪）',
+          '115/05 · 中和路237之1號 4F · 含車180萬 · 1,650萬（扣車 72.1 萬/坪）'
+        ],
+        url: 'https://www.sinyi.com.tw/buy/house/5621JP',
+        source: '信義房屋 5621JP'
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      { dim: '門牌與通勤', v1: '🏆 台北市萬華區<br>走龍山寺 7 分＋捷 17 分＝<strong>24 分最速</strong>', v2: '新北中和（南勢角）<br>走 8 分＋捷 27 分＝35 分（起點站有位坐）', v3: '新北中和（永安／四號公園）<br>走 7 分＋捷 22 分＝29 分', w: 1 },
+      { dim: '價格與實登差', v1: '開 2,300 萬（昨降 200）<br>競價 <strong>2,040–2,100 萬</strong>（扣車 73.5–76 萬/坪，<strong class="text-[var(--success)]">低於 16F 實登 78.5 萬!</strong>）', v2: '開 1,828 萬（已降 122）<br>實登 1,535–1,600 萬，<strong class="text-[var(--success)]">估談 1,650–1,720 萬最省錢</strong>', v3: '開 1,898 萬（<strong>70.9 萬/坪</strong>）<br>低於鄰案 11F 實登 73.9 萬/坪，估談 1,800–1,860 萬', w: 2 },
+      { dim: '室內實坪／公設', v1: '屋 23.94 坪｜主 13.31＋陽 1.88<br><span class="text-[var(--warning)]">公設比 36.6% 最高</span>', v2: '屋 23.97 坪｜主 14.09＋陽 1.05<br>公設比約 31.3%（方正好擺）', v3: '🏆 屋 26.79 坪｜<strong>主 16.96＋陽 2.08</strong><br><strong class="text-[var(--success)]">公設僅 26.4%，比晶麒多 3.65 坪實坪!</strong>', w: 3 },
+      { dim: '格局與採光', v1: '<span class="text-[var(--warning)]">格局 ~24/40（最大弱項）</span><br>非邊間單面朝東・暗廳暗衛・無明火小廚・陽台穿右臥', v2: '🏆 <strong class="text-[var(--success)]">格局 34/40（最均衡）</strong><br>邊間雙面明廳＋唯一獨立封閉開窗廚房・一層 4 戶', v3: '🏆 <strong class="text-[var(--success)]">格局 34/40（最寬敞）</strong><br>北東雙面大景觀明廳・一層僅 3 戶（留意次臥外移）', w: 2 },
+      { dim: '車位單賣＆單租', v1: '🏆 <strong>含坡平 #244（10.19 坪）</strong><br>法定車位限賣社區內，但 687 戶搶 410 格超搶手（賣 250–280 萬／單租 5,000–5,500/月）', v2: '無車位（總價低好入手，但少掉有車買方）', v3: '無車位（永安周邊車位難找且貴）', w: 1 },
+      { dim: '過往上漲幅度', v1: '2018 谷底 53 萬 → 115 年 76.8–80.1 萬<br>谷底反彈 <strong>+45–51%</strong>（相對早期高點較溫和）', v2: '🏆 歷史低 35.8 萬 → 近一年 <strong>65.2 萬/坪</strong><br>低點起漲 <strong>+82%</strong>、較長均 +44%，穩健創高', v3: '2018 約 48–52 萬 → 115 年 72–85 萬<br>近 6–8 年漲 <strong>+35–50%</strong>，雙和剛需蛋黃穩', w: 2 },
+      { dim: '未來 10 年屋齡線', v1: '🏆 <strong>10.8 年 → 10 年後僅 20.8 年</strong><br>仍在 20 年內青壯年鋼骨黃金帶，萬華最保值', v2: '14.9 年 → 5 年後 19.9 年、10 年後 24.9 年<br>5 年內穩健，第 10 年逼近 25 年線', v3: '<span class="text-[var(--error)] font-bold">🔴 19.4 年 → 10 年後 29.4 年！</span><br>直撞 30 年老屋斷層線，買方濾網淘汰＋修繕折舊大', w: 1 },
+      { dim: '租金 ＆ 毛投報', v1: '🏆 屋 3.8–4.0 萬＋車 0.5 萬＝<strong>4.2–4.55 萬/月</strong><br><strong class="text-[var(--success)]">毛投報 2.45%–2.65%</strong>（北市新大樓頂尖）', v2: '實測兩房 <strong>3.0–3.4 萬/月</strong><br>毛投報 2.14%–2.43%（通勤租客穩）', v3: '永安大兩房 <strong>3.2–3.6 萬/月</strong><br>毛投報 2.08%–2.34%（小家庭長租穩）', w: 1 },
+      { dim: '去化速度・流動性', v1: '🏆 <strong>變現最快（年換手 ~5.2%）</strong><br>北市十大熱銷社區，貼實登秒殺；惟 60–70 戶在售難創高', v2: '<strong>稀缺穩賣（在售僅 1–4 戶）</strong><br>無同社區自相殘殺，貼實登去化順', v3: '現靠實坪去化穩；<span class="text-[var(--warning)]">5–10 年後過 25 年賣期拉長</span>', w: 1 },
+      { dim: '管理費／單純度', v1: '2,655 元/月（屋 2,155＋車 500）<br><span class="text-[var(--warning)]">687 戶・單層 15 戶 3 梯較雜</span>', v2: '24H 警衛管理・<strong>一層 4 戶極單純</strong>', v3: '🏆 2,277 元/月・<strong>一層僅 3 戶最單純</strong>', w: 3 },
+      { dim: '謄本用途核對', v1: '✅ <strong>住家用／集合住宅</strong>（商4土地，非事務所）', v2: '✅ 純住宅大樓（制震宅）', v3: '✅ 純住宅大樓（確認次臥外移現況）', w: 0 },
+      { dim: '轉手最大抗性', v1: '暗廳暗衛・電陶爐無明火・陽台穿右臥・單層 15 戶・若 B5/B6 折價', v2: '無車位・橘線末端通勤較長・暗衛', v3: '屋齡直逼 20→30 年斷層・無車位・次臥陽台外移・臨大路', w: 0 }
+    ];
+
+    // =========================================================================
+    // INTERACTIVE BIDDING & MORTGAGE CALCULATOR
+    // =========================================================================
+    let parkTier = 'high'; // 'high' = B1-B3 (280萬), 'deep' = B4-B6 (250萬)
+    let parkUse = 'self';  // 'self' or 'rent' (+4500/mo net)
+
+    function calcMonthlyPayment(totalWan) {
+      // 80% LTV, 2.2% annual rate, 30 years (360 months)
+      const loan = totalWan * 0.8 * 10000;
+      const r = 0.022 / 12;
+      const n = 360;
+      const pmt = loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      return pmt;
+    }
+
+    function setParkTier(t) { parkTier = t; updateBidCalc(); }
+    function setParkUse(u) { parkUse = u; updateBidCalc(); }
+
+    function updateBidCalc() {
+      const bid = parseInt(document.getElementById('bidSlider').value, 10);
+      const parkVal = parkTier === 'high' ? 280 : 250;
+      const houseTotal = bid - parkVal;
+      const unitPrice = houseTotal / 23.94;
+      const diff16F = bid - 2128;
+      const rawMonthly = calcMonthlyPayment(bid);
+      const netRentSub = parkUse === 'rent' ? 4500 : 0;
+      const effMonthly = Math.max(0, rawMonthly - netRentSub);
+
+      // Button styles
+      const activeBtn = 'border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--primary)]';
+      const idleBtn = 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+      document.getElementById('btnParkHigh').className = `px-3 py-2 rounded-xl border font-semibold cursor-pointer transition ${parkTier === 'high' ? activeBtn : idleBtn}`;
+      document.getElementById('btnParkDeep').className = `px-3 py-2 rounded-xl border font-semibold cursor-pointer transition ${parkTier === 'deep' ? activeBtn : idleBtn}`;
+      document.getElementById('btnUseSelf').className = `px-3 py-2 rounded-xl border font-semibold cursor-pointer transition ${parkUse === 'self' ? activeBtn : idleBtn}`;
+      document.getElementById('btnUseRent').className = `px-3 py-2 rounded-xl border font-semibold cursor-pointer transition ${parkUse === 'rent' ? activeBtn : idleBtn}`;
+
+      document.getElementById('bidDisplay').textContent = `${bid.toLocaleString()} 萬`;
+      document.getElementById('outHouseTotal').textContent = `${houseTotal.toLocaleString()} 萬`;
+      document.getElementById('outParkVal').textContent = `扣${parkTier === 'high' ? 'B1–B3' : 'B4–B6'}車位 ${parkVal} 萬`;
+      document.getElementById('outUnitPrice').textContent = `${unitPrice.toFixed(2)} 萬`;
+      const vsEl = document.getElementById('outVs16F');
+      vsEl.textContent = diff16F <= 0 ? `${diff16F} 萬` : `+${diff16F} 萬`;
+      vsEl.className = `text-lg font-extrabold font-mono tabular-nums mt-0.5 ${diff16F <= -30 ? 'text-[var(--success)]' : diff16F <= 0 ? 'text-[var(--warning)]' : 'text-[var(--error)]'}`;
+
+      document.getElementById('outMonthly').textContent = `${(effMonthly / 10000).toFixed(2)} 萬`;
+      document.getElementById('outMonthlySub').textContent = parkUse === 'rent' ? `原${(rawMonthly / 10000).toFixed(2)}萬－車租4,500` : '8成30年・利率2.2%';
+
+      // Traffic-light decision logic
+      const greenLimit = parkTier === 'high' ? 2100 : 2070;
+      const redLimit = parkTier === 'high' ? 2120 : 2100;
+      const badge = document.getElementById('calcLightBadge');
+      const advice = document.getElementById('calcAdviceBox');
+
+      if (bid <= greenLimit) {
+        badge.textContent = '🟢 值得進場試水溫（低於同線實登）';
+        badge.className = 'self-start md:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--success)]/15 text-[var(--success)]';
+        advice.className = 'rounded-xl p-3.5 border border-[var(--success)]/50 bg-[var(--success)]/8 text-xs leading-relaxed text-[var(--foreground)]';
+        advice.innerHTML = `<strong class="text-[var(--success)]">🟢 理性進場區間：</strong>拆算單價 <strong>${unitPrice.toFixed(2)} 萬/坪</strong>，仍明顯低於正樓上 16F 實登（78.5 萬/坪）與社區近半年均價（78 萬/坪），等於先把「暗廳＋單層 15 戶」的抗性折讓賺進口袋。只要現場看過採光可接受且確認車位樓層，這個價格跟進不吃虧！`;
+      } else if (bid <= redLimit) {
+        badge.textContent = '🟡 逼近上限（謹慎勿再追高）';
+        badge.className = 'self-start md:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--warning)]/15 text-[var(--warning)]';
+        advice.className = 'rounded-xl p-3.5 border border-[var(--warning)]/50 bg-[var(--warning)]/8 text-xs leading-relaxed text-[var(--foreground)]';
+        advice.innerHTML = `<strong class="text-[var(--warning)]">🟡 黃燈邊緣：</strong>拆算單價來到 <strong>${unitPrice.toFixed(2)} 萬/坪</strong>，價格折讓已所剩無幾。除非你非常需要這格坡平車位與 15F 景觀，否則不要再往上加價，台北晶麒 687 戶永遠會有下一間釋出。`;
+      } else {
+        badge.textContent = '🔴 超過紅線（建議直接放生！）';
+        badge.className = 'self-start md:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--error)]/15 text-[var(--error)]';
+        advice.className = 'rounded-xl p-3.5 border border-[var(--error)]/50 bg-[var(--error)]/8 text-xs leading-relaxed text-[var(--foreground)]';
+        advice.innerHTML = `<strong class="text-[var(--error)]">🔴 紅燈停手：</strong>總價 <strong>${bid.toLocaleString()} 萬</strong>（拆屋 ${unitPrice.toFixed(2)} 萬/坪）已失去撿便宜優勢！拿這個預算不如回頭談 <strong>#2 捷運一品（1,650–1,720 萬，省 400+ 萬享邊間明廳＋獨立廚）</strong>，或直接鎖定西門 <strong>《有富正旺 7F》（格局 38/40！）／《康HOME》</strong>新釋出。`;
+      }
+
+      // 3-Way Monthly Cashflow Bars
+      const pmt2 = calcMonthlyPayment(1680);
+      const pmt7 = calcMonthlyPayment(1850);
+      const maxPmt = Math.max(effMonthly, pmt2, pmt7, 68000);
+      const rows = [
+        { name: `① 台北晶麒 15F (${bid}萬${parkUse === 'rent' ? '・扣車租' : ''})`, val: effMonthly, cls: 'bg-[var(--primary)]' },
+        { name: '② #2 捷運一品 9F (估成交 1,680 萬)', val: pmt2, cls: 'bg-[var(--success)]' },
+        { name: '③ #7 中和路 11F (估成交 1,850 萬)', val: pmt7, cls: 'bg-[var(--warning)]' }
+      ];
+      document.getElementById('monthlyBars').innerHTML = rows.map((r) => `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-medium text-[var(--foreground)]">${r.name}</span>
+            <span class="font-mono font-bold text-[var(--foreground)]">${Math.round(r.val).toLocaleString()} 元/月</span>
+          </div>
+          <div class="h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+            <div class="h-full rounded-full ${r.cls} transition-all duration-300" style="width:${Math.min(100, (r.val / maxPmt) * 100).toFixed(1)}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDER CARDS, MATRIX & CHARTS
+    // =========================================================================
+    function renderCards() {
+      document.getElementById('cardsGrid').innerHTML = CASES.map((c) => `
+        <article class="card-lift bg-[var(--card)] border ${c.borderCls} rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold ${c.tagCls}">${c.tag}</span>
+                <button type="button" onclick="openFpModal('${c.id}')" class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] text-[11px] font-semibold hover:opacity-85 cursor-pointer">🔍 放大格局</button>
+              </div>
+              <h3 class="text-base font-extrabold text-[var(--foreground)]">${c.name}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">${c.sub}</p>
+            </div>
+
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1 text-xs">
+              <div class="text-base font-extrabold font-mono text-[var(--foreground)]">${c.priceMain}</div>
+              <div class="text-[var(--muted-foreground)]">${c.priceSub}</div>
+              <div class="text-[11px] text-[var(--primary)] font-medium pt-0.5">實登：${c.realAnchor}</div>
+            </div>
+
+            <div onclick="openFpModal('${c.id}')" class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-2 cursor-zoom-in overflow-hidden" title="點擊放大格局圖">
+              ${renderFloorplanSVG(c.id, 'card')}
+            </div>
+
+            <div class="px-3 py-2 rounded-xl bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)]">
+              🚇 ${c.commute}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+              ${c.specs.map((s) => `<span class="px-2 py-1 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">${s}</span>`).join('')}
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              ${c.chips.map((ch) => `<span class="px-2 py-1 rounded-lg bg-[var(--secondary)] font-semibold ${ch.c}">${ch.t}</span>`).join('')}
+            </div>
+          </div>
+
+          <details class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] px-3 py-2 text-xs">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-[var(--foreground)]">
+              <span>📂 近期實價登錄 ＆ 原刊登頁</span>
+              <span class="chevron-icon text-[var(--muted-foreground)]">▸</span>
+            </summary>
+            <div class="mt-2.5 pt-2 border-t border-[var(--card-border)] space-y-2 text-[var(--muted-foreground)]">
+              <ul class="space-y-1 pl-4 list-disc font-mono text-[11px]">
+                ${c.txs.map((t) => `<li>${t}</li>`).join('')}
+              </ul>
+              <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90">
+                查看原頁（${c.source}）↗
+              </a>
+            </div>
+          </details>
+        </article>
+      `).join('');
+    }
+
+    function renderMatrix() {
+      document.getElementById('matrixBody').innerHTML = MATRIX_ROWS.map((r) => `
+        <tr>
+          <td class="py-2.5 pr-3 font-semibold text-[var(--foreground)] align-top">${r.dim}</td>
+          <td class="py-2.5 px-3 border-l border-[var(--card-border)] align-top leading-relaxed ${r.w === 1 ? 'bg-[var(--primary)]/5' : ''}">${r.v1}</td>
+          <td class="py-2.5 px-3 border-l border-[var(--card-border)] align-top leading-relaxed ${r.w === 2 ? 'bg-[var(--success)]/5' : ''}">${r.v2}</td>
+          <td class="py-2.5 px-3 border-l border-[var(--card-border)] align-top leading-relaxed ${r.w === 3 ? 'bg-[var(--warning)]/5' : ''}">${r.v3}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCharts() {
+      // Chart 1: Historical Price Growth Grouped Horizontal Bars (0..90 萬/坪)
+      const hist = [
+        { label: '台北晶麒', low: 53.0, avg: 69.4, now: 78.0, gain: '+47%', color: 'var(--primary)' },
+        { label: '#2 捷運一品', low: 35.8, avg: 45.3, now: 65.2, gain: '+82%', color: 'var(--success)' },
+        { label: '#7 永安周邊', low: 50.0, avg: 61.0, now: 74.0, gain: '+48%', color: 'var(--warning)' }
+      ];
+      const maxP = 92;
+      const sx = (v) => 92 + (v / maxP) * 320;
+      let hSvg = `<svg viewBox="0 0 480 220" class="w-full h-auto select-none" role="img" aria-label="三案歷史單價漲幅對照圖">`;
+      // Grid lines
+      [30, 50, 70, 90].forEach((g) => {
+        const x = sx(g);
+        hSvg += `<line x1="${x.toFixed(1)}" y1="24" x2="${x.toFixed(1)}" y2="188" stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1"/>`;
+        hSvg += `<text x="${x.toFixed(1)}" y="206" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">${g}萬</text>`;
+      });
+      hist.forEach((d, idx) => {
+        const y = 44 + idx * 54;
+        const xLow = sx(d.low), xAvg = sx(d.avg), xNow = sx(d.now);
+        hSvg += `<text x="84" y="${y + 10}" text-anchor="end" font-size="12" font-weight="700" fill="var(--foreground)">${d.label}</text>`;
+        // Range track low -> now
+        hSvg += `<line x1="${xLow.toFixed(1)}" y1="${y + 6}" x2="${xNow.toFixed(1)}" y2="${y + 6}" stroke="${d.color}" stroke-width="7" stroke-linecap="round" opacity="0.28"/>`;
+        // Low dot
+        hSvg += `<circle cx="${xLow.toFixed(1)}" cy="${y + 6}" r="4.5" fill="var(--muted-foreground)"/>`;
+        hSvg += `<text x="${xLow.toFixed(1)}" y="${y - 4}" text-anchor="middle" font-size="10.5" fill="var(--muted-foreground)">低${d.low}</text>`;
+        // Avg tick
+        hSvg += `<circle cx="${xAvg.toFixed(1)}" cy="${y + 6}" r="3.5" fill="var(--card)" stroke="${d.color}" stroke-width="2"/>`;
+        // Now dot
+        hSvg += `<circle cx="${xNow.toFixed(1)}" cy="${y + 6}" r="6" fill="${d.color}"/>`;
+        hSvg += `<text x="${(xNow + 10).toFixed(1)}" y="${y + 10}" font-size="11.5" font-weight="700" fill="${d.color}">${d.now}萬 (${d.gain})</text>`;
+      });
+      // Legend
+      hSvg += `<text x="92" y="14" font-size="10.5" fill="var(--muted-foreground)">● 歷史低點　○ 歷史均價　● 115年行情（與低點漲幅）</text>`;
+      hSvg += `</svg>`;
+      document.getElementById('chartHistory').innerHTML = hSvg;
+
+      // Chart 2: 2026 -> 2031 -> 2036 Age Trajectory vs 20/25/30 yr lines
+      const ax = (yr) => 56 + ((yr - 2026) / 10) * 292; // 2026->56, 2031->202, 2036->348
+      const ay = (age) => 192 - ((age - 8) / 26) * 158;  // age 8->192, age 34->34
+      let aSvg = `<svg viewBox="0 0 480 220" class="w-full h-auto select-none" role="img" aria-label="未來十年屋齡老化曲線與30年老屋斷層圖">`;
+      // Danger zone above 25y
+      aSvg += `<rect x="56" y="${ay(34).toFixed(1)}" width="292" height="${(ay(25) - ay(34)).toFixed(1)}" fill="var(--error)" fill-opacity="0.07"/>`;
+      // Threshold horizontal lines (20y, 25y, 30y)
+      [
+        { age: 30, lbl: '30年老屋斷層', c: 'var(--error)' },
+        { age: 25, lbl: '25年買方濾網', c: 'var(--warning)' },
+        { age: 20, lbl: '20年黃金分界', c: 'var(--muted-foreground)' }
+      ].forEach((th) => {
+        const y = ay(th.age);
+        aSvg += `<line x1="56" y1="${y.toFixed(1)}" x2="348" y2="${y.toFixed(1)}" stroke="${th.c}" stroke-dasharray="4 3" stroke-width="1.2"/>`;
+        aSvg += `<text x="50" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="${th.c}">${th.age}年</text>`;
+      });
+      // X-axis year ticks
+      [2026, 2031, 2036].forEach((yr) => {
+        const x = ax(yr);
+        aSvg += `<line x1="${x}" y1="34" x2="${x}" y2="192" stroke="var(--border)" stroke-width="1" opacity="0.5"/>`;
+        aSvg += `<text x="${x}" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted-foreground)">${yr}${yr === 2026 ? '(今)' : yr === 2031 ? '(+5年)' : '(+10年)'}</text>`;
+      });
+      // 3 trajectories
+      const lines = [
+        { name: '#7 中和路', a0: 19.4, c: 'var(--error)', dyEnd: -4 },
+        { name: '#2 捷運一品', a0: 14.9, c: 'var(--success)', dyEnd: 4 },
+        { name: '晶麒 15F', a0: 10.8, c: 'var(--primary)', dyEnd: 4 }
+      ];
+      lines.forEach((l) => {
+        const x0 = ax(2026), y0 = ay(l.a0);
+        const x5 = ax(2031), y5 = ay(l.a0 + 5);
+        const x10 = ax(2036), y10 = ay(l.a0 + 10);
+        aSvg += `<polyline points="${x0},${y0.toFixed(1)} ${x5},${y5.toFixed(1)} ${x10},${y10.toFixed(1)}" fill="none" stroke="${l.c}" stroke-width="3" stroke-linecap="round"/>`;
+        aSvg += `<circle cx="${x0}" cy="${y0.toFixed(1)}" r="4.5" fill="${l.c}"/>`;
+        aSvg += `<circle cx="${x5}" cy="${y5.toFixed(1)}" r="4" fill="var(--card)" stroke="${l.c}" stroke-width="2.2"/>`;
+        aSvg += `<circle cx="${x10}" cy="${y10.toFixed(1)}" r="5" fill="${l.c}"/>`;
+        aSvg += `<text x="${x10 + 8}" y="${(y10 + l.dyEnd).toFixed(1)}" font-size="11" font-weight="700" fill="${l.c}">${l.name} ${(l.a0 + 10).toFixed(1)}年</text>`;
+      });
+      aSvg += `<text x="56" y="20" font-size="10.5" fill="var(--muted-foreground)">紅區＝跨過 25–30 年後銀行年限與轉手抗性放大區</text>`;
+      aSvg += `</svg>`;
+      document.getElementById('chartAge').innerHTML = aSvg;
+    }
+
+    // =========================================================================
+    // MODAL ZOOM
+    // =========================================================================
+    function openFpModal(id) {
+      const c = CASES.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById('fpModalTitle').textContent = `${c.name} — 傳統家配格局＆採光詳圖`;
+      document.getElementById('fpModalSub').textContent = `${c.sub} ｜ ${c.priceMain}`;
+      document.getElementById('fpModalCanvas').innerHTML = renderFloorplanSVG(id, 'modal');
+      document.getElementById('fpModal').classList.remove('hidden');
+    }
+    function closeFpModal() {
+      document.getElementById('fpModal').classList.add('hidden');
+    }
+    document.getElementById('fpModal').addEventListener('click', (e) => { if (e.target.id === 'fpModal') closeFpModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeFpModal(); });
+
+    // Init
+    syncThemeBtn();
+    renderCards();
+    renderMatrix();
+    renderCharts();
+    updateBidCalc();
+  </script>
+</body>
+</html>
