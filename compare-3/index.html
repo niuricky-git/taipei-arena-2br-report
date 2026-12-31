@@ -180,9 +180,9 @@
           <div class="space-y-2">
             <div class="flex items-baseline justify-between text-xs">
               <label for="bidSlider" class="font-semibold text-[var(--foreground)]">你的預計總出價（含坡平車位 #244）</label>
-              <span id="bidDisplay" class="text-xl font-extrabold font-mono tabular-nums text-[var(--primary)]">2,060 萬</span>
+              <span id="bidDisplay" class="text-xl font-extrabold font-mono tabular-nums text-[var(--primary)]">2,040 萬</span>
             </div>
-            <input id="bidSlider" type="range" min="2000" max="2220" step="10" value="2060" class="w-full cursor-pointer" oninput="updateBidCalc()" />
+            <input id="bidSlider" type="range" min="2000" max="2220" step="10" value="2040" class="w-full cursor-pointer" oninput="updateBidCalc()" />
             <div class="flex justify-between text-[11px] font-mono text-[var(--muted-foreground)]">
               <span>2,000萬</span>
               <span>競價2,040</span>
@@ -190,16 +190,27 @@
               <span>16F實登2,128</span>
               <span>2,220萬</span>
             </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[11px]">
+              <button type="button" onclick="applyBidPreset(2040, 'high')" class="px-2.5 py-1 rounded-lg bg-[var(--primary)]/12 text-[var(--primary)] border border-[var(--primary)]/40 font-semibold hover:opacity-85 cursor-pointer">
+                📌 房仲試算版：2,040−280＝1,760萬 (73.51萬/坪)
+              </button>
+              <button type="button" onclick="applyBidPreset(2040, 'deep')" class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium cursor-pointer">
+                若B4–B6(250萬)→1,790萬
+              </button>
+              <button type="button" onclick="applyBidPreset(2100, 'high')" class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium cursor-pointer">
+                上限2,100萬
+              </button>
+            </div>
           </div>
 
           <div class="space-y-1.5 text-xs">
             <div class="font-semibold text-[var(--foreground)]">車位 #244 所在樓層（影響車位價值）</div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="btnParkHigh" onclick="setParkTier('high')" class="px-3 py-2 rounded-xl border font-semibold cursor-pointer transition">
-                B1–B3 搶手坡平<div class="text-[11px] font-normal opacity-80">實登估 280 萬</div>
+                B1–B3 搶手坡平<div class="text-[11px] font-normal opacity-80">房仲／實登估 280 萬</div>
               </button>
               <button type="button" id="btnParkDeep" onclick="setParkTier('deep')" class="px-3 py-2 rounded-xl border font-semibold cursor-pointer transition">
-                B4–B6 深層坡平<div class="text-[11px] font-normal opacity-80">實登估 250 萬</div>
+                B4–B6 深層坡平<div class="text-[11px] font-normal opacity-80">保守實登估 250 萬</div>
               </button>
             </div>
           </div>
@@ -222,33 +233,33 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3">
               <div class="text-[11px] text-[var(--muted-foreground)]">拆算純屋總價</div>
-              <div id="outHouseTotal" class="text-lg font-extrabold font-mono tabular-nums text-[var(--foreground)] mt-0.5">1,780 萬</div>
-              <div id="outParkVal" class="text-[11px] text-[var(--muted-foreground)]">扣車位 280 萬</div>
+              <div id="outHouseTotal" class="text-lg font-extrabold font-mono tabular-nums text-[var(--foreground)] mt-0.5">1,760 萬</div>
+              <div id="outParkVal" class="text-[11px] text-[var(--muted-foreground)]">扣B1–B3車位 280 萬</div>
             </div>
             <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3">
               <div class="text-[11px] text-[var(--muted-foreground)]">拆算屋單價 (23.94坪)</div>
-              <div id="outUnitPrice" class="text-lg font-extrabold font-mono tabular-nums text-[var(--primary)] mt-0.5">74.35 萬</div>
-              <div class="text-[11px] text-[var(--muted-foreground)]">115年2房均 78萬</div>
+              <div id="outUnitPrice" class="text-lg font-extrabold font-mono tabular-nums text-[var(--primary)] mt-0.5">73.52 萬</div>
+              <div id="outUnitSub" class="text-[11px] text-[var(--muted-foreground)]">1760÷23.94＝73.517</div>
             </div>
             <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3">
               <div class="text-[11px] text-[var(--muted-foreground)]">比正樓上 16F 實登</div>
-              <div id="outVs16F" class="text-lg font-extrabold font-mono tabular-nums text-[var(--success)] mt-0.5">-68 萬</div>
+              <div id="outVs16F" class="text-lg font-extrabold font-mono tabular-nums text-[var(--success)] mt-0.5">-88 萬</div>
               <div class="text-[11px] text-[var(--muted-foreground)]">16F實登 2,128萬</div>
             </div>
             <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3">
               <div class="text-[11px] text-[var(--muted-foreground)]">30年8成實質月付</div>
-              <div id="outMonthly" class="text-lg font-extrabold font-mono tabular-nums text-[var(--foreground)] mt-0.5">6.26 萬</div>
+              <div id="outMonthly" class="text-lg font-extrabold font-mono tabular-nums text-[var(--foreground)] mt-0.5">6.20 萬</div>
               <div id="outMonthlySub" class="text-[11px] text-[var(--muted-foreground)]">利率2.2%・自用計</div>
             </div>
           </div>
 
           <div id="calcAdviceBox" class="rounded-xl p-3.5 border text-xs leading-relaxed"></div>
 
-          <!-- 3-Way Monthly Cashflow Comparison Bar -->
+          <!-- 4-Bar Monthly Cashflow Comparison (incl. Pure-House Ex-Parking Apples-to-Apples) -->
           <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3.5 space-y-2 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-[var(--foreground)]">💳 30 年房貸實質月付橫向比較（皆以 8 成貸、利率 2.2% 試算）</span>
-              <span class="text-[11px] text-[var(--muted-foreground)]">含兩房議價預估價</span>
+              <span class="font-bold text-[var(--foreground)]">💳 30 年房貸月付橫向比較（含車位版 vs 純屋拆車 280 萬蘋果對蘋果版）</span>
+              <span class="text-[11px] text-[var(--muted-foreground)]">8成貸・2.2%</span>
             </div>
             <div id="monthlyBars" class="space-y-2"></div>
           </div>
@@ -386,10 +397,10 @@
             <strong class="text-[var(--foreground)]">中高黃金層</strong>（無遮景觀、避開頂樓西曬）。以 16F(-0.35%)、18F(-1%)、22F(-2.5%) 三筆實登還原純屋 78.3 萬/坪＋坡平車 265 萬。
           </div>
           <div class="pt-1 border-t border-[var(--card-border)] flex items-baseline justify-between">
-            <span class="text-[var(--muted-foreground)]">實登樓層基準價</span>
-            <span class="font-mono font-extrabold text-sm text-[var(--primary)]">2,140 萬</span>
+            <span class="text-[var(--muted-foreground)]">實登樓層基準（含車 / 純屋）</span>
+            <span class="font-mono font-extrabold text-sm text-[var(--primary)]">2,140 / 1,860 萬</span>
           </div>
-          <div class="text-[11px] text-[var(--success)] font-semibold">截圖 2,040 萬＝比實登折價 -4.7%（現賺折讓）</div>
+          <div class="text-[11px] text-[var(--success)] font-semibold">房仲拆車280：2,040−280＝1,760萬（73.51萬/坪，比純屋實登折 -5.4%）</div>
         </div>
 
         <div class="rounded-xl bg-[var(--background)] border border-[var(--success)]/40 p-3.5 space-y-1.5">
@@ -425,14 +436,17 @@
 
       <!-- Interactive Controls -->
       <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
-        <div class="lg:col-span-5 space-y-2">
-          <div class="font-semibold text-[var(--foreground)]">1. 買進價格基準口徑</div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" id="btnRoiFair" onclick="setRoiBasis('fair')" class="px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center">
-              📐 實登基準<div class="text-[10px] font-normal opacity-80">2140/1620/1988</div>
+        <div class="lg:col-span-6 space-y-2">
+          <div class="font-semibold text-[var(--foreground)]">1. 買進價格基準口徑（含「晶麒扣車 280 萬＝純屋 1,760 萬」純屋版）</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button type="button" id="btnRoiExPark" onclick="setRoiBasis('exPark')" class="px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center">
+              🏷️ 晶麒拆屋1760<div class="text-[10px] font-normal opacity-80">1760/1660/1850</div>
             </button>
             <button type="button" id="btnRoiReal" onclick="setRoiBasis('real')" class="px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center">
-              🤝 預期談成<div class="text-[10px] font-normal opacity-80">2040/1660/1850</div>
+              🤝 含車2040版<div class="text-[10px] font-normal opacity-80">2040/1660/1850</div>
+            </button>
+            <button type="button" id="btnRoiFair" onclick="setRoiBasis('fair')" class="px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center">
+              📐 實登基準<div class="text-[10px] font-normal opacity-80">2140/1620/1988</div>
             </button>
             <button type="button" id="btnRoiMid" onclick="setRoiBasis('mid')" class="px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center">
               🎯 晶麒2080<div class="text-[10px] font-normal opacity-80">2080/1660/1850</div>
@@ -440,7 +454,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-3 space-y-2">
+        <div class="lg:col-span-2 space-y-2">
           <div class="flex items-baseline justify-between">
             <label for="roiGrowthSlider" class="font-semibold text-[var(--foreground)]">2. 預估年漲幅</label>
             <span id="roiGrowthDisplay" class="font-mono font-extrabold text-base text-[var(--primary)]">3.0% / 年</span>
@@ -538,11 +552,11 @@
 
           <div class="rounded-xl bg-[var(--background)] border border-[var(--primary)]/45 p-3.5 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-[var(--foreground)]">② 台北晶麒 15F A3（23.94坪無裝潢＋坡平車位）</span>
-              <span class="font-mono font-bold text-[var(--primary)]">現況扣管實拿 3.66 萬 ｜ 實質毛投 2.05%–2.15%</span>
+              <span class="font-bold text-[var(--foreground)]">② 台北晶麒 15F A3（含車 2,040 萬 ／ 拆車 280＝純屋 1,760 萬）</span>
+              <span class="font-mono font-bold text-[var(--primary)]">含車毛投 2.15% ｜ 純屋毛投 2.17%</span>
             </div>
             <div class="h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-              <div class="h-full rounded-full bg-[var(--primary)]" style="width:82%"></div>
+              <div class="h-full rounded-full bg-[var(--primary)]" style="width:83%"></div>
             </div>
             <!-- 3-Tier Verified Community Rent Table -->
             <div class="rounded-lg bg-[var(--card)] border border-[var(--card-border)] p-2.5 space-y-1.5 text-[11px]">
@@ -551,12 +565,12 @@
                 <div class="p-2 rounded bg-[var(--background)] border border-[var(--primary)]/40">
                   <div class="font-bold text-[var(--primary)]">🔧 未裝潢（15F 本戶）</div>
                   <div class="font-mono font-bold text-[var(--foreground)] mt-0.5">屋 3.3–3.4 萬含管</div>
-                  <div class="text-[10px] text-[var(--muted-foreground)]">不報稅｜交屋原況租 3.3 萬、15F 估 3.4 萬 → 扣管＋車實拿 <strong class="text-[var(--foreground)]">3.66 萬</strong></div>
+                  <div class="text-[10px] text-[var(--muted-foreground)]">不報稅｜純屋扣管實拿 <strong class="text-[var(--foreground)]">3.18萬</strong>（對 1,760萬毛投 <strong class="text-[var(--primary)]">2.17%</strong>）；加車實拿 <strong class="text-[var(--foreground)]">3.66萬</strong>（對 2,040萬 2.15%）</div>
                 </div>
                 <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]">
                   <div class="font-bold text-[var(--foreground)]">✨ 有裝潢（同棟 14F）</div>
                   <div class="font-mono font-bold text-[var(--foreground)] mt-0.5">屋 3.8 萬含管</div>
-                  <div class="text-[10px] text-[var(--muted-foreground)]">不報稅｜扣管＋車實拿 <strong class="text-[var(--foreground)]">4.06 萬</strong>，但須先砸 80–120 萬裝潢現金</div>
+                  <div class="text-[10px] text-[var(--muted-foreground)]">不報稅｜純屋扣管實拿 <strong class="text-[var(--foreground)]">3.58萬</strong>／加車 <strong class="text-[var(--foreground)]">4.06萬</strong>，但須先砸 80–120 萬裝潢現金</div>
                 </div>
                 <div class="p-2 rounded bg-[var(--background)] border border-[var(--warning)]/40">
                   <div class="font-bold text-[var(--warning)]">📑 精裝＋租補報稅</div>
@@ -564,9 +578,12 @@
                   <div class="text-[10px] text-[var(--muted-foreground)]">唯一開放租補｜多收 2 千/月易被所得稅吃光，且影響自用稅務資格</div>
                 </div>
               </div>
+              <div class="text-[10px] text-[var(--muted-foreground)] pt-0.5">
+                💡 拆算洞見：坡平車位若算 <strong class="text-[var(--foreground)]">280 萬</strong>，單租鄰居實拿 4,750/月＝毛投 <strong class="text-[var(--foreground)]">2.04%</strong>（淨投 1.74%），反而微微拉低總投報；把車位抽掉看純屋 <strong class="text-[var(--primary)]">1,760 萬（73.51 萬/坪）</strong>，毛投會由 2.15% 微升至 <strong class="text-[var(--primary)]">2.17%</strong>，仍略遜於 #2 捷運一品實登價的 2.31%–2.37%。
+              </div>
             </div>
             <div class="text-[var(--muted-foreground)]">
-              <strong class="text-[var(--foreground)]">去化仍最快（年換手 5.2%）</strong>，貼實登 1–2 月必售；但扣除「含管理費 2,655＋未裝潢」後，單靠收租毛投報並無原本想像高，買點完全靠壓低入手價與長期屋齡優勢。
+              <strong class="text-[var(--foreground)]">去化仍最快（年換手 5.2%）</strong>，貼實登 1–2 月必售；買點主要在「拆屋 73.51 萬/坪折讓安全邊際＋10.8 年屋齡最年輕」。
             </div>
           </div>
 
@@ -1059,8 +1076,8 @@
         borderCls: 'border-[var(--primary)]/55',
         name: '台北晶麒 15F A3',
         sub: '台北市萬華區康定路 103 號 15 樓之 2',
-        priceMain: '競價 2,040–2,100 萬',
-        priceSub: '開 2,300 萬（12/28 降 200 萬）｜含坡平車位 #244（拆屋 1,760–1,820 萬）',
+        priceMain: '2,040 萬含車｜拆屋 1,760 萬',
+        priceSub: '開 2,300 萬（12/28降200）｜房仲拆車 280：2,040−280＝1,760 萬（73.51 萬/坪）',
         realAnchor: '正樓上 16F 實登 2,128 萬（78.5 萬/坪）；同線 6F 2,180 萬（79.4 萬/坪）',
         commute: '走龍山寺 7 分 → 小巨蛋 17 分（合計 24 分 🏆）',
         specs: ['總 34.13 坪（屋 23.94）', '主建 13.31＋陽 1.88', '屋齡 10.8 年 🏆', '現況無裝潢・管理費 2,655/月'],
@@ -1132,14 +1149,14 @@
 
     const MATRIX_ROWS = [
       { dim: '門牌與通勤', v1: '🏆 台北市萬華區<br>走龍山寺 7 分＋捷 17 分＝<strong>24 分最速</strong>', v2: '新北中和（南勢角）<br>走 8 分＋捷 27 分＝35 分（起點站有位坐）', v3: '新北中和（永安／四號公園）<br>走 7 分＋捷 22 分＝29 分', w: 1 },
-      { dim: '價格與實登差', v1: '開 2,300 萬（12/28 降 200）<br>競價 <strong>2,040–2,100 萬</strong>（低於實登樓層基準 2,140 萬，但<span class="text-[var(--warning)]">無裝潢</span>）', v2: '開 1,828 萬（已降 122）<br>實登基準 1,620 萬，<strong class="text-[var(--success)]">須砍回 1,620–1,680 萬才划算</strong>', v3: '開 1,898 萬（<strong>70.9 萬/坪</strong>）<br>低於同 11F 實登 73.9 萬/坪，估談 1,800–1,860 萬', w: 2 },
+      { dim: '價格與實登差', v1: '開 2,300 萬｜競價 <strong>2,040 萬含車</strong><br>房仲拆車 280：<strong>1,760 萬（73.51 萬/坪）</strong>，比純屋實登 1,860 萬折 -5.4%（留意 <span class="text-[var(--warning)]">無裝潢</span>）', v2: '開 1,828 萬（已降 122）<br>實登基準 1,620 萬，<strong class="text-[var(--success)]">須砍回 1,620–1,680 萬才划算</strong>', v3: '開 1,898 萬（<strong>70.9 萬/坪</strong>）<br>低於同 11F 實登 73.9 萬/坪，估談 1,800–1,860 萬', w: 2 },
       { dim: '室內實坪／公設', v1: '屋 23.94 坪｜主 13.31＋陽 1.88<br><span class="text-[var(--warning)]">公設比 36.6% 最高</span>', v2: '屋 23.97 坪｜主 14.09＋陽 1.05<br>公設比約 31.3%（方正好擺）', v3: '🏆 屋 26.79 坪｜<strong>主 16.96＋陽 2.08</strong><br><strong class="text-[var(--success)]">公設僅 26.4%，比晶麒多 3.65 坪實坪!</strong>', w: 3 },
       { dim: '格局與採光', v1: '<span class="text-[var(--warning)]">格局 ~24/40（最大弱項）</span><br>非邊間單面朝東・暗廳暗衛・陽台穿右臥', v2: '🏆 <strong class="text-[var(--success)]">格局 34/40（最均衡）</strong><br>邊間雙面明廳＋雙臥開窗・一層 4 戶', v3: '🏆 <strong class="text-[var(--success)]">格局 34/40（最寬敞）</strong><br>北東雙面大景觀明廳・一層僅 3 戶（留意次臥外移）', w: 2 },
       { dim: '廚房與抽油煙機', v1: '<span class="text-[var(--error)] font-bold">🔴 無抽油煙機＋電陶爐無明火</span><br>內側無對外排煙孔＋無窗暗廳，煎炒油煙直竄沙發窗簾，僅適外食／水煮／氣炸', v2: '🏆 <strong class="text-[var(--success)]">唯一獨立封閉開窗廚房</strong><br>標準天然瓦斯＋排油煙機直排後陽台，拉門一關油煙完全不進客廳', v3: '<strong class="text-[var(--foreground)]">半獨立標準廚房（有排煙）</strong><br>正常烹飪排煙＋客廳北東雙面開窗對流佳，不卡味', w: 2 },
       { dim: '車位單賣＆單租', v1: '🏆 <strong>含坡平 #244（10.19 坪）</strong><br>法定車位限賣社區內，但 687 戶搶 410 格超搶手（賣 250–280 萬／單租 5,000–5,500/月）', v2: '無車位（總價低好入手，但少掉有車買方）', v3: '無車位（永安周邊車位難找且貴）', w: 1 },
       { dim: '過往上漲幅度', v1: '2018 谷底 53 萬 → 115 年 76.8–80.1 萬<br>谷底反彈 <strong>+45–51%</strong>（相對早期高點較溫和）', v2: '🏆 歷史低 35.8 萬 → 近一年 <strong>65.2 萬/坪</strong><br>低點起漲 <strong>+82%</strong>、較長均 +44%，穩健創高', v3: '2018 約 48–52 萬 → 115 年 72–85 萬<br>近 6–8 年漲 <strong>+35–50%</strong>，雙和剛需蛋黃穩', w: 2 },
       { dim: '未來 10 年屋齡線', v1: '🏆 <strong>10.8 年 → 10 年後僅 20.8 年</strong><br>仍在 20 年內青壯年鋼骨黃金帶，萬華最保值', v2: '14.9 年 → 5 年後 19.9 年、10 年後 24.9 年<br>5 年內穩健，第 10 年逼近 25 年線', v3: '<span class="text-[var(--error)] font-bold">🔴 19.4 年 → 10 年後 29.4 年！</span><br>直撞 30 年老屋斷層線，買方濾網淘汰＋修繕折舊大', w: 1 },
-      { dim: '實測租金＆投報', v1: '<strong>本戶未裝潢：屋 3.3–3.4 萬含管</strong>(不報稅)＋車＝扣管實拿 <strong>3.66 萬/月（毛投 2.05–2.15%）</strong><br><span class="text-[11px] text-[var(--muted-foreground)]">有裝潢 14F 3.8 萬含管；4.0 萬含管才開放租補報稅</span>', v2: '🏆 實測兩房 <strong>3.0–3.4 萬/月</strong><br><strong class="text-[var(--success)]">實登毛投 2.31%–2.37% 反超晶麒未裝潢!</strong>', v3: '永安大兩房 <strong>3.2–3.6 萬/月</strong><br>毛投報 2.05%–2.21%（小家庭長租穩）', w: 2 },
+      { dim: '實測租金＆投報', v1: '<strong>未裝潢屋 3.4萬含管</strong>(扣屋管實拿 3.18萬)：<br>純屋 <strong>1,760萬毛投 2.17%</strong>｜含車 2,040萬(實拿 3.66萬)毛投 <strong>2.15%</strong><br><span class="text-[11px] text-[var(--muted-foreground)]">有裝潢 14F 3.8萬含管；4.0萬含管才開放租補報稅</span>', v2: '🏆 實測兩房 <strong>3.0–3.4 萬/月</strong><br><strong class="text-[var(--success)]">實登毛投 2.31%–2.37%（純屋也贏晶麒!）</strong>', v3: '永安大兩房 <strong>3.2–3.6 萬/月</strong><br>毛投報 2.05%–2.21%（小家庭長租穩）', w: 2 },
       { dim: '去化速度・流動性', v1: '🏆 <strong>變現最快（年換手 ~5.2%）</strong><br>北市十大熱銷社區，貼實登秒殺；惟 60–70 戶在售難創高', v2: '<strong>稀缺穩賣（在售僅 1–4 戶）</strong><br>無同社區自相殘殺，貼實登去化順', v3: '現靠實坪去化穩；<span class="text-[var(--warning)]">5–10 年後過 25 年賣期拉長</span>', w: 1 },
       { dim: '管理費／單純度', v1: '2,655 元/月（屋 90×23.94＝2,155＋車 500）<br><span class="text-[var(--warning)]">687 戶・單層 15 戶 3 梯較雜</span>', v2: '24H 警衛管理・<strong>一層 4 戶極單純</strong>', v3: '🏆 2,277 元/月・<strong>一層僅 3 戶最單純</strong>', w: 3 },
       { dim: '謄本用途核對', v1: '✅ <strong>住家用／集合住宅</strong>（商4土地，非事務所）', v2: '✅ 純住宅大樓（制震宅）', v3: '✅ 純住宅大樓（確認次臥外移現況）', w: 0 },
@@ -1163,14 +1180,21 @@
 
     function setParkTier(t) { parkTier = t; updateBidCalc(); }
     function setParkUse(u) { parkUse = u; updateBidCalc(); }
+    function applyBidPreset(bidVal, tier) {
+      document.getElementById('bidSlider').value = String(bidVal);
+      parkTier = tier;
+      updateBidCalc();
+    }
 
     function updateBidCalc() {
       const bid = parseInt(document.getElementById('bidSlider').value, 10);
       const parkVal = parkTier === 'high' ? 280 : 250;
       const houseTotal = bid - parkVal;
       const unitPrice = houseTotal / 23.94;
+      const unitTrunc = (Math.floor(unitPrice * 100) / 100).toFixed(2);
       const diff16F = bid - 2128;
       const rawMonthly = calcMonthlyPayment(bid);
+      const houseMonthly = calcMonthlyPayment(houseTotal);
       const netRentSub = parkUse === 'rent' ? 4500 : 0;
       const effMonthly = Math.max(0, rawMonthly - netRentSub);
 
@@ -1186,12 +1210,13 @@
       document.getElementById('outHouseTotal').textContent = `${houseTotal.toLocaleString()} 萬`;
       document.getElementById('outParkVal').textContent = `扣${parkTier === 'high' ? 'B1–B3' : 'B4–B6'}車位 ${parkVal} 萬`;
       document.getElementById('outUnitPrice').textContent = `${unitPrice.toFixed(2)} 萬`;
+      document.getElementById('outUnitSub').textContent = `${houseTotal}÷23.94＝${unitPrice.toFixed(3)}（捨去 ${unitTrunc}）`;
       const vsEl = document.getElementById('outVs16F');
       vsEl.textContent = diff16F <= 0 ? `${diff16F} 萬` : `+${diff16F} 萬`;
       vsEl.className = `text-lg font-extrabold font-mono tabular-nums mt-0.5 ${diff16F <= -30 ? 'text-[var(--success)]' : diff16F <= 0 ? 'text-[var(--warning)]' : 'text-[var(--error)]'}`;
 
       document.getElementById('outMonthly').textContent = `${(effMonthly / 10000).toFixed(2)} 萬`;
-      document.getElementById('outMonthlySub').textContent = parkUse === 'rent' ? `原${(rawMonthly / 10000).toFixed(2)}萬－車租4,500` : '8成30年・利率2.2%';
+      document.getElementById('outMonthlySub').textContent = parkUse === 'rent' ? `原${(rawMonthly / 10000).toFixed(2)}萬－車租4,500` : `純屋月付 ${(houseMonthly / 10000).toFixed(2)} 萬`;
 
       // Traffic-light decision logic
       const greenLimit = parkTier === 'high' ? 2100 : 2070;
@@ -1203,7 +1228,7 @@
         badge.textContent = '🟢 值得進場試水溫（低於同線實登）';
         badge.className = 'self-start md:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--success)]/15 text-[var(--success)]';
         advice.className = 'rounded-xl p-3.5 border border-[var(--success)]/50 bg-[var(--success)]/8 text-xs leading-relaxed text-[var(--foreground)]';
-        advice.innerHTML = `<strong class="text-[var(--success)]">🟢 理性進場區間：</strong>拆算單價 <strong>${unitPrice.toFixed(2)} 萬/坪</strong>，仍明顯低於正樓上 16F 實登（78.5 萬/坪）與社區近半年均價（78 萬/坪），等於先把「暗廳＋單層 15 戶」的抗性折讓賺進口袋。只要現場看過採光可接受且確認車位樓層，這個價格跟進不吃虧！`;
+        advice.innerHTML = `<strong class="text-[var(--success)]">🟢 理性進場區間：</strong>拆算純屋 <strong>${houseTotal.toLocaleString()} 萬（${unitTrunc}–${unitPrice.toFixed(2)} 萬/坪）</strong>，低於正樓上 16F 實登（78.5 萬/坪）與社區近半年均價（78 萬/坪），先把「暗廳＋無排煙＋單層 15 戶」折讓賺進口袋。<span class="text-[var(--warning)] font-semibold">⚠️ 提醒：車位抓 280 萬須確認 #244 在 B1–B3（若在 B5–B6 實值 250 萬，純屋實質為 ${(bid - 250).toLocaleString()} 萬＝${((bid - 250) / 23.94).toFixed(2)} 萬/坪），且本戶無裝潢自住須另抓 60–120 萬整理費。</span>`;
       } else if (bid <= redLimit) {
         badge.textContent = '🟡 逼近上限（謹慎勿再追高）';
         badge.className = 'self-start md:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--warning)]/15 text-[var(--warning)]';
@@ -1213,17 +1238,18 @@
         badge.textContent = '🔴 超過紅線（建議直接放生！）';
         badge.className = 'self-start md:self-auto px-3 py-1 rounded-full text-xs font-bold bg-[var(--error)]/15 text-[var(--error)]';
         advice.className = 'rounded-xl p-3.5 border border-[var(--error)]/50 bg-[var(--error)]/8 text-xs leading-relaxed text-[var(--foreground)]';
-        advice.innerHTML = `<strong class="text-[var(--error)]">🔴 紅燈停手：</strong>總價 <strong>${bid.toLocaleString()} 萬</strong>（拆屋 ${unitPrice.toFixed(2)} 萬/坪）已失去撿便宜優勢！拿這個預算不如回頭談 <strong>#2 捷運一品（1,650–1,720 萬，省 400+ 萬享邊間明廳＋獨立廚）</strong>，或直接鎖定西門 <strong>《有富正旺 7F》（格局 38/40！）／《康HOME》</strong>新釋出。`;
+        advice.innerHTML = `<strong class="text-[var(--error)]">🔴 紅燈停手：</strong>總價 <strong>${bid.toLocaleString()} 萬</strong>（拆屋 ${unitPrice.toFixed(2)} 萬/坪）已失去撿便宜優勢！拿這個預算不如回頭談 <strong>#2 捷運一品（1,620–1,680 萬，省 400+ 萬享邊間明廳＋獨立排煙廚）</strong>，或直接鎖定西門 <strong>《有富正旺 7F》（格局 38/40！）／《康HOME》</strong>新釋出。`;
       }
 
-      // 3-Way Monthly Cashflow Bars
-      const pmt2 = calcMonthlyPayment(1680);
+      // 4-Bar Monthly Cashflow Comparison (incl. Pure-House Ex-Parking)
+      const pmt2 = calcMonthlyPayment(1660);
       const pmt7 = calcMonthlyPayment(1850);
-      const maxPmt = Math.max(effMonthly, pmt2, pmt7, 68000);
+      const maxPmt = Math.max(effMonthly, houseMonthly, pmt2, pmt7, 68000);
       const rows = [
-        { name: `① 台北晶麒 15F (${bid}萬${parkUse === 'rent' ? '・扣車租' : ''})`, val: effMonthly, cls: 'bg-[var(--primary)]' },
-        { name: '② #2 捷運一品 9F (估成交 1,680 萬)', val: pmt2, cls: 'bg-[var(--success)]' },
-        { name: '③ #7 中和路 11F (估成交 1,850 萬)', val: pmt7, cls: 'bg-[var(--warning)]' }
+        { name: `①-A 台北晶麒 15F 含車位 (${bid}萬${parkUse === 'rent' ? '・扣車租' : ''})`, val: effMonthly, cls: 'bg-[var(--primary)]' },
+        { name: `①-B 台北晶麒 15F 純屋拆算 (${houseTotal}萬・扣車${parkVal}萬＝${unitTrunc}萬/坪)`, val: houseMonthly, cls: 'bg-[var(--primary)]/60' },
+        { name: '② #2 捷運一品 9F 無車 (實登議價 1,660 萬)', val: pmt2, cls: 'bg-[var(--success)]' },
+        { name: '③ #7 中和路 11F 無車 (開價微議 1,850 萬)', val: pmt7, cls: 'bg-[var(--warning)]' }
       ];
       document.getElementById('monthlyBars').innerHTML = rows.map((r) => `
         <div class="space-y-1">
@@ -1388,29 +1414,60 @@
     // =========================================================================
     // INTERACTIVE REAL-PRICE + FLOOR + APPRECIATION ROI MODEL
     // =========================================================================
-    let roiBasis = 'real';   // 'fair' | 'real' | 'mid'
+    let roiBasis = 'real';   // 'exPark' | 'real' | 'fair' | 'mid'
     let roiYears = 10;       // 5 | 10
     let roiAgeAdj = false;   // false (flat) | true (age depreciation penalty)
     let jqRentMode = 'bare'; // 'bare' (15F未裝潢 3.4萬含管) | 'reno' (14F精裝 3.8萬含管+100萬) | 'tax' (精裝租補 4.0萬含管+100萬+稅)
 
     const JQ_RENT_MODES = {
-      bare: { label: '現況未裝潢・實拿3.66萬/月', surfaceMo: 3.925, mgmtMo: 0.2655, reno: 0, extraTaxYr: 0.0 },
-      reno: { label: '砸100萬精裝・實拿4.06萬/月', surfaceMo: 4.325, mgmtMo: 0.2655, reno: 100, extraTaxYr: 0.0 },
-      tax:  { label: '精裝+租補報稅・實拿4.26萬', surfaceMo: 4.525, mgmtMo: 0.2655, reno: 100, extraTaxYr: 3.0 }
+      bare: {
+        labelIncl: '現況未裝潢・含車實拿3.66萬',
+        labelEx:   '房仲拆車280(73.51萬/坪)・純屋實拿3.18萬',
+        surfaceIncl: 3.925, mgmtIncl: 0.2655,
+        surfaceEx:   3.400, mgmtEx:   0.2155,
+        reno: 0, extraTaxYr: 0.0
+      },
+      reno: {
+        labelIncl: '砸100萬精裝・含車實拿4.06萬',
+        labelEx:   '砸100萬精裝・純屋實拿3.58萬',
+        surfaceIncl: 4.325, mgmtIncl: 0.2655,
+        surfaceEx:   3.800, mgmtEx:   0.2155,
+        reno: 100, extraTaxYr: 0.0
+      },
+      tax: {
+        labelIncl: '精裝+租補報稅・含車實拿4.26萬',
+        labelEx:   '精裝+租補報稅・純屋實拿3.78萬',
+        surfaceIncl: 4.525, mgmtIncl: 0.2655,
+        surfaceEx:   4.000, mgmtEx:   0.2155,
+        reno: 100, extraTaxYr: 3.0
+      }
     };
 
     const ROI_ITEMS = [
       {
         id: 'jingqi15',
-        name: '① 台北晶麒 15F A3',
-        floorTag: '15F/26F・含坡平',
+        name: '①-A 台北晶麒 15F（含車位）',
+        floorTag: '15F/26F・含坡平280萬',
         colorCls: 'text-[var(--primary)]',
         bgCls: 'bg-[var(--primary)]/6',
         fair: 2140,
-        prices: { fair: 2140, real: 2040, mid: 2080 },
+        prices: { fair: 2140, real: 2040, mid: 2080, exPark: 2040 },
         surfaceMo: 3.925,
         mgmtMo: 0.2655,
         taxYr: 1.8,
+        agePenalty: 0.0
+      },
+      {
+        id: 'jingqi15_ex',
+        name: '①-B 台北晶麒 15F（扣車280純屋）',
+        floorTag: '2040−280＝1,760萬・73.51萬/坪',
+        colorCls: 'text-[var(--primary)]',
+        bgCls: 'bg-[var(--primary)]/8',
+        fair: 1860,
+        prices: { fair: 1860, real: 1760, mid: 1800, exPark: 1760 },
+        surfaceMo: 3.400,
+        mgmtMo: 0.2155,
+        taxYr: 1.5,
         agePenalty: 0.0
       },
       {
@@ -1420,7 +1477,7 @@
         colorCls: 'text-[var(--success)]',
         bgCls: 'bg-[var(--success)]/6',
         fair: 1620,
-        prices: { fair: 1620, real: 1660, mid: 1660 },
+        prices: { fair: 1620, real: 1660, mid: 1660, exPark: 1660 },
         surfaceMo: 3.20,
         mgmtMo: 0.0,
         taxYr: 1.1,
@@ -1433,7 +1490,7 @@
         colorCls: 'text-[var(--warning)]',
         bgCls: 'bg-[var(--warning)]/6',
         fair: 1988,
-        prices: { fair: 1988, real: 1850, mid: 1850 },
+        prices: { fair: 1988, real: 1850, mid: 1850, exPark: 1850 },
         surfaceMo: 3.40,
         mgmtMo: 0.0,
         taxYr: 1.2,
@@ -1449,12 +1506,14 @@
     function computeRoiRow(item, baseGrowthPct) {
       const P = item.prices[roiBasis];
       const V0 = item.fair;
-      const jqCfg = item.id === 'jingqi15' ? JQ_RENT_MODES[jqRentMode] : null;
-      const surfaceMo = jqCfg ? jqCfg.surfaceMo : item.surfaceMo;
-      const mgmtMo = jqCfg ? jqCfg.mgmtMo : item.mgmtMo;
+      const isJqIncl = item.id === 'jingqi15';
+      const isJqEx = item.id === 'jingqi15_ex';
+      const jqCfg = (isJqIncl || isJqEx) ? JQ_RENT_MODES[jqRentMode] : null;
+      const surfaceMo = isJqIncl ? jqCfg.surfaceIncl : isJqEx ? jqCfg.surfaceEx : item.surfaceMo;
+      const mgmtMo = isJqIncl ? jqCfg.mgmtIncl : isJqEx ? jqCfg.mgmtEx : item.mgmtMo;
       const reno = jqCfg ? jqCfg.reno : 0;
       const extraTaxYr = jqCfg ? jqCfg.extraTaxYr : 0;
-      const subTag = jqCfg ? jqCfg.label : `${item.floorTag}`;
+      const subTag = isJqIncl ? jqCfg.labelIncl : isJqEx ? jqCfg.labelEx : `${item.floorTag}`;
 
       const cap = P + reno;
       const takeHomeMo = surfaceMo - mgmtMo;
@@ -1491,8 +1550,9 @@
 
       const activeBtn = 'border-[var(--primary)] bg-[var(--primary)]/12 text-[var(--primary)]';
       const idleBtn = 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-      document.getElementById('btnRoiFair').className = `px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center ${roiBasis === 'fair' ? activeBtn : idleBtn}`;
+      document.getElementById('btnRoiExPark').className = `px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center ${roiBasis === 'exPark' ? activeBtn : idleBtn}`;
       document.getElementById('btnRoiReal').className = `px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center ${roiBasis === 'real' ? activeBtn : idleBtn}`;
+      document.getElementById('btnRoiFair').className = `px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center ${roiBasis === 'fair' ? activeBtn : idleBtn}`;
       document.getElementById('btnRoiMid').className = `px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-center ${roiBasis === 'mid' ? activeBtn : idleBtn}`;
       document.getElementById('btnRoi5y').className = `px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition whitespace-nowrap ${roiYears === 5 ? activeBtn : idleBtn}`;
       document.getElementById('btnRoi10y').className = `px-1.5 py-2 rounded-xl border font-semibold cursor-pointer transition whitespace-nowrap ${roiYears === 10 ? activeBtn : idleBtn}`;
@@ -1502,11 +1562,16 @@
       document.getElementById('btnJqReno').className = `px-2.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-left ${jqRentMode === 'reno' ? activeBtn : idleBtn}`;
       document.getElementById('btnJqTax').className = `px-2.5 py-2 rounded-xl border font-semibold cursor-pointer transition text-left ${jqRentMode === 'tax' ? activeBtn : idleBtn}`;
 
-      const rows = ROI_ITEMS.map((it) => computeRoiRow(it, baseGrowth));
+      // In 'exPark' mode show focused 3 pure-house rows; in 'real'/'fair'/'mid' show BOTH incl-parking & ex-parking 1760 rows side-by-side!
+      const activeItems = roiBasis === 'exPark'
+        ? ROI_ITEMS.filter((it) => it.id !== 'jingqi15')
+        : ROI_ITEMS;
+
+      const rows = activeItems.map((it) => computeRoiRow(it, baseGrowth));
       const bestRoeFair = Math.max(...rows.map((r) => r.roeFair));
       const winner = rows.find((r) => r.roeFair === bestRoeFair) || rows[0];
 
-      document.getElementById('roiWinnerPill').textContent = `🏆 ${roiYears}年含實登折讓 ROE 冠軍：${winner.item.name.replace(/^[①②③]\s*/, '')} (${winner.roeFair.toFixed(1)}%)`;
+      document.getElementById('roiWinnerPill').textContent = `🏆 ${roiYears}年含實登折讓 ROE 冠軍：${winner.item.name.replace(/^[①②③](-[AB])?\s*/, '')} (${winner.roeFair.toFixed(1)}%)`;
 
       document.getElementById('roiTableBody').innerHTML = rows.map((r) => {
         const isWin = r.roeFair === bestRoeFair;
@@ -1539,18 +1604,21 @@
         `;
       }).join('');
 
-      const jqRow = rows[0];
-      const jyRow = rows[1];
+      const jqExRow = rows.find((r) => r.item.id === 'jingqi15_ex') || rows[0];
+      const jyRow = rows.find((r) => r.item.id === 'jieyunyipin') || rows[1];
       const banner = document.getElementById('roiSummaryBanner');
-      if (roiAgeAdj) {
+      if (roiBasis === 'exPark') {
         banner.className = 'rounded-xl p-3.5 border border-[var(--primary)]/50 bg-[var(--primary)]/8 text-xs leading-relaxed text-[var(--foreground)]';
-        banner.innerHTML = `<strong class="text-[var(--primary)]">📊 屋齡壓力測試判讀（${roiYears}年期）：</strong>納入實測含管租金後，<strong>台北晶麒 15F</strong> 租金毛投報（${jqRow.grossY.toFixed(2)}%）其實<strong>輸給 #2 捷運一品（${jyRow.grossY.toFixed(2)}%）</strong>！但它仍憑藉「10 年後僅 20.8 年年輕鋼骨」守住長抱增值底盤；惟若要自住或砸 100 萬裝潢，初期現金拉高到 ${Math.round(jqRow.initCash)} 萬會稀釋槓桿 ROE，反觀 <strong>#2 捷運一品</strong> 砍回 1,620–1,660 萬最均衡！`;
+        banner.innerHTML = `<strong class="text-[var(--primary)]">🏷️ 房仲拆車 280 萬純屋對決（2,040−280＝1,760 萬・73.51 萬/坪）：</strong>三案全部拿掉車位「蘋果對蘋果」比，<strong>晶麒 15F 純屋（1,760萬・實拿${jqExRow.takeHomeMo.toFixed(2)}萬/月）</strong>扣管毛投報微升至 <strong>${jqExRow.grossY.toFixed(2)}%</strong>（比含車 2.15% 略高，因 280 萬車位單租投報僅 2.04%）、${roiYears}年含實登折讓 ROE 達 <strong>${jqExRow.roeFair.toFixed(1)}%</strong>；但單論租金毛投報依然由 <strong>#2 捷運一品（${jyRow.grossY.toFixed(2)}%）</strong>奪冠，且晶麒此拆算成立前提是<strong>車位 #244 確實在 B1–B3</strong>！`;
+      } else if (roiAgeAdj) {
+        banner.className = 'rounded-xl p-3.5 border border-[var(--primary)]/50 bg-[var(--primary)]/8 text-xs leading-relaxed text-[var(--foreground)]';
+        banner.innerHTML = `<strong class="text-[var(--primary)]">📊 屋齡壓力測試判讀（${roiYears}年期）：</strong>即使把車位 280 萬拆開看純屋 <strong>1,760 萬（73.51 萬/坪）</strong>，晶麒 15F 純屋毛投（${jqExRow.grossY.toFixed(2)}%）仍<strong>略輸 #2 捷運一品（${jyRow.grossY.toFixed(2)}%）</strong>；但憑藉「10 年後僅 20.8 年年輕鋼骨」，在屋齡壓力下晶麒純屋 ROE（${jqExRow.roeFair.toFixed(1)}%）穩守長抱冠軍，反觀 #7 中和路若抱 10 年會受 30 年屋齡牆拖累。`;
       } else if (roiBasis === 'fair') {
         banner.className = 'rounded-xl p-3.5 border border-[var(--success)]/50 bg-[var(--success)]/8 text-xs leading-relaxed text-[var(--foreground)]';
-        banner.innerHTML = `<strong class="text-[var(--success)]">📐 純實登基準大翻盤（${roiYears}年・年漲 ${baseGrowth.toFixed(1)}%）：</strong>套用最新實測租金（晶麒未裝潢 3.4 萬含管、扣屋管 2,155）後，<strong>#2 捷運一品 9F（毛投 ${jyRow.grossY.toFixed(2)}%／ROE ${jyRow.roeFair.toFixed(1)}%）正式反超台北晶麒 15F（毛投 ${jqRow.grossY.toFixed(2)}%／ROE ${jqRow.roeFair.toFixed(1)}%）</strong>！還多了邊間明廳＋獨立開窗廚房＋排油煙機，只要砍回實登價就是全場 CP 值王。`;
+        banner.innerHTML = `<strong class="text-[var(--success)]">📐 純實登基準大翻盤（${roiYears}年・年漲 ${baseGrowth.toFixed(1)}%）：</strong>套用實測含管租金後，無論看含車（2,140萬）或純屋（1,860萬），<strong>#2 捷運一品 9F（毛投 ${jyRow.grossY.toFixed(2)}%／ROE ${jyRow.roeFair.toFixed(1)}%）均全面領先台北晶麒 15F</strong>！還多了邊間明廳＋獨立開窗廚房＋排油煙機，砍回實登價就是全場 CP 值王。`;
       } else {
         banner.className = 'rounded-xl p-3.5 border border-[var(--success)]/50 bg-[var(--success)]/8 text-xs leading-relaxed text-[var(--foreground)]';
-        banner.innerHTML = `<strong class="text-[var(--success)]">🤝 實測租金更新後判讀（${roiYears}年・年漲 ${baseGrowth.toFixed(1)}%）：</strong>本戶晶麒 15F 因<strong>未裝潢＋無抽油煙機＋租金含管理費</strong>，單論收租投報已落後 <strong>#2 捷運一品（${jyRow.grossY.toFixed(2)}%）</strong>${jqRentMode === 'tax' ? '；就算砸 100 萬精裝開租補拉到 4 萬含管，多收 2 千/月大半被所得稅吃掉，還拉低槓桿 ROE！' : jqRentMode === 'reno' ? '；若砸 100 萬裝潢追平 14F 的 3.8 萬含管，前期現金多掏 100 萬反而把槓桿 ROE 壓低到 ' + jqRow.roeFair.toFixed(1) + '%。' : '。晶麒的優勢只剩「買低於實登折讓＋10 年屋齡最年輕」，絕不要高於 2,100 萬追價！'}`;
+        banner.innerHTML = `<strong class="text-[var(--success)]">🤝 含車 2,040 萬 ＆ 拆屋 1,760 萬並列判讀（${roiYears}年・年漲 ${baseGrowth.toFixed(1)}%）：</strong>表中已同步列出<strong>含車 2,040 萬</strong>與<strong>房仲拆車 280 萬純屋版（1,760 萬＝73.51 萬/坪，純屋毛投 ${jqExRow.grossY.toFixed(2)}%、ROE ${jqExRow.roeFair.toFixed(1)}%）</strong>。${jqRentMode === 'tax' ? '注意砸 100 萬精裝開租補拉到 4 萬含管，多收 2 千/月大半被所得稅吃掉，還拉低槓桿 ROE！' : jqRentMode === 'reno' ? '若砸 100 萬裝潢追平 14F 的 3.8 萬含管，前期現金多掏 100 萬反而壓低槓桿 ROE。' : '拆車後晶麒純屋月付（53,462元）只比捷運一品貴 3 千，但買點仍在「確認 #244 是 B1–B3＋能接受暗廳無排煙＋死守 2,100 萬內」。'}`;
       }
     }
 
